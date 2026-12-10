@@ -170,6 +170,8 @@
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: "+"; font: 300 1.6rem/1 var(--display); color: var(--red); transition: transform .2s; }
   .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq-more { margin-top: 1.5rem; color: var(--ash); }
+  .faq-more a { color: var(--paper); text-underline-offset: 3px; }
   .faq details p { color: var(--ash); margin-top: .7rem; max-width: var(--measure); }
 
   /* Finale */
@@ -212,7 +214,8 @@
   <nav aria-label="Main">
     <a href="#how">How it works</a>
     <a href="#pricing">Pricing</a>
-    <a href="#faq">Questions</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="faq.html">FAQ</a>
     <!-- TODO: replace href with the Mac App Store URL once the app record is live -->
     <a class="btn btn-light" href="#download">Get TASTE for Mac</a>
   </nav>
@@ -288,7 +291,7 @@
       <div><h3>Cues that forgive</h3><p>Say it differently on the night? TASTE listens for the idea behind a cue, not an exact sentence.</p></div>
       <div><h3>Cinematic by default</h3><p>Beats fade, settle and hold like a film title. Pick a style for the whole show and every beat follows it.</p></div>
       <div><h3>A coach in your ear</h3><p>Wear an earpiece and TASTE can whisper the next cue or a time check during rehearsal and on stage.</p></div>
-      <div><h3>AI that preps with you</h3><p>Draft beats from your notes, mood and references. Use the built-in allowance or bring your own AI key.</p></div>
+      <div><h3>AI that preps with you</h3><p>Draft beats from your notes, mood and references. Use the AI built into your Mac, or bring your own API key. Same on every plan.</p></div>
       <div><h3>Any mic you trust</h3><p>Works with your Mac's microphone, a wireless lavalier, or AirPods.</p></div>
     </div>
   </section>
@@ -322,7 +325,7 @@
           <li>Rehearsal mode, so you trust it before you walk on</li>
           <li>A small “Told with TASTE” mark on each beat</li>
           <li>Opening and closing cards with a scannable code</li>
-          <li>A starter allowance of AI-drafted beats</li>
+          <li>AI assistance: the AI built into your Mac, or your own API key</li>
         </ul>
       </div>
       <div class="plan">
@@ -333,7 +336,6 @@
           <li>No TASTE branding, or a code that points to your own link</li>
           <li>Premium cinematic styles and your own backgrounds</li>
           <li>Panels: several speakers, each voice recognised and its beats played on cue</li>
-          <li>A larger AI allowance, or bring your own key</li>
           <li>If Pro lapses, your shows still play. The branding comes back.</li>
         </ul>
       </div>
@@ -345,10 +347,12 @@
     <h2>Questions</h2>
     <div class="faq">
       <details><summary>What happens if I go off script?</summary><p>Nothing breaks. TASTE holds the current beat until you reach the next cue, and a single key press moves the show forward if you skip a section.</p></details>
-      <details><summary>Do I need special hardware?</summary><p>No. A Mac and its built-in microphone are enough to start. For larger rooms, a wireless lavalier or AirPods give TASTE a cleaner signal.</p></details>
+      <details><summary>Do I need special hardware?</summary><p>No. A Mac and its built-in microphone are enough to start. On stage, a wearable mic keeps your voice clean: AirPods Pro 3 work well, and DJI Mic 3 lets your Mac stay backstage. See the <a href="hardware.html">hardware guide</a>.</p></details>
+      <details><summary>Do I need an internet connection on stage?</summary><p>No. The live show runs entirely on your Mac, and voice recognition is done locally. A connection is only needed if you prepare your script with a cloud AI.</p></details>
       <details><summary>Which languages does TASTE understand?</summary><p>English and French at launch. More languages will follow.</p></details>
       <details><summary>Is there an iPhone or Windows version?</summary><p>TASTE starts on the Mac. iPad and other platforms are on the roadmap.</p></details>
     </div>
+    <p class="faq-more"><a href="faq.html">All questions</a> &nbsp;·&nbsp; <a href="hardware.html">Hardware guide</a></p>
   </section>
 
   <section class="wrap finale">
@@ -365,7 +369,7 @@
 <footer>
   <div class="wrap">
     <span>TASTE: The Art of Story Telling, Enhanced</span>
-    <span><a href="mailto:hello@tasteful.show">hello@tasteful.show</a> &nbsp; © 2026 tasteful.show</span>
+    <span><a href="hardware.html">Hardware guide</a> &nbsp; <a href="faq.html">FAQ</a> &nbsp; <a href="mailto:hello@tasteful.show">hello@tasteful.show</a> &nbsp; © 2026 tasteful.show</span>
   </div>
 </footer>
 
