@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TASTE FAQ: hardware, setup, imports and AI</title>
+<link rel="icon" type="image/svg+xml" href="taste-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://tasteful.show/faq.html">
+<link rel="alternate" hreflang="fr" href="https://tasteful.show/fr/faq.html">
+<link rel="alternate" hreflang="x-default" href="https://tasteful.show/faq.html">
+<script id="lang-detect">
+(function () {
+  try {
+    var s = localStorage.getItem("taste-lang");
+    if (s === "en") return;
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (s === "fr" || (!s && /^fr\b/i.test(l))) {
+      location.replace("fr/" + location.pathname.split("/").pop() + location.search + location.hash);
+    }
+  } catch (e) {}
+})();
+</script>
 <meta name="claude:search" content="FAQ page for TASTE, a voice-synced keynote app for the Mac. Visitors expand questions on recommended microphones, Mac settings, importable file types, AI assistance, solo and panel talks, and read the Amazon affiliate disclosure. Dark velvet theatre look with red accents, matching the TASTE website; a help center or support page.">
 <meta name="robots" content="index, follow">
 <meta name="description" content="Everything you need to run TASTE on stage: recommended microphones, Mac settings, what you can import, how AI fits in, and our affiliate disclosure.">
@@ -35,7 +52,7 @@
   /* Header */
   .top { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; }
   .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
-  .brand svg { width: 40px; height: 40px; }
+  .brand img { width: 40px; height: 40px; }
   .brand span { font: 800 1.25rem/1 var(--display); font-stretch: 125%; letter-spacing: .08em; }
   .top nav { display: flex; align-items: center; gap: 1.75rem; font-size: .95rem; }
   .top nav a { text-decoration: none; color: var(--ash); }
@@ -131,35 +148,23 @@
 
   @media (max-width: 900px) { .formats { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 720px) {
-    .top nav a:not(.btn) { display: none; }
+    .top nav a:not(.btn):not(.lang) { display: none; }
     .setups { grid-template-columns: 1fr; }
     .setup + .setup { border-left: 0; border-top: 1px solid var(--rule); }
     section { padding-top: 4rem; }
     .disclosure { padding: 1.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .top nav a.lang { font-weight: 600; letter-spacing: .06em; }
+  .top nav a.btn { white-space: nowrap; }
+  @media (max-width: 720px) { .top nav { gap: 1.1rem; } }
+  @media (max-width: 400px) { .top { gap: .9rem; } .top nav { gap: .9rem; } .top .brand span { font-size: 1.05rem; } .top .btn { padding: .5rem .85rem; font-size: .85rem; } }
 </style>
 </head>
 <body>
 
 <header class="wrap top">
-  <a class="brand" href="index.html" aria-label="TASTE home">
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <defs>
-        <radialGradient id="h" cx="50%" cy="80%" r="80%"><stop offset="0" stop-color="#2A0A0E"/><stop offset="1" stop-color="#070305"/></radialGradient>
-        <linearGradient id="bm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFF1DC" stop-opacity="0"/><stop offset=".7" stop-color="#FFE9C7" stop-opacity=".22"/></linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill="url(#h)"/>
-      <ellipse cx="32" cy="50" rx="12" ry="2.8" fill="#D7261C"/>
-      <path d="M30.6 24h2.8l4.6 26H26z" fill="url(#bm)"/>
-      <g fill="#FFF2DE">
-        <rect x="14" y="22" width="2" height="4" rx="1"/><rect x="18" y="20" width="2" height="8" rx="1"/>
-        <rect x="22" y="21.5" width="2" height="5" rx="1"/><rect x="26" y="18" width="2" height="12" rx="1"/>
-        <rect x="31" y="14" width="2" height="20" rx="1"/><rect x="35" y="17" width="2" height="14" rx="1"/>
-        <rect x="39" y="20" width="2" height="8" rx="1"/><rect x="43" y="19" width="2" height="10" rx="1"/>
-        <rect x="47" y="22" width="2" height="4" rx="1"/>
-      </g>
-    </svg>
+  <a class="brand" href="index.html" aria-label="TASTE home"><img src="taste-mark.svg" alt="" width="40" height="40">
     <span>TASTE</span>
   </a>
   <nav aria-label="Main">
@@ -167,6 +172,7 @@
     <a href="index.html#pricing">Pricing</a>
     <a href="hardware.html">Hardware</a>
     <a href="faq.html" aria-current="page">FAQ</a>
+    <a class="lang" href="fr/faq.html" hreflang="fr" lang="fr" aria-label="Version française" onclick="try{localStorage.setItem('taste-lang','fr')}catch(e){}">FR</a>
     <!-- TODO: replace href with the Mac App Store URL once the app record is live -->
     <a class="btn btn-light" href="index.html#download">Get TASTE for Mac</a>
   </nav>
@@ -318,8 +324,7 @@
     <h2>Affiliate disclosure</h2>
     <div class="disclosure">
       <p>Some links on this site point to products on Amazon. If you buy through them, we may earn a commission. It costs you nothing extra.</p>
-      <blockquote lang="en"><span>United States</span>As an Amazon Associate, the publisher earns from qualifying purchases.</blockquote>
-      <blockquote lang="fr"><span>France</span>En tant que Partenaire Amazon, l'éditeur réalise un bénéfice sur les achats remplissant les conditions requises.</blockquote>
+      <blockquote>As an Amazon Associate, the publisher earns from qualifying purchases.</blockquote>
       <p class="fine">We only recommend hardware we have tested with TASTE on stage, and we would recommend the same gear without the link. TASTE is not sponsored by, endorsed by or affiliated with Apple or DJI.</p>
       <p class="fine">AirPods Pro is a trademark of Apple Inc. DJI and DJI Mic are trademarks of SZ DJI Technology Co., Ltd. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>
     </div>
@@ -327,9 +332,9 @@
 
   <section class="wrap finale">
     <h2>Still have a question?</h2>
-    <p>Write to us. Every answer we give makes this page better for the next speaker.</p>
+    <p>A contact address is coming soon. Until then, the hardware guide answers most setup questions.</p>
     <div class="ctas">
-      <a class="btn btn-light" href="mailto:hello@tasteful.show">hello@tasteful.show</a>
+      <a class="btn btn-light" href="hardware.html">Read the hardware guide</a>
       <a class="btn btn-quiet" href="index.html">Back to TASTE</a>
     </div>
   </section>
@@ -339,9 +344,9 @@
   <div class="wrap">
     <div class="row">
       <span>TASTE: The Art of Story Telling, Enhanced</span>
-      <span><a href="hardware.html">Hardware guide</a> &nbsp; <a href="mailto:hello@tasteful.show">hello@tasteful.show</a> &nbsp; © 2026 tasteful.show</span>
+      <span><a href="hardware.html">Hardware guide</a> &nbsp; © 2026 tasteful.show</span>
     </div>
-    <p class="legal">As an Amazon Associate, the publisher earns from qualifying purchases. En tant que Partenaire Amazon, l'éditeur réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+    <p class="legal">As an Amazon Associate, the publisher earns from qualifying purchases.</p>
   </div>
 </footer>
 

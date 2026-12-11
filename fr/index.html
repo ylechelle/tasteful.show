@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TASTE: The Art of Story Telling, Enhanced</title>
+<link rel="icon" type="image/svg+xml" href="../taste-mark.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://tasteful.show/">
+<link rel="alternate" hreflang="fr" href="https://tasteful.show/fr/">
+<link rel="alternate" hreflang="x-default" href="https://tasteful.show/">
+<meta name="description" content="TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque temps fort de votre récit sur sa réplique. Sans clicker, sans télécommande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --velvet: #0E0507;      /* the house with the lights down */
+    --velvet-deep: #070304; /* the stage before the light */
+    --curtain: #5A0E16;     /* curtain red */
+    --red: #D7261C;         /* the red round on stage */
+    --limelight: #FFE9C7;   /* the spotlight */
+    --paper: #F4EDE6;       /* main text */
+    --ash: #A8979A;         /* secondary text */
+    --rule: rgba(244, 237, 230, 0.12);
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --text: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --measure: 36rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--velvet);
+    color: var(--paper);
+    font: 400 1.0625rem/1.6 var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #FF5A4E; outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; }
+  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; }
+  .brand span { font: 800 1.25rem/1 var(--display); font-stretch: 125%; letter-spacing: .08em; }
+  .top nav { display: flex; align-items: center; gap: 1.75rem; font-size: .95rem; }
+  .top nav a { text-decoration: none; color: var(--ash); }
+  .top nav a:hover { color: var(--paper); }
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .8rem 1.3rem; border-radius: 999px; text-decoration: none;
+    font: 600 .98rem/1.2 var(--text); cursor: pointer; border: 0;
+  }
+  .btn-light { background: var(--red); color: #fff; }
+  .btn-light:hover { background: #E8352A; }
+  .btn-quiet { color: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); background: transparent; }
+  .btn-quiet:hover { box-shadow: inset 0 0 0 1px rgba(244,237,230,.4); }
+  .btn small { font-weight: 500; opacity: .7; }
+  .top .btn { padding: .55rem 1rem; font-size: .9rem; }
+  .top nav a.btn-light { color: #fff; }
+
+  /* Hero */
+  .hero { padding: 3.5rem 0 2rem; }
+  .hero h1 { margin: 0 0 1.75rem; font-family: var(--display); }
+  .hero h1 .title {
+    display: block; font-size: clamp(4rem, 16vw, 11rem); font-weight: 850; font-stretch: 125%; line-height: .85;
+    letter-spacing: .02em; margin-left: -.05em;
+  }
+  .hero h1 .sub {
+    display: block; margin-top: 1.1rem; font-size: clamp(1rem, 4.4vw, 2.6rem); font-weight: 300;
+    line-height: 1.12; letter-spacing: -0.01em; color: var(--paper); white-space: nowrap;
+  }
+  .hero .lede { font-size: 1.25rem; color: var(--ash); max-width: 34rem; margin: 0 0 2rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+  /* The stage: the one memorable element */
+  .theatre { margin: 3rem 0 0; }
+  .proscenium {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; container-type: inline-size;
+    background:
+      radial-gradient(55% 70% at 50% 40%, rgba(255,233,199,.07), transparent 70%),
+      radial-gradient(40% 12% at 50% 100%, rgba(215,38,28,.28), transparent 80%),
+      var(--velvet-deep);
+    box-shadow: 0 0 0 1px var(--rule), 0 40px 120px -40px rgba(0,0,0,.8);
+  }
+  .curtain { position: absolute; top: 0; bottom: 0; width: 9%; z-index: 3; pointer-events: none;
+    background: repeating-linear-gradient(90deg, #3E0A10 0 14px, #5A0E16 14px 30px, #2E070C 30px 40px);
+  }
+  .curtain.l { left: 0; mask-image: linear-gradient(90deg, #000 40%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent); }
+  .curtain.r { right: 0; mask-image: linear-gradient(270deg, #000 40%, transparent); -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent); }
+  .beat {
+    position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+    padding: 0 14%; opacity: 0; transform: scale(1.04);
+    transition: opacity .9s ease, transform 1.6s cubic-bezier(.2,.7,.2,1);
+  }
+  .beat.on { opacity: 1; transform: scale(1); }
+  .beat b { display: block; font: 800 clamp(1.5rem, 9.5cqw, 7.5rem)/1 var(--display); font-stretch: 112%; color: var(--limelight); letter-spacing: -0.02em; }
+  .beat i { display: block; margin-top: .8rem; font: 300 clamp(.8rem, 2.6cqw, 1.6rem)/1.3 var(--display); font-style: normal; color: var(--paper); }
+  .beat.opening b { color: var(--paper); font-weight: 600; }
+  .caption {
+    position: absolute; left: 12%; right: 12%; bottom: 6%; z-index: 2; text-align: center;
+    font-size: clamp(.68rem, 1.7cqw, 1.1rem); line-height: 1.45; color: rgba(244,237,230,.35);
+  }
+  .caption .w { transition: color .25s; }
+  .caption .w.said { color: rgba(244,237,230,.85); }
+  .caption .w.cue { color: #FF5A4E; }
+  .stage-meta {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    margin-top: .9rem; font-size: .9rem; color: var(--ash);
+  }
+  .listening { display: inline-flex; align-items: center; gap: .55rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(215,38,28,.6); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(215,38,28,0); } 100% { box-shadow: 0 0 0 0 rgba(215,38,28,0); } }
+  .stage-meta button { background: none; border: 0; color: var(--ash); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+
+  /* Sections */
+  section { padding: 6rem 0 0; }
+  h2 { font: 700 clamp(2rem, 4.2vw, 3.3rem)/1.05 var(--display); font-stretch: 110%; letter-spacing: -0.02em; margin: 0 0 1.25rem; max-width: 18ch; }
+  h3 { font: 600 1.15rem/1.3 var(--text); margin: 0 0 .4rem; }
+  .intro { color: var(--ash); max-width: var(--measure); margin: 0 0 3rem; font-size: 1.125rem; }
+  p { margin: 0; }
+
+  /* Steps: a real sequence */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
+  .steps li { counter-increment: step; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
+  .steps li::before { content: counter(step); display: block; font: 800 2.4rem/1 var(--display); font-stretch: 125%; color: var(--red); margin-bottom: 1rem; }
+  .steps p { color: var(--ash); font-size: .98rem; }
+
+  /* Vocabulary: nested, because it is nested */
+  .anatomy { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .nest { border: 1px solid var(--rule); border-radius: 22px; padding: 1.2rem; }
+  .nest .lvl { border: 1px solid var(--rule); border-radius: 16px; padding: 1rem; margin-top: .8rem; }
+  .nest .lvl .lvl { border-radius: 12px; }
+  .nest .name { font: 700 1.3rem/1 var(--display); font-stretch: 112%; }
+  .nest .note { color: var(--ash); font-size: .92rem; margin-top: .25rem; }
+  .nest .cue { margin-top: .8rem; display: inline-block; padding: .35rem .7rem; border-radius: 999px; background: rgba(215,38,28,.16); color: #FF7A70; font-size: .9rem; }
+  .terms { display: grid; gap: 1.5rem; }
+  .terms dt { font: 700 1.4rem/1.1 var(--display); font-stretch: 112%; }
+  .terms dd { margin: .3rem 0 0; color: var(--ash); max-width: 30rem; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; }
+  .features p { color: var(--ash); font-size: .98rem; }
+
+  /* Closing card */
+  .closing { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+  .card-mock {
+    aspect-ratio: 16 / 9; border-radius: 14px; background: var(--velvet-deep);
+    box-shadow: 0 0 0 1px var(--rule); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; padding: 2rem 2.4rem;
+  }
+  .card-mock .thanks { font: 700 clamp(1.3rem, 2.8vw, 2rem)/1.15 var(--display); font-stretch: 110%; }
+  .card-mock .sig { margin-top: .8rem; color: #FF5A4E; font-size: .95rem; }
+  .qr { width: clamp(90px, 13vw, 150px); aspect-ratio: 1; background: var(--paper); border-radius: 8px; padding: 8px; }
+  .qr canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 22px; overflow: hidden; }
+  .plan { padding: 2.2rem; }
+  .plan + .plan { border-left: 1px solid var(--rule); background: rgba(215,38,28,.07); }
+  .plan .price { font: 800 3rem/1 var(--display); font-stretch: 115%; margin: .8rem 0 .3rem; }
+  .plan .per { color: var(--ash); font-size: .95rem; }
+  .plan ul { margin: 1.5rem 0 0; padding: 0 0 0 1.1rem; color: var(--ash); }
+  .plan li { margin: .45rem 0; }
+  .plan li::marker { color: var(--red); }
+  .events { margin-top: 1.25rem; color: var(--ash); }
+
+  /* FAQ */
+  .faq { max-width: 46rem; }
+  .faq details { border-top: 1px solid var(--rule); padding: 1.2rem 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font: 300 1.6rem/1 var(--display); color: var(--red); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq-more { margin-top: 1.5rem; color: var(--ash); }
+  .faq-more a { color: var(--paper); text-underline-offset: 3px; }
+  .faq details p { color: var(--ash); margin-top: .7rem; max-width: var(--measure); }
+
+  /* Finale */
+  .finale { text-align: center; padding: 8rem 0 6rem; }
+  .finale img { width: 120px; height: 120px; margin-bottom: 1.5rem; }
+  .finale h2 { margin-inline: auto; max-width: 14ch; }
+  .finale p { color: var(--ash); margin: 0 auto 2rem; max-width: 30rem; }
+  .finale .ctas { justify-content: center; }
+  footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--ash); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .anatomy, .closing { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .top nav a:not(.btn):not(.lang) { display: none; }
+    .steps, .features, .plans { grid-template-columns: 1fr; }
+    .plan + .plan { border-left: 0; border-top: 1px solid var(--rule); }
+    .card-mock { padding: 1.2rem 1.4rem; }
+    .hero .lede { font-size: 1.1rem; }
+    .curtain { width: 6%; }
+    section { padding-top: 4.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .beat { transition: none; transform: none; }
+    .dot { animation: none; }
+  }
+  .top nav a.lang { font-weight: 600; letter-spacing: .06em; }
+  .top nav a.btn { white-space: nowrap; }
+  @media (max-width: 720px) { .top nav { gap: 1.1rem; } }
+  @media (max-width: 400px) { .top { gap: .9rem; } .top nav { gap: .9rem; } .top .brand span { font-size: 1.05rem; } .top .btn { padding: .5rem .85rem; font-size: .85rem; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#" aria-label="Accueil TASTE"><img src="../taste-mark.svg" alt="" width="40" height="40">
+    <span>TASTE</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#how">Comment ça marche</a>
+    <a href="#pricing">Tarifs</a>
+    <a href="hardware.html">Matériel</a>
+    <a href="faq.html">FAQ</a>
+    <a class="lang" href="../index.html" hreflang="en" lang="en" aria-label="English version" onclick="try{localStorage.setItem('taste-lang','en')}catch(e){}">EN</a>
+    <!-- TODO: replace href with the Mac App Store URL once the app record is live -->
+    <a class="btn btn-light" href="#download">TASTE pour Mac</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" style="padding-top:3.5rem">
+    <h1><span class="title">TASTE</span><span class="sub">The Art of Story Telling, Enhanced</span></h1>
+    <p class="lede">Parlez, la scène suit. TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque moment de votre récit pile sur la réplique : l’image, le chiffre, la phrase que la salle doit retenir. Sans clicker, sans télécommande.</p>
+    <div class="ctas">
+      <!-- TODO: Mac App Store link placeholder -->
+      <a class="btn btn-light" id="download" href="#" data-store-link>Télécharger dans le Mac App Store <small>Bientôt</small></a>
+      <a class="btn btn-quiet" href="#how">Voir comment se construit un spectacle</a>
+    </div>
+
+    <figure class="theatre" aria-label="Démo : une intervention jouée dans TASTE">
+      <div class="proscenium" id="stage">
+        <div class="curtain l"></div><div class="curtain r"></div>
+        <div class="beat opening on" data-beat="0"><b>Trois ans.</b><i>Une idée.</i></div>
+        <div class="beat" data-beat="1"><b>1 client</b><i>et un prototype qui tombait sans cesse en panne</i></div>
+        <div class="beat" data-beat="2"><b>40 000 équipes</b><i>commencent leur journée avec nous</i></div>
+        <div class="beat" data-beat="3"><b>Nous avons écouté.</b></div>
+        <p class="caption" id="caption" aria-hidden="true"></p>
+      </div>
+      <figcaption class="stage-meta">
+        <span class="listening"><span class="dot"></span><span id="status">À l’écoute</span></span>
+        <span><span id="where">Acte 1, temps fort 1</span> &nbsp; <button type="button" id="replay">Rejouer</button></span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2>Comment se construit un spectacle</h2>
+    <p class="intro">Vous apportez l’histoire. TASTE vous aide à la mettre en scène, à la répéter, puis s’efface.</p>
+    <ol class="steps">
+      <li><h3>Racontez l’histoire</h3><p>Écrivez ou collez votre intervention, puis découpez-la en actes. De simples notes suffisent.</p></li>
+      <li><h3>Façonnez les temps forts</h3><p>Décrivez l’ambiance, le ton et l’univers visuel que vous voulez. TASTE propose un temps fort pour chaque moment clé, et vous le retouchez jusqu’à ce qu’il vous ressemble.</p></li>
+      <li><h3>Répétez</h3><p>Jouez le spectacle à voix haute, aussi souvent que vous voulez, gratuitement. TASTE apprend comment vous dites chaque réplique et vous signale les passages où le rythme s’essouffle.</p></li>
+      <li><h3>Jouez</h3><p>Montez sur scène et parlez. Chaque temps fort apparaît quand vous arrivez à sa réplique, où que vous soyez sur le plateau.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="anatomy">
+    <div class="anatomy">
+      <div>
+        <h2>Pensez spectacle, pas diapos</h2>
+        <p class="intro" style="margin-bottom:2rem">Les diapos vous font cliquer. TASTE vous donne le vocabulaire du théâtre, pour concevoir ce que le public ressent, moment après moment.</p>
+        <dl class="terms">
+          <div><dt>Spectacle</dt><dd>Toute votre intervention, du premier mot à la carte de clôture.</dd></div>
+          <div><dt>Acte</dt><dd>Un chapitre de l’histoire. La plupart des interventions en comptent trois ou quatre.</dd></div>
+          <div><dt>Temps fort</dt><dd>Un moment que le public voit : une image, un chiffre, une phrase.</dd></div>
+          <div><dt>Réplique</dt><dd>Ce que vous dites pour faire entrer le temps fort en scène.</dd></div>
+        </dl>
+      </div>
+      <div class="nest" aria-hidden="true">
+        <div class="name">Spectacle</div><div class="note">L’histoire du fondateur, 18 minutes</div>
+        <div class="lvl">
+          <div class="name">Acte 2</div><div class="note">D’un client à des milliers</div>
+          <div class="lvl">
+            <div class="name">Temps fort</div><div class="note">40 000 équipes</div>
+            <div class="cue">Réplique : « quarante mille équipes »</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <h2>Pensé pour le moment où vous entrez en scène</h2>
+    <p class="intro">Tout dans TASTE sert un seul but : vous regardez la salle, jamais un ordinateur.</p>
+    <div class="features">
+      <div><h3>Votre voix est la télécommande</h3><p>TASTE suit vos mots pendant que vous parlez et fait entrer chaque temps fort sur sa réplique. Vous pouvez aussi avancer à tout moment d’une simple touche.</p></div>
+      <div><h3>Des répliques indulgentes</h3><p>Vous le dites autrement le jour J ? TASTE écoute l’idée derrière une réplique, pas une phrase exacte.</p></div>
+      <div><h3>Cinématographique par défaut</h3><p>Les temps forts apparaissent, se posent et tiennent comme un titre de film. Choisissez un style pour tout le spectacle, et chaque temps fort le suit.</p></div>
+      <div><h3>Un coach dans l’oreille</h3><p>Portez une oreillette et TASTE peut vous souffler la prochaine réplique ou un point sur le temps, en répétition comme sur scène.</p></div>
+      <div><h3>Une IA qui prépare avec vous</h3><p>Rédigez des temps forts à partir de vos notes, d’une ambiance et de références. Utilisez l’IA intégrée à votre Mac, ou votre propre clé d’API. Dans toutes les formules.</p></div>
+      <div><h3>Le micro de votre choix</h3><p>Fonctionne avec le micro de votre Mac, un micro-cravate sans fil ou des AirPods.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="closing">
+    <div class="closing">
+      <div>
+        <h2>Told with TASTE</h2>
+        <p class="intro" style="margin-bottom:0">Avec la formule gratuite, chaque spectacle s’ouvre et se termine par une carte que le public peut scanner. Elle mène à une page avec vos liens et ressources, pour que la conversation continue après votre sortie de scène.</p>
+      </div>
+      <div class="card-mock" role="img" aria-label="Exemple de carte de clôture avec un QR code et la mention Told with TASTE">
+        <div>
+          <div class="thanks">Merci. Restons en contact.</div>
+          <div class="sig">Told with TASTE</div>
+        </div>
+        <div class="qr"><canvas id="qr" width="25" height="25"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="pricing">
+    <h2>Gratuit pour jouer. Pro pour le faire vôtre.</h2>
+    <p class="intro">Les répliques vocales et la répétition sont dans les deux formules. Pro s’adresse aux orateurs qui veulent leur propre marque sur scène, ou partager la scène avec d’autres.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Gratuit</h3>
+        <div class="price">0 €</div>
+        <div class="per">pour autant de spectacles que vous voulez</div>
+        <ul>
+          <li>Répliques vocales pour chaque temps fort</li>
+          <li>Mode répétition, pour avoir confiance avant d’entrer en scène</li>
+          <li>Une discrète mention « Told with TASTE » sur chaque temps fort</li>
+          <li>Cartes d’ouverture et de clôture avec un code à scanner</li>
+          <li>Assistance IA : l’IA intégrée à votre Mac, ou votre propre clé d’API</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="price">99 €</div>
+        <div class="per">par an</div>
+        <ul>
+          <li>Sans la marque TASTE, ou un code qui pointe vers votre propre lien</li>
+          <li>Styles cinématographiques premium et vos propres arrière-plans</li>
+          <li>Tables rondes : plusieurs intervenants, chaque voix reconnue et ses temps forts joués sur réplique</li>
+          <li>Si Pro expire, vos spectacles se jouent toujours. La marque TASTE revient.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="events">Vous produisez une conférence ou un événement d’entreprise ? Une formule pour les organisateurs et les agences est en préparation.</p>
+  </section>
+
+  <section class="wrap" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Et si je m’écarte du texte ?</summary><p>Rien ne casse. TASTE garde le temps fort en cours jusqu’à la réplique suivante, et une seule touche fait avancer le spectacle si vous sautez un passage.</p></details>
+      <details><summary>Faut-il un matériel particulier ?</summary><p>Non. Un Mac et son micro intégré suffisent pour commencer. Sur scène, un micro porté garde votre voix nette : les AirPods Pro 3 fonctionnent bien, et le DJI Mic 3 permet de laisser votre Mac en coulisses. Voir le <a href="hardware.html">guide du matériel</a>.</p></details>
+      <details><summary>Faut-il une connexion internet sur scène ?</summary><p>Non. Le spectacle en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n’est utile que si vous préparez votre texte avec une IA dans le cloud.</p></details>
+      <details><summary>Quelles langues TASTE comprend-il ?</summary><p>L’anglais et le français au lancement. D’autres langues suivront.</p></details>
+      <details><summary>Existe-t-il une version iPhone ou Windows ?</summary><p>TASTE démarre sur Mac. L’iPad et d’autres plateformes sont prévus.</p></details>
+    </div>
+    <p class="faq-more"><a href="faq.html">Toutes les questions</a> &nbsp;·&nbsp; <a href="hardware.html">Guide du matériel</a></p>
+  </section>
+
+  <section class="wrap finale">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDx0aXRsZT5UQVNURSBhcHAgaWNvbjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhvdXNlIiBjeD0iNTAlIiBjeT0iNzglIiByPSI4MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyQTBBMEUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiMxNDA2MEEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDcwMzA1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmb2xkIiB4MT0iMCIgeDI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC40NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVBMEUxNiIgc3RvcC1vcGFjaXR5PSIwLjE4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjQ1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBiZWFtOiBhbG1vc3QgaW52aXNpYmxlIGJlaGluZCB0aGUgd2F2ZWZvcm0sIHN0cm9uZ2VzdCBqdXN0IGFib3ZlIHRoZSBmbG9vciAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmVhbSIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkYxREMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMjgiIHN0b3AtY29sb3I9IiNGRkYxREMiIHN0b3Atb3BhY2l0eT0iMC4wNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNyIgc3RvcC1jb2xvcj0iI0ZGRTlDNyIgc3RvcC1vcGFjaXR5PSIwLjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZFOUM3IiBzdG9wLW9wYWNpdHk9IjAuMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2F2ZSIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY2RTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjBENkFFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJydWciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0U2MkIxRSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNzUiIHN0b3AtY29sb3I9IiNCODFFMTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN0UxMjBEIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJwb29sIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkU5QzciIHN0b3Atb3BhY2l0eT0iMC41NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU5QzciIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI3IiByZXN1bHQ9ImIiLz4KICAgICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItMjAlIiB5PSItNTAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIyMDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNiIvPgogICAgPC9maWx0ZXI+CiAgICA8Y2xpcFBhdGggaWQ9InNxdWlyY2xlIj48cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjgyNCIgaGVpZ2h0PSI4MjQiIHJ4PSIxODYiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KCiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3NxdWlyY2xlKSI+CiAgICA8cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjgyNCIgaGVpZ2h0PSI4MjQiIGZpbGw9InVybCgjaG91c2UpIi8+CiAgICA8IS0tIGN1cnRhaW4gZm9sZHMsIGJhcmVseSB0aGVyZSAtLT4KICAgIDxnIG9wYWNpdHk9IjAuNyI+CiAgICAgIDxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9IjE2NCIgeT0iMTAwIiB3aWR0aD0iNTQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9IjgwNiIgeT0iMTAwIiB3aWR0aD0iNTQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9Ijg2MCIgeT0iMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICA8L2c+CiAgICA8IS0tIHRoZSByZWQgcm91bmQgcnVnIG9uIHN0YWdlIC0tPgogICAgPGVsbGlwc2UgY3g9IjUxMiIgY3k9Ijc3MiIgcng9IjE3NiIgcnk9IjM4IiBmaWxsPSJ1cmwoI3J1ZykiIGZpbHRlcj0idXJsKCNzb2Z0KSIgb3BhY2l0eT0iMC45NSIvPgogICAgPCEtLSBwb29sIG9mIGxpZ2h0IG9uIHRoZSBydWcgLS0+CiAgICA8ZWxsaXBzZSBjeD0iNTEyIiBjeT0iNzY4IiByeD0iMTUwIiByeT0iMzAiIGZpbGw9InVybCgjcG9vbCkiLz4KICAgIDwhLS0gc3BvdGxpZ2h0IGJlYW06IHRoZSBzdGVtIG9mIHRoZSBUIC0tPgogICAgPHBhdGggZD0iTTQ5MiAzNjAgTDUzMiAzNjAgTDYwMCA3NzAgTDQyNCA3NzAgWiIgZmlsbD0idXJsKCNiZWFtKSIvPgogICAgPCEtLSB3YXZlZm9ybTogdGhlIGNyb3NzYmFyIG9mIHRoZSBUIChpcnJlZ3VsYXIsIGxpa2UgcmVhbCBzcGVlY2gpIC0tPgogICAgPGcgZmlsbD0idXJsKCN3YXZlKSIgZmlsdGVyPSJ1cmwoI2dsb3cpIj4KICAgICAgPHJlY3QgeD0iMjczIiB5PSIzNTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMCIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjMxMSIgeT0iMzQzIiB3aWR0aD0iMjIiIGhlaWdodD0iNTgiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSIzNDkiIHk9IjMyMCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEwNCIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjM4NyIgeT0iMzQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iNDYiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI0MjUiIHk9IjMzMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjgyIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNDYzIiB5PSIyOTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNTAiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI1MDEiIHk9IjI1NCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIzNiIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjUzOSIgeT0iMzA5IiB3aWR0aD0iMjIiIGhlaWdodD0iMTI2IiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNTc3IiB5PSIyODQiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNzYiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI2MTUiIHk9IjMzNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjcwIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNjUzIiB5PSIzMTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTgiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI2OTEiIHk9IjM1MiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjQwIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNzI5IiB5PSIzNDEiIHdpZHRoPSIyMiIgaGVpZ2h0PSI2MiIgcng9IjExIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" alt="Icône de l’app TASTE">
+    <h2>Votre prochaine intervention, au mot près.</h2>
+    <p>TASTE arrive sur le Mac App Store. Téléchargez-le dès le jour du lancement.</p>
+    <div class="ctas">
+      <!-- TODO: Mac App Store link placeholder -->
+      <a class="btn btn-light" href="#" data-store-link>Télécharger dans le Mac App Store <small>Bientôt</small></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TASTE: The Art of Story Telling, Enhanced</span>
+    <span><a href="hardware.html">Guide du matériel</a> &nbsp; <a href="faq.html">FAQ</a> &nbsp; © 2026 tasteful.show</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Demo: the caption fills word by word; when a cue lands, its beat takes the stage. */
+  const script = [
+    { act: 1, text: "Il y a trois ans, nous avions", cue: "un seul client", after: "et un prototype qui tombait sans cesse en panne.", beat: 1 },
+    { act: 2, text: "Aujourd’hui,", cue: "quarante mille équipes", after: "commencent leur journée avec nous.", beat: 2 },
+    { act: 3, text: "Et la raison est simple :", cue: "nous avons écouté.", after: "", beat: 3 }
+  ];
+  const stage = document.getElementById("stage");
+  const beats = [...stage.querySelectorAll(".beat")];
+  const caption = document.getElementById("caption");
+  const where = document.getElementById("where");
+  const status = document.getElementById("status");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [];
+
+  const show = n => beats.forEach(b => b.classList.toggle("on", +b.dataset.beat === n));
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    if (reduce) { show(2); caption.textContent = ""; where.textContent = "Acte 2, temps fort 1"; status.textContent = "À l’écoute"; return; }
+    show(0);
+    let t = 1600;
+    script.forEach((line, i) => {
+      later(() => {
+        caption.innerHTML = "";
+        where.textContent = "Acte " + line.act + ", temps fort 1";
+        status.textContent = "À l’écoute";
+      }, t);
+      const words = [
+        ...line.text.split(" ").map(w => [w, false]),
+        ...line.cue.split(" ").map(w => [w, true]),
+        ...line.after.split(" ").filter(Boolean).map(w => [w, false])
+      ];
+      const cueLast = line.text.split(" ").length + line.cue.split(" ").length - 1;
+      words.forEach(([w, isCue], k) => {
+        later(() => {
+          const s = document.createElement("span");
+          s.className = "w said" + (isCue ? " cue" : "");
+          s.textContent = w + " ";
+          caption.appendChild(s);
+          if (k === cueLast) { show(line.beat); status.textContent = "Réplique entendue : " + line.cue.replace(/\.$/, ""); }
+        }, t + 140 + k * 260);
+      });
+      t += 140 + words.length * 260 + 2600;
+    });
+    later(run, t + 1200);
+  }
+  document.getElementById("replay").addEventListener("click", run);
+  run();
+
+  /* Placeholder QR-style pattern for the closing card mock (not scannable). */
+  const c = document.getElementById("qr"), g = c.getContext("2d"), N = 25;
+  g.fillStyle = "#070304";
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const finder = (x, y) => { g.fillRect(x, y, 7, 7); g.clearRect(x + 1, y + 1, 5, 5); g.fillRect(x + 2, y + 2, 3, 3); };
+  const inFinder = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!inFinder(x, y) && rnd() > 0.52) g.fillRect(x, y, 1, 1);
+  finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+})();
+</script>
+</body>
+</html>

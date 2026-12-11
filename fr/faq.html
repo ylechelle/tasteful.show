@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ TASTE : matériel, réglages, import et IA</title>
+<link rel="icon" type="image/svg+xml" href="../taste-mark.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://tasteful.show/faq.html">
+<link rel="alternate" hreflang="fr" href="https://tasteful.show/fr/faq.html">
+<link rel="alternate" hreflang="x-default" href="https://tasteful.show/faq.html">
+<meta name="claude:search" content="FAQ page for TASTE, a voice-synced keynote app for the Mac. Visitors expand questions on recommended microphones, Mac settings, importable file types, AI assistance, solo and panel talks, and read the Amazon affiliate disclosure. Dark velvet theatre look with red accents, matching the TASTE website; a help center or support page.">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Tout ce qu’il faut pour utiliser TASTE sur scène : micros recommandés, réglages du Mac, ce que vous pouvez importer, la place de l’IA, et notre transparence sur l’affiliation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --velvet: #0E0507;
+    --velvet-deep: #070304;
+    --curtain: #5A0E16;
+    --red: #D7261C;
+    --limelight: #FFE9C7;
+    --paper: #F4EDE6;
+    --ash: #A8979A;
+    --rule: rgba(244, 237, 230, 0.12);
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --text: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --measure: 40rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--velvet); color: var(--paper); font: 400 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #FF5A4E; outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+  p { margin: 0; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; }
+  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; }
+  .brand span { font: 800 1.25rem/1 var(--display); font-stretch: 125%; letter-spacing: .08em; }
+  .top nav { display: flex; align-items: center; gap: 1.75rem; font-size: .95rem; }
+  .top nav a { text-decoration: none; color: var(--ash); }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--paper); }
+  .btn { display: inline-flex; align-items: center; gap: .6rem; padding: .8rem 1.3rem; border-radius: 999px; text-decoration: none; font: 600 .98rem/1.2 var(--text); cursor: pointer; border: 0; }
+  .btn-light { background: var(--red); color: #fff; }
+  .btn-light:hover { background: #E8352A; }
+  .btn-quiet { color: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); background: transparent; }
+  .btn-quiet:hover { box-shadow: inset 0 0 0 1px rgba(244,237,230,.4); }
+  .top .btn { padding: .55rem 1rem; font-size: .9rem; }
+  .top nav a.btn-light { color: #fff; }
+
+  /* Hero */
+  .hero { padding: 3.5rem 0 1rem; }
+  .eyebrow { color: #FF5A4E; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; margin-bottom: 1rem; }
+  .hero h1 { margin: 0 0 1.25rem; font: 800 clamp(2.8rem, 8vw, 6rem)/.95 var(--display); font-stretch: 120%; letter-spacing: -0.01em; }
+  .hero .lede { font-size: 1.2rem; color: var(--ash); max-width: 38rem; }
+
+  /* Topic chips */
+  .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.25rem; }
+  .chips a { text-decoration: none; padding: .5rem .95rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ash); font-size: .92rem; }
+  .chips a:hover { color: var(--paper); box-shadow: inset 0 0 0 1px rgba(244,237,230,.4); }
+
+  /* Sections */
+  section { padding: 5rem 0 0; scroll-margin-top: 1rem; }
+  h2 { font: 700 clamp(1.9rem, 3.8vw, 3rem)/1.05 var(--display); font-stretch: 110%; letter-spacing: -0.02em; margin: 0 0 1rem; max-width: 20ch; }
+  h3 { font: 600 1.15rem/1.3 var(--text); margin: 0 0 .4rem; }
+  .intro { color: var(--ash); max-width: var(--measure); margin: 0 0 2.25rem; font-size: 1.1rem; }
+
+  /* Setup cards: good vs best */
+  .setups { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 22px; overflow: hidden; }
+  .setup { padding: 2.2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .setup + .setup { border-left: 1px solid var(--rule); background: rgba(215,38,28,.07); }
+  .tier { display: inline-block; align-self: flex-start; padding: .3rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .tier.good { background: rgba(244,237,230,.08); color: var(--paper); }
+  .tier.best { background: rgba(215,38,28,.2); color: #FF7A70; }
+  .setup .name { font: 800 2rem/1 var(--display); font-stretch: 115%; }
+  .setup .why { color: var(--ash); }
+  .setup ul { margin: 0; padding: 0 0 0 1.1rem; color: var(--ash); }
+  .setup li { margin: .4rem 0; }
+  .setup li::marker { color: var(--red); }
+  .setup li b { color: var(--paper); font-weight: 600; }
+  .setup .btn { align-self: flex-start; margin-top: auto; }
+
+  .disclose-inline { margin-top: 1rem; display: flex; gap: .8rem; align-items: flex-start; color: var(--ash); font-size: .92rem; max-width: 52rem; }
+  .disclose-inline svg { flex: none; margin-top: .2rem; }
+
+  /* FAQ */
+  .faq { max-width: 48rem; }
+  .faq details { border-top: 1px solid var(--rule); padding: 1.2rem 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 1.08rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font: 300 1.6rem/1 var(--display); color: var(--red); transition: transform .2s; flex: none; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq .a { color: var(--ash); margin-top: .7rem; max-width: var(--measure); }
+  .faq .a p + p, .faq .a p + ul, .faq .a ul + p { margin-top: .7rem; }
+  .faq .a ul { margin: .7rem 0 0; padding-left: 1.1rem; }
+  .faq .a li { margin: .35rem 0; }
+  .faq .a li::marker { color: var(--red); }
+  .faq .a b { color: var(--paper); font-weight: 600; }
+  .faq .a kbd { font: 500 .85em/1 var(--text); padding: .15rem .4rem; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--rule); color: var(--paper); }
+
+  .guide { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; max-width: 48rem; padding: 1.5rem 1.8rem; border-radius: 18px; text-decoration: none; background: rgba(215,38,28,.09); box-shadow: inset 0 0 0 1px rgba(215,38,28,.35); color: var(--ash); }
+  .guide b { color: var(--paper); font: 700 1.3rem/1.3 var(--display); font-stretch: 110%; }
+  .guide .arrow { font: 300 2rem/1 var(--display); color: #FF5A4E; transition: transform .2s; }
+  .guide:hover .arrow { transform: translateX(4px); }
+
+  /* Format grid */
+  .formats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; margin-bottom: 2.25rem; }
+  .formats div { background: var(--velvet); padding: 1.4rem 1.2rem; }
+  .formats .ext { font: 800 1.5rem/1 var(--display); font-stretch: 115%; color: var(--limelight); }
+  .formats .ext.no { color: var(--ash); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .formats p { color: var(--ash); font-size: .92rem; margin-top: .5rem; }
+
+  /* Disclosure block */
+  .disclosure { border: 1px solid var(--rule); border-radius: 22px; padding: 2.2rem; max-width: 52rem; background: rgba(255,233,199,.03); }
+  .disclosure blockquote { margin: 1.25rem 0 0; padding: 0 0 0 1.1rem; border-left: 3px solid var(--red); font: 500 1.15rem/1.45 var(--text); color: var(--paper); }
+  .disclosure blockquote + blockquote { margin-top: 1rem; }
+  .disclosure blockquote span { display: block; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ash); font-weight: 600; margin-bottom: .25rem; }
+  .disclosure .fine { color: var(--ash); margin-top: 1.5rem; font-size: .95rem; max-width: var(--measure); }
+  .disclosure .fine + .fine { margin-top: .7rem; }
+
+  /* Finale */
+  .finale { text-align: center; padding: 7rem 0 5rem; }
+  .finale h2 { margin-inline: auto; max-width: 16ch; }
+  .finale p { color: var(--ash); margin: 0 auto 2rem; max-width: 30rem; }
+  .finale .ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+  footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--ash); font-size: .9rem; }
+  footer .wrap { display: grid; gap: 1rem; }
+  footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer .legal { font-size: .82rem; opacity: .85; }
+
+  @media (max-width: 900px) { .formats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 720px) {
+    .top nav a:not(.btn):not(.lang) { display: none; }
+    .setups { grid-template-columns: 1fr; }
+    .setup + .setup { border-left: 0; border-top: 1px solid var(--rule); }
+    section { padding-top: 4rem; }
+    .disclosure { padding: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .top nav a.lang { font-weight: 600; letter-spacing: .06em; }
+  .top nav a.btn { white-space: nowrap; }
+  @media (max-width: 720px) { .top nav { gap: 1.1rem; } }
+  @media (max-width: 400px) { .top { gap: .9rem; } .top nav { gap: .9rem; } .top .brand span { font-size: 1.05rem; } .top .btn { padding: .5rem .85rem; font-size: .85rem; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="index.html" aria-label="Accueil TASTE"><img src="../taste-mark.svg" alt="" width="40" height="40">
+    <span>TASTE</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="index.html#how">Comment ça marche</a>
+    <a href="index.html#pricing">Tarifs</a>
+    <a href="hardware.html">Matériel</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+    <a class="lang" href="../faq.html" hreflang="en" lang="en" aria-label="English version" onclick="try{localStorage.setItem('taste-lang','en')}catch(e){}">EN</a>
+    <!-- TODO: replace href with the Mac App Store URL once the app record is live -->
+    <a class="btn btn-light" href="index.html#download">TASTE pour Mac</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" style="padding-top:3.5rem">
+    <div class="eyebrow">Questions fréquentes</div>
+    <h1>Avant d’entrer en scène.</h1>
+    <p class="lede">Ce qu’il vous faut, comment tout régler, ce que vous pouvez importer, et la place de l’IA dans le métier. Des réponses courtes, pour revenir vite à votre histoire.</p>
+    <nav class="chips" aria-label="Rubriques">
+      <a href="#hardware">Matériel</a>
+      <a href="#import">Import</a>
+      <a href="#ai">Assistance IA</a>
+      <a href="#speakers">Solo et tables rondes</a>
+      <a href="#disclosure">Transparence sur l’affiliation</a>
+    </nav>
+  </section>
+
+  <!-- ============ HARDWARE ============ -->
+  <section class="wrap" id="hardware">
+    <h2>Matériel</h2>
+    <p class="intro">TASTE tourne sur votre Mac et suit votre voix. Le seul équipement à ajouter : un micro que vous pouvez porter sur scène.</p>
+    <a class="guide" href="hardware.html">
+      <span><b>Le guide du matériel TASTE</b><br>Micros recommandés, comparatif, étapes d’installation et check-list du jour J.</span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <div class="faq" style="margin-top:2.5rem">
+      <details>
+        <summary>Faut-il un matériel particulier ?</summary>
+        <div class="a"><p>Non. Un Mac et son micro intégré suffisent pour écrire et répéter. Sur scène, un micro porté garde votre voix nette et proche, où que vous alliez.</p></div>
+      </details>
+      <details>
+        <summary>Quel micro recommandez-vous ?</summary>
+        <div class="a">
+          <p><b>Bien : AirPods Pro 3.</b> Excellents pour capter votre voix, et ils peuvent vous souffler vos répliques. Des écouteurs sur scène créent une petite dissonance visuelle, et le Bluetooth garde votre Mac dans un rayon d’environ 10 mètres.</p>
+          <p><b>Idéal : DJI Mic 3.</b> Un émetteur discret à clipser, avec une liaison radio robuste à longue distance : votre Mac peut rester en coulisses ou en back-office.</p>
+          <p>Comparez-les dans le <a href="hardware.html#compare">guide du matériel</a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>De quoi ai-je besoin pour utiliser TASTE ?</summary>
+        <div class="a">
+          <p>Un Mac. TASTE sort d’abord sur macOS, et un Mac avec puce Apple (M1 ou ultérieure) est recommandé pour un suivi vocal fluide et pour l’IA intégrée au Mac.</p>
+          <!-- TODO: confirm minimum macOS version and Intel support before launch -->
+          <p>Il vous faut aussi de quoi montrer votre spectacle à la salle : le projecteur ou l’écran du lieu, relié en HDMI, USB-C ou AirPlay.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Faut-il une connexion internet sur scène ?</summary>
+        <div class="a">
+          <p><b>Non.</b> Pendant le spectacle en direct, TASTE fonctionne entièrement sur votre Mac. La reconnaissance vocale tourne en local : aucune connexion réseau n’est nécessaire.</p>
+          <p>Le Wi-Fi du lieu peut lâcher sans prévenir, votre spectacle ne s’en apercevra pas : ni latence, ni coupure. Et votre voix reste sur votre Mac pendant que vous parlez.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Puis-je utiliser un autre micro, ou celui du lieu ?</summary>
+        <div class="a"><p>Oui. Tout micro que votre Mac reconnaît comme entrée audio fonctionne avec TASTE, y compris un signal venant de la console de mixage du lieu via une interface audio USB. Voir la <a href="hardware.html#setup">mise en place</a> dans le guide du matériel.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ IMPORT ============ -->
+  <section class="wrap" id="import">
+    <h2>Apportez vos supports existants</h2>
+    <p class="intro">Pas besoin de partir d’une page blanche. Importez ce que vous avez déjà, puis transformez-le en actes, temps forts et répliques.</p>
+    <div class="formats">
+      <div><div class="ext">.pptx</div><p>Présentations PowerPoint</p></div>
+      <div><div class="ext">.pdf</div><p>Diapos exportées en PDF, ou tout document</p></div>
+      <div><div class="ext">.txt</div><p>Texte brut : votre texte ou vos notes</p></div>
+      <div><div class="ext no">.key</div><p>Fichiers Keynote : à convertir d’abord (voir ci-dessous)</p></div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Quels fichiers puis-je importer ?</summary>
+        <div class="a"><p>PowerPoint (.pptx), PDF et texte brut. Le contenu importé devient la matière première de votre spectacle : vous décidez ensuite ce qui devient un temps fort, et quels mots deviennent sa réplique.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je importer mes fichiers Apple Keynote ?</summary>
+        <div class="a"><p>Pas directement. Les fichiers Keynote natifs doivent d’abord être convertis. Dans Keynote, choisissez <kbd>Fichier</kbd> › <kbd>Exporter vers</kbd> › <kbd>PowerPoint</kbd> ou <kbd>PDF</kbd>, puis importez le fichier exporté dans TASTE.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il forcément des diapos ?</summary>
+        <div class="a"><p>Non. Beaucoup d’orateurs partent d’un texte ou de quelques notes dans un fichier texte. TASTE est conçu pour les histoires, pas pour les diaporamas.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ AI ============ -->
+  <section class="wrap" id="ai">
+    <h2>L’IA vous assiste, elle n’écrit pas à votre place</h2>
+    <p class="intro">L’IA peut vous aider à travailler votre texte, votre ambiance et vos temps forts. Vous gardez la main, et vous pouvez totalement vous en passer.</p>
+    <div class="faq">
+      <details>
+        <summary>Quelle IA puis-je utiliser ?</summary>
+        <div class="a"><p>Utilisez votre meilleure IA pour travailler votre texte : <b>Mistral, Anthropic, OpenAI, Google</b>, ou tout fournisseur proposant une <b>API compatible OpenAI</b>. Ajoutez votre propre clé d’API dans les réglages de TASTE et choisissez le modèle qui vous inspire confiance.</p></div>
+      </details>
+      <details>
+        <summary>Faut-il une connexion internet pour préparer mon spectacle ?</summary>
+        <div class="a">
+          <p>Seulement si vous utilisez une IA dans le cloud. Travailler votre texte avec Mistral, Anthropic, OpenAI, Google ou un autre fournisseur passe par leur API : votre Mac doit donc être en ligne pendant la préparation.</p>
+          <p>L’écriture en mode entièrement manuel, ou avec l’IA intégrée à votre Mac, fonctionne hors ligne. Et quelle que soit votre préparation, le <b>spectacle en direct tourne en local, sans connexion</b>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Y a-t-il une IA intégrée ?</summary>
+        <div class="a"><p>Oui. Par défaut, TASTE propose une assistance limitée grâce à l’IA intégrée à votre Mac. Elle est gratuite et fonctionne sur votre machine, mais les résultats varient. Pour un vrai travail sur le texte, nous recommandons de connecter l’un des fournisseurs ci-dessus.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je utiliser TASTE sans aucune IA ?</summary>
+        <div class="a"><p>Bien sûr. Le mode entièrement manuel vous laisse écrire chaque temps fort et choisir chaque réplique vous-même, avec d’excellents résultats. L’IA est là pour accélérer votre préparation, jamais pour remplacer votre voix.</p></div>
+      </details>
+      <details>
+        <summary>Où va mon texte quand j’utilise l’IA ?</summary>
+        <div class="a"><p>Avec l’IA intégrée au Mac, votre texte reste sur votre Mac. Si vous connectez un fournisseur externe, le texte envoyé est traité par ce fournisseur, sous votre propre compte et selon ses conditions. En mode manuel, rien ne quitte votre Mac pour l’IA.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ SPEAKERS ============ -->
+  <section class="wrap" id="speakers">
+    <h2>Interventions en solo et tables rondes</h2>
+    <p class="intro">TASTE suit une voix dans toutes les formules. Les tables rondes à plusieurs voix sont une fonction premium.</p>
+    <div class="faq">
+      <details>
+        <summary>TASTE fonctionne-t-il pour un seul intervenant ?</summary>
+        <div class="a"><p>Oui. Les spectacles à un seul intervenant sont le cœur de TASTE et fonctionnent dans toutes les formules, gratuite comprise.</p></div>
+      </details>
+      <details>
+        <summary>Puis-je utiliser TASTE pour une table ronde à plusieurs intervenants ?</summary>
+        <div class="a">
+          <p>Oui. Les tables rondes sont une fonction premium, incluse dans TASTE Pro. TASTE reconnaît qui parle et attribue chaque réplique à la bonne personne : les temps forts tombent juste, quel que soit l’intervenant.</p>
+          <p>Donnez à chaque intervenant son propre micro : voir les <a href="hardware.html#panels">kits pour tables rondes</a> dans le guide du matériel.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Quelles langues TASTE comprend-il ?</summary>
+        <div class="a"><p>L’anglais et le français au lancement. D’autres langues suivront.</p></div>
+      </details>
+      <details>
+        <summary>Existe-t-il une version iPhone, iPad ou Windows ?</summary>
+        <div class="a"><p>TASTE démarre sur Mac. D’autres plateformes sont prévues.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ DISCLOSURE ============ -->
+  <section class="wrap" id="disclosure">
+    <h2>Transparence sur l’affiliation</h2>
+    <div class="disclosure">
+      <p>Certains liens de ce site renvoient vers des produits sur Amazon. Si vous achetez par leur intermédiaire, nous pouvons toucher une commission. Cela ne vous coûte rien de plus.</p>
+      <blockquote>En tant que Partenaire Amazon, l’éditeur réalise un bénéfice sur les achats remplissant les conditions requises.</blockquote>
+      <p class="fine">Nous ne recommandons que du matériel testé sur scène avec TASTE, et nous recommanderions le même équipement sans le lien. TASTE n’est ni sponsorisé ni approuvé par Apple ou DJI, et n’est pas affilié à ces sociétés.</p>
+      <p class="fine">AirPods Pro est une marque d’Apple Inc. DJI et DJI Mic sont des marques de SZ DJI Technology Co., Ltd. Amazon et le logo Amazon sont des marques d’Amazon.com, Inc. ou de ses filiales.</p>
+    </div>
+  </section>
+
+  <section class="wrap finale">
+    <h2>Une autre question ?</h2>
+    <p>Une adresse de contact arrive bientôt. En attendant, le guide du matériel répond à la plupart des questions d’installation.</p>
+    <div class="ctas">
+      <a class="btn btn-light" href="hardware.html">Lire le guide du matériel</a>
+      <a class="btn btn-quiet" href="index.html">Retour à TASTE</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>TASTE: The Art of Story Telling, Enhanced</span>
+      <span><a href="hardware.html">Guide du matériel</a> &nbsp; © 2026 tasteful.show</span>
+    </div>
+    <p class="legal">En tant que Partenaire Amazon, l’éditeur réalise un bénéfice sur les achats remplissant les conditions requises.</p>
+  </div>
+</footer>
+
+</body>
+</html>

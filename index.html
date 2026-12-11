@@ -4,8 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TASTE: The Art of Story Telling, Enhanced</title>
+<link rel="icon" type="image/svg+xml" href="taste-mark.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://tasteful.show/">
+<link rel="alternate" hreflang="fr" href="https://tasteful.show/fr/">
+<link rel="alternate" hreflang="x-default" href="https://tasteful.show/">
+<script id="lang-detect">
+(function () {
+  try {
+    var s = localStorage.getItem("taste-lang");
+    if (s === "en") return;
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (s === "fr" || (!s && /^fr\b/i.test(l))) {
+      location.replace("fr/" + location.pathname.split("/").pop() + location.search + location.hash);
+    }
+  } catch (e) {}
+})();
+</script>
 <meta name="description" content="TASTE is a Mac app for speakers. It listens as you talk and plays each beat of your story on cue. No clicker, no remote.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDx0aXRsZT5UQVNURSBhcHAgaWNvbjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhvdXNlIiBjeD0iNTAlIiBjeT0iNzglIiByPSI4MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyQTBBMEUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiMxNDA2MEEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDcwMzA1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmb2xkIiB4MT0iMCIgeDI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC40NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVBMEUxNiIgc3RvcC1vcGFjaXR5PSIwLjE4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjQ1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBiZWFtOiBhbG1vc3QgaW52aXNpYmxlIGJlaGluZCB0aGUgd2F2ZWZvcm0sIHN0cm9uZ2VzdCBqdXN0IGFib3ZlIHRoZSBmbG9vciAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmVhbSIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkYxREMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMjgiIHN0b3AtY29sb3I9IiNGRkYxREMiIHN0b3Atb3BhY2l0eT0iMC4wNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNyIgc3RvcC1jb2xvcj0iI0ZGRTlDNyIgc3RvcC1vcGFjaXR5PSIwLjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZFOUM3IiBzdG9wLW9wYWNpdHk9IjAuMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2F2ZSIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY2RTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjBENkFFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJydWciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0U2MkIxRSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNzUiIHN0b3AtY29sb3I9IiNCODFFMTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN0UxMjBEIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJwb29sIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkU5QzciIHN0b3Atb3BhY2l0eT0iMC41NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU5QzciIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI3IiByZXN1bHQ9ImIiLz4KICAgICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItMjAlIiB5PSItNTAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIyMDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNiIvPgogICAgPC9maWx0ZXI+CiAgICA8Y2xpcFBhdGggaWQ9InNxdWlyY2xlIj48cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjgyNCIgaGVpZ2h0PSI4MjQiIHJ4PSIxODYiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KCiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3NxdWlyY2xlKSI+CiAgICA8cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjgyNCIgaGVpZ2h0PSI4MjQiIGZpbGw9InVybCgjaG91c2UpIi8+CiAgICA8IS0tIGN1cnRhaW4gZm9sZHMsIGJhcmVseSB0aGVyZSAtLT4KICAgIDxnIG9wYWNpdHk9IjAuNyI+CiAgICAgIDxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9IjE2NCIgeT0iMTAwIiB3aWR0aD0iNTQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9IjgwNiIgeT0iMTAwIiB3aWR0aD0iNTQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9Ijg2MCIgeT0iMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICA8L2c+CiAgICA8IS0tIHRoZSByZWQgcm91bmQgcnVnIG9uIHN0YWdlIC0tPgogICAgPGVsbGlwc2UgY3g9IjUxMiIgY3k9Ijc3MiIgcng9IjE3NiIgcnk9IjM4IiBmaWxsPSJ1cmwoI3J1ZykiIGZpbHRlcj0idXJsKCNzb2Z0KSIgb3BhY2l0eT0iMC45NSIvPgogICAgPCEtLSBwb29sIG9mIGxpZ2h0IG9uIHRoZSBydWcgLS0+CiAgICA8ZWxsaXBzZSBjeD0iNTEyIiBjeT0iNzY4IiByeD0iMTUwIiByeT0iMzAiIGZpbGw9InVybCgjcG9vbCkiLz4KICAgIDwhLS0gc3BvdGxpZ2h0IGJlYW06IHRoZSBzdGVtIG9mIHRoZSBUIC0tPgogICAgPHBhdGggZD0iTTQ5MiAzNjAgTDUzMiAzNjAgTDYwMCA3NzAgTDQyNCA3NzAgWiIgZmlsbD0idXJsKCNiZWFtKSIvPgogICAgPCEtLSB3YXZlZm9ybTogdGhlIGNyb3NzYmFyIG9mIHRoZSBUIChpcnJlZ3VsYXIsIGxpa2UgcmVhbCBzcGVlY2gpIC0tPgogICAgPGcgZmlsbD0idXJsKCN3YXZlKSIgZmlsdGVyPSJ1cmwoI2dsb3cpIj4KICAgICAgPHJlY3QgeD0iMjczIiB5PSIzNTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMCIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjMxMSIgeT0iMzQzIiB3aWR0aD0iMjIiIGhlaWdodD0iNTgiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSIzNDkiIHk9IjMyMCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEwNCIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjM4NyIgeT0iMzQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iNDYiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI0MjUiIHk9IjMzMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjgyIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNDYzIiB5PSIyOTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNTAiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI1MDEiIHk9IjI1NCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIzNiIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjUzOSIgeT0iMzA5IiB3aWR0aD0iMjIiIGhlaWdodD0iMTI2IiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNTc3IiB5PSIyODQiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNzYiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI2MTUiIHk9IjMzNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjcwIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNjUzIiB5PSIzMTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTgiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI2OTEiIHk9IjM1MiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjQwIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNzI5IiB5PSIzNDEiIHdpZHRoPSIyMiIgaGVpZ2h0PSI2MiIgcng9IjExIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -189,7 +205,7 @@
     .anatomy, .closing { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
-    .top nav a:not(.btn) { display: none; }
+    .top nav a:not(.btn):not(.lang) { display: none; }
     .steps, .features, .plans { grid-template-columns: 1fr; }
     .plan + .plan { border-left: 0; border-top: 1px solid var(--rule); }
     .card-mock { padding: 1.2rem 1.4rem; }
@@ -202,13 +218,16 @@
     .beat { transition: none; transform: none; }
     .dot { animation: none; }
   }
+  .top nav a.lang { font-weight: 600; letter-spacing: .06em; }
+  .top nav a.btn { white-space: nowrap; }
+  @media (max-width: 720px) { .top nav { gap: 1.1rem; } }
+  @media (max-width: 400px) { .top { gap: .9rem; } .top nav { gap: .9rem; } .top .brand span { font-size: 1.05rem; } .top .btn { padding: .5rem .85rem; font-size: .85rem; } }
 </style>
 </head>
 <body>
 
 <header class="wrap top">
-  <a class="brand" href="#" aria-label="TASTE home">
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDx0aXRsZT5UQVNURSBhcHAgaWNvbjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImhvdXNlIiBjeD0iNTAlIiBjeT0iNzglIiByPSI4MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyQTBBMEUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiMxNDA2MEEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDcwMzA1Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmb2xkIiB4MT0iMCIgeDI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC40NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzVBMEUxNiIgc3RvcC1vcGFjaXR5PSIwLjE4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjQ1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBiZWFtOiBhbG1vc3QgaW52aXNpYmxlIGJlaGluZCB0aGUgd2F2ZWZvcm0sIHN0cm9uZ2VzdCBqdXN0IGFib3ZlIHRoZSBmbG9vciAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmVhbSIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkYxREMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuMjgiIHN0b3AtY29sb3I9IiNGRkYxREMiIHN0b3Atb3BhY2l0eT0iMC4wNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNyIgc3RvcC1jb2xvcj0iI0ZGRTlDNyIgc3RvcC1vcGFjaXR5PSIwLjIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZFOUM3IiBzdG9wLW9wYWNpdHk9IjAuMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2F2ZSIgeDE9IjAiIHgyPSIwIiB5MT0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY2RTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRjBENkFFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJydWciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0U2MkIxRSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNzUiIHN0b3AtY29sb3I9IiNCODFFMTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN0UxMjBEIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJwb29sIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkU5QzciIHN0b3Atb3BhY2l0eT0iMC41NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU5QzciIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI3IiByZXN1bHQ9ImIiLz4KICAgICAgPGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CiAgICA8ZmlsdGVyIGlkPSJzb2Z0IiB4PSItMjAlIiB5PSItNTAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIyMDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNiIvPgogICAgPC9maWx0ZXI+CiAgICA8Y2xpcFBhdGggaWQ9InNxdWlyY2xlIj48cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjgyNCIgaGVpZ2h0PSI4MjQiIHJ4PSIxODYiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KCiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3NxdWlyY2xlKSI+CiAgICA8cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjgyNCIgaGVpZ2h0PSI4MjQiIGZpbGw9InVybCgjaG91c2UpIi8+CiAgICA8IS0tIGN1cnRhaW4gZm9sZHMsIGJhcmVseSB0aGVyZSAtLT4KICAgIDxnIG9wYWNpdHk9IjAuNyI+CiAgICAgIDxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9IjE2NCIgeT0iMTAwIiB3aWR0aD0iNTQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9IjgwNiIgeT0iMTAwIiB3aWR0aD0iNTQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICAgIDxyZWN0IHg9Ijg2MCIgeT0iMTAwIiB3aWR0aD0iNjQiIGhlaWdodD0iODI0IiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgICA8L2c+CiAgICA8IS0tIHRoZSByZWQgcm91bmQgcnVnIG9uIHN0YWdlIC0tPgogICAgPGVsbGlwc2UgY3g9IjUxMiIgY3k9Ijc3MiIgcng9IjE3NiIgcnk9IjM4IiBmaWxsPSJ1cmwoI3J1ZykiIGZpbHRlcj0idXJsKCNzb2Z0KSIgb3BhY2l0eT0iMC45NSIvPgogICAgPCEtLSBwb29sIG9mIGxpZ2h0IG9uIHRoZSBydWcgLS0+CiAgICA8ZWxsaXBzZSBjeD0iNTEyIiBjeT0iNzY4IiByeD0iMTUwIiByeT0iMzAiIGZpbGw9InVybCgjcG9vbCkiLz4KICAgIDwhLS0gc3BvdGxpZ2h0IGJlYW06IHRoZSBzdGVtIG9mIHRoZSBUIC0tPgogICAgPHBhdGggZD0iTTQ5MiAzNjAgTDUzMiAzNjAgTDYwMCA3NzAgTDQyNCA3NzAgWiIgZmlsbD0idXJsKCNiZWFtKSIvPgogICAgPCEtLSB3YXZlZm9ybTogdGhlIGNyb3NzYmFyIG9mIHRoZSBUIChpcnJlZ3VsYXIsIGxpa2UgcmVhbCBzcGVlY2gpIC0tPgogICAgPGcgZmlsbD0idXJsKCN3YXZlKSIgZmlsdGVyPSJ1cmwoI2dsb3cpIj4KICAgICAgPHJlY3QgeD0iMjczIiB5PSIzNTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMCIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjMxMSIgeT0iMzQzIiB3aWR0aD0iMjIiIGhlaWdodD0iNTgiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSIzNDkiIHk9IjMyMCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEwNCIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjM4NyIgeT0iMzQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iNDYiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI0MjUiIHk9IjMzMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjgyIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNDYzIiB5PSIyOTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNTAiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI1MDEiIHk9IjI1NCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIzNiIgcng9IjExIi8+CiAgICAgIDxyZWN0IHg9IjUzOSIgeT0iMzA5IiB3aWR0aD0iMjIiIGhlaWdodD0iMTI2IiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNTc3IiB5PSIyODQiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxNzYiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI2MTUiIHk9IjMzNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjcwIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNjUzIiB5PSIzMTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTgiIHJ4PSIxMSIvPgogICAgICA8cmVjdCB4PSI2OTEiIHk9IjM1MiIgd2lkdGg9IjIyIiBoZWlnaHQ9IjQwIiByeD0iMTEiLz4KICAgICAgPHJlY3QgeD0iNzI5IiB5PSIzNDEiIHdpZHRoPSIyMiIgaGVpZ2h0PSI2MiIgcng9IjExIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" alt="">
+  <a class="brand" href="#" aria-label="TASTE home"><img src="taste-mark.svg" alt="" width="40" height="40">
     <span>TASTE</span>
   </a>
   <nav aria-label="Main">
@@ -216,6 +235,7 @@
     <a href="#pricing">Pricing</a>
     <a href="hardware.html">Hardware</a>
     <a href="faq.html">FAQ</a>
+    <a class="lang" href="fr/index.html" hreflang="fr" lang="fr" aria-label="Version française" onclick="try{localStorage.setItem('taste-lang','fr')}catch(e){}">FR</a>
     <!-- TODO: replace href with the Mac App Store URL once the app record is live -->
     <a class="btn btn-light" href="#download">Get TASTE for Mac</a>
   </nav>
@@ -340,7 +360,7 @@
         </ul>
       </div>
     </div>
-    <p class="events">Producing a conference or a corporate event? A plan for organisers and agencies is on the way. <a href="mailto:hello@tasteful.show">Tell us what you need</a>.</p>
+    <p class="events">Producing a conference or a corporate event? A plan for organisers and agencies is on the way.</p>
   </section>
 
   <section class="wrap" id="faq">
@@ -369,7 +389,7 @@
 <footer>
   <div class="wrap">
     <span>TASTE: The Art of Story Telling, Enhanced</span>
-    <span><a href="hardware.html">Hardware guide</a> &nbsp; <a href="faq.html">FAQ</a> &nbsp; <a href="mailto:hello@tasteful.show">hello@tasteful.show</a> &nbsp; © 2026 tasteful.show</span>
+    <span><a href="hardware.html">Hardware guide</a> &nbsp; <a href="faq.html">FAQ</a> &nbsp; © 2026 tasteful.show</span>
   </div>
 </footer>
 
