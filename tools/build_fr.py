@@ -40,6 +40,8 @@ TEXT = {
     "Told live.": "Racontée en direct.",
     "Just the story.": "Juste l'histoire.",
     "Why TASTE": "Pourquoi TASTE",
+    "Register for early access": "Inscrivez-vous en avant-première",
+    "TASTE is coming to the Mac App Store. Register now to get it first.": "TASTE arrive sur le Mac App Store. Inscrivez-vous pour l'avoir en premier.",
     "Live moments will matter": "Le direct comptera",
     "more": "davantage",
     ", not less.": ", pas moins.",
