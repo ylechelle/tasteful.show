@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 PAGES = ["index.html", "faq.html", "hardware.html"]
-ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png"]
+ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png", "assets/stage-dither.png", "assets/hero.jpg", "assets/hero-portrait.jpg"]
 
 # Vocabulary: Show > Acts > Beats > Cues  ->  Spectacle > Actes > Temps forts > Répliques
 # Brand lines kept in English on purpose: "The Art of Story Telling, Enhanced" (spells TASTE)
@@ -36,13 +36,29 @@ TEXT = {
     "Download on the Mac App Store": "Télécharger dans le Mac App Store",
     "Coming soon": "Bientôt",
     "See how a show comes together": "Voir comment se construit un spectacle",
-    "Three years.": "Trois ans.",
-    "One idea.": "Une idée.",
-    "1 customer": "1 client",
-    "and a prototype that kept breaking": "et un prototype qui tombait sans cesse en panne",
-    "40,000 teams": "40 000 équipes",
-    "start their day with us": "commencent leur journée avec nous",
-    "We listened.": "Nous avons écouté.",
+    "One story.": "Une histoire.",
+    "Told live.": "Racontée en direct.",
+    "Just the story.": "Juste l'histoire.",
+    "Why TASTE": "Pourquoi TASTE",
+    "Live moments will matter": "Le direct comptera",
+    "more": "davantage",
+    ", not less.": ", pas moins.",
+    "AI will saturate our screens and numb our senses. That is exactly why the room, the voice and the moment we share are about to become precious again.":
+        "L'IA va saturer nos écrans et engourdir nos sens. C'est précisément pour cela que la salle, la voix et le moment partagé vont redevenir précieux.",
+    "Lights down.": "Noir salle.",
+    "The room leans in.": "Le public retient son souffle.",
+    "The stage follows.": "La scène suit.",
+    "No clicker. No remote.": "Sans clicker. Sans télécommande.",
+    "See it in action": "Voir la démo",
+    "Speak, and the stage follows": "Parlez, la scène suit",
+    "A show running in TASTE. The caption is the speaker; each red word is a cue.":
+        "Un spectacle joué dans TASTE. La légende, c'est l'orateur ; chaque mot en rouge est une réplique.",
+    "Cue: “the lights go down”": "Réplique : « la salle s'éteint »",
+    "TASTE is a technologist’s answer: put the machine at the service of the room, so the speaker can look at the audience and nothing else.":
+        "TASTE est une réponse de technologue : mettre la machine au service de la salle, pour que l'orateur ne regarde que son public.",
+    "Founder of TASTE": "Fondateur de TASTE",
+    "Your keynote, 15 minutes": "Votre keynote, 15 minutes",
+    "The turning point": "Le tournant",
     "Listening": "À l'écoute",
     "Act 1, beat 1": "Acte 1, temps fort 1",
     "Replay": "Rejouer",
@@ -72,10 +88,7 @@ TEXT = {
     "One moment the audience sees: an image, a number, a line.": "Un moment que le public voit : une image, un chiffre, une phrase.",
     "Cue": "Réplique",
     "What you say that brings the beat on stage.": "Ce que vous dites pour faire entrer le temps fort en scène.",
-    "The founder story, 18 minutes": "L'histoire du fondateur, 18 minutes",
     "Act 2": "Acte 2",
-    "From one customer to many": "D'un client à des milliers",
-    "Cue: “forty thousand teams”": "Réplique : « quarante mille équipes »",
     "Built for the moment you walk on": "Pensé pour le moment où vous entrez en scène",
     "Everything in TASTE serves one goal: you look at the room, never at a laptop.":
         "Tout dans TASTE sert un seul but : vous regardez la salle, jamais un ordinateur.",
@@ -88,9 +101,6 @@ TEXT = {
     "Cinematic by default": "Cinématographique par défaut",
     "Beats fade, settle and hold like a film title. Pick a style for the whole show and every beat follows it.":
         "Les temps forts apparaissent, se posent et tiennent comme un titre de film. Choisissez un style pour tout le spectacle, et chaque temps fort le suit.",
-    "A coach in your ear": "Un coach dans l'oreille",
-    "Wear an earpiece and TASTE can whisper the next cue or a time check during rehearsal and on stage.":
-        "Portez une oreillette et TASTE peut vous souffler la prochaine réplique ou un point sur le temps, en répétition comme sur scène.",
     "AI that preps with you": "Une IA qui prépare avec vous",
     "Draft beats from your notes, mood and references. Use the AI built into your Mac, or bring your own API key. Same on every plan.":
         "Rédigez des temps forts à partir de vos notes, d'une ambiance et de références. Utilisez l'IA intégrée à votre Mac, ou votre propre clé d'API. Dans toutes les formules.",
@@ -151,8 +161,8 @@ TEXT = {
         "Non. Un Mac et son micro intégré suffisent pour écrire et répéter. Sur scène, un micro porté garde votre voix nette et proche, où que vous alliez.",
     "Which microphone do you recommend?": "Quel micro recommandez-vous ?",
     "Good: AirPods Pro 3.": "Bien : AirPods Pro 3.",
-    "Great at catching your voice, and they can whisper your cues. Earbuds on stage create some visual dissonance, and Bluetooth keeps your Mac within roughly 10 metres.":
-        "Excellents pour capter votre voix, et ils peuvent vous souffler vos répliques. Des écouteurs sur scène créent une petite dissonance visuelle, et le Bluetooth garde votre Mac dans un rayon d'environ 10 mètres.",
+    "Great at catching your voice, and you may already own a pair. Earbuds on stage create some visual dissonance, and Bluetooth keeps your Mac within roughly 10 metres.":
+        "Excellents pour capter votre voix, et vous en avez peut-être déjà une paire. Des écouteurs sur scène créent une petite dissonance visuelle, et le Bluetooth garde votre Mac dans un rayon d'environ 10 mètres.",
     "Best: DJI Mic 3.": "Idéal : DJI Mic 3.",
     "A discreet clip-on transmitter with long-distance radio resilience, so your Mac can stay backstage or in the back office.":
         "Un émetteur discret à clipser, avec une liaison radio robuste à longue distance : votre Mac peut rester en coulisses ou en back-office.",
@@ -259,8 +269,6 @@ TEXT = {
     "Great at catching your voice, and you may already own a pair.": "Excellents pour capter votre voix, et vous en avez peut-être déjà une paire.",
     "Clear voice pickup": "Captation nette de la voix",
     "close to your mouth, even when you turn away from the audience.": "au plus près de la bouche, même quand vous vous détournez du public.",
-    "Doubles as your earpiece:": "Fait aussi office d'oreillette :",
-    "TASTE can whisper your next cue or a time check.": "TASTE peut vous souffler la prochaine réplique ou un point sur le temps.",
     "Trade-off:": "Le compromis :",
     "earbuds on stage create some visual dissonance, and Bluetooth keeps your Mac within roughly 10 metres.":
         "des écouteurs sur scène créent une petite dissonance visuelle, et le Bluetooth garde votre Mac dans un rayon d'environ 10 mètres.",
@@ -294,9 +302,7 @@ TEXT = {
     "Look on stage": "Allure sur scène",
     "Earbuds visible": "Écouteurs visibles",
     "A small clip on your collar": "Un petit clip au col",
-    "Cues whispered in your ear": "Répliques soufflées à l'oreille",
     "Built in": "Intégré",
-    "Add a separate earpiece": "Ajouter une oreillette séparée",
     "Panels": "Tables rondes",
     "Not recommended": "Déconseillé",
     "One transmitter per speaker": "Un émetteur par intervenant",
@@ -370,9 +376,6 @@ TEXT = {
     "Can I use a handheld microphone?": "Puis-je utiliser un micro à main ?",
     "It works, but you lose the magic of having both hands free to tell your story. A clip-on transmitter is the better fit for TASTE.":
         "Ça marche, mais vous perdez la magie d'avoir les deux mains libres pour raconter votre histoire. Un émetteur à clipser convient mieux à TASTE.",
-    "Can I combine DJI Mic 3 with an earpiece?": "Puis-je associer le DJI Mic 3 à une oreillette ?",
-    "Yes. DJI Mic 3 carries your voice while a discreet earpiece connected to your Mac carries TASTE's whispered cues. Keep the earpiece within its own wireless range of the Mac.":
-        "Oui. Le DJI Mic 3 transmet votre voix, tandis qu'une oreillette discrète reliée à votre Mac vous transmet les répliques soufflées par TASTE. Gardez l'oreillette à portée sans fil du Mac.",
     "More questions about imports, AI and pricing are in the": "Les autres questions sur l'import, l'IA et les tarifs sont dans la",
     "full FAQ": "FAQ complète",
     "The Amazon links on this page are affiliate links. If you buy through them, we may earn a commission. It costs you nothing extra.":
@@ -401,13 +404,13 @@ ATTR = {
 # Raw substitutions: scripts, prices, and anything split across markup.
 RAW = [
     # index demo
-    ('text: "Three years ago, we had", cue: "one customer", after: "and a prototype that kept breaking."',
-     'text: "Il y a trois ans, nous avions", cue: "un seul client", after: "et un prototype qui tombait sans cesse en panne."'),
-    ('text: "Today,", cue: "forty thousand teams", after: "start their day with us."',
-     'text: "Aujourd\'hui,", cue: "quarante mille équipes", after: "commencent leur journée avec nous."'),
-    ('text: "And the reason is simple:", cue: "we listened."',
-     'text: "Et la raison est simple :", cue: "nous avons écouté."'),
-    ('"Act 2, beat 1"', '"Acte 2, temps fort 1"'),
+    ('text: "When", cue: "the lights go down,", after: "the room leans in."',
+     'text: "Quand", cue: "la salle s\'éteint,", after: "le public retient son souffle."'),
+    ('text: "You speak, and", cue: "the stage follows", after: "on every word."',
+     'text: "Vous parlez, et", cue: "la scène suit", after: "à chaque mot."'),
+    ('text: "Nothing between you, the room and", cue: "the story."',
+     'text: "Rien entre vous, la salle et", cue: "l\'histoire."'),
+    ('"Act 1, beat 1"', '"Acte 1, temps fort 1"'),
     ('"Act " + line.act + ", beat 1"', '"Acte " + line.act + ", temps fort 1"'),
     ('"Listening"', '"À l\'écoute"'),
     ('"Cue heard: "', '"Réplique entendue : "'),
@@ -434,7 +437,7 @@ RAW = [
 
 # Strings deliberately left in English (brand and product names).
 KEEP = {
-    "TASTE", "FAQ", "EN", "Pro", "Premium", "Questions", "Bluetooth", "PowerPoint", "PDF", "France",
+    "TASTE", "FAQ", "EN", "Yann Lechelle", "Pro", "Premium", "Questions", "Bluetooth", "PowerPoint", "PDF", "France",
     "TASTE: The Art of Story Telling, Enhanced", "The Art of Story Telling, Enhanced", "Told with TASTE",
     "AirPods Pro 3", "DJI Mic 3", "Mistral, Anthropic, OpenAI, Google", ".pptx", ".pdf", ".txt", ".key",
 }

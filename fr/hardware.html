@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="fr" href="https://tasteful.show/fr/hardware.html">
 <link rel="alternate" hreflang="x-default" href="https://tasteful.show/hardware.html">
 <meta name="claude:search" content="Hardware guide for TASTE, a voice-synced keynote app for the Mac. Compares AirPods Pro 3 and DJI Mic 3 for hands-free speaking, with an interactive stage plan showing where the Mac can sit, setup steps, panel kits, Mac requirements and a show-day checklist. Dark velvet theatre look with red accents; a gear guide or buyer's guide page with an Amazon affiliate disclosure.">
+<meta name="theme-color" content="#0E0507">
 <meta name="description" content="Les micros que nous recommandons pour TASTE, comment les installer avec votre Mac, et une check-list du jour J. Mains libres, sans télécommande.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +54,7 @@
 </style>
 </head>
 <body>
+<div class="stagebg" aria-hidden="true"></div>
 
 <style>
   .top { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; }
@@ -66,7 +68,7 @@
   .top nav a.btn-light { color: #fff; }
   @media (max-width: 720px) { .top nav a:not(.btn):not(.lang) { display: none; } }
 </style>
-<header class="wrap top">
+<header class="headband"><div class="wrap top">
   <a class="brand" href="index.html" aria-label="Accueil TASTE"><img src="../taste-mark.svg" alt="" width="40" height="40">
     <span>TASTE</span>
   </a>
@@ -79,7 +81,7 @@
     <!-- TODO: replace href with the Mac App Store URL once the app record is live -->
     <a class="btn btn-light" href="index.html#download">TASTE pour Mac</a>
   </nav>
-</header>
+</div></header>
 
 <style>
   .hero { padding: 3.5rem 0 0; }
@@ -104,7 +106,7 @@
   .plan figcaption { margin-top: .9rem; color: var(--ash); font-size: .95rem; max-width: 46rem; min-height: 3.2em; }
 </style>
 <main>
-<section class="wrap hero" style="padding-top:3.5rem">
+<section class="band dark hero"><div class="wrap">
   <div class="eyebrow">Guide du matériel</div>
   <h1>L’équipement pour la scène.</h1>
   <p class="lede">TASTE suit votre voix : le seul équipement qui compte est un micro que vous pouvez porter. Choisissez le bon, et votre Mac reste hors de vue pendant que vous occupez toute la scène.</p>
@@ -147,7 +149,7 @@
     </div>
     <figcaption id="plan-cap" aria-live="polite"></figcaption>
   </figure>
-</section>
+</div></section>
 
 <style>
   .setups { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 22px; overflow: hidden; }
@@ -167,7 +169,7 @@
   .disclose-inline svg { flex: none; margin-top: .25rem; }
   @media (max-width: 720px) { .setups { grid-template-columns: 1fr; } .setup + .setup { border-left: 0; border-top: 1px solid var(--rule); } .setup { padding: 1.6rem; } }
 </style>
-<section class="wrap" id="recommended">
+<section class="band light" id="recommended"><div class="wrap">
   <h2>Deux installations que nous recommandons</h2>
   <p class="intro">Les deux fonctionnent parfaitement avec TASTE. Le choix dépend de la taille de la salle, et du degré de discrétion que vous voulez pour la technique.</p>
   <div class="setups">
@@ -177,7 +179,6 @@
       <p class="why">Excellents pour capter votre voix, et vous en avez peut-être déjà une paire.</p>
       <ul>
         <li><b>Captation nette de la voix</b> au plus près de la bouche, même quand vous vous détournez du public.</li>
-        <li><b>Fait aussi office d’oreillette :</b> TASTE peut vous souffler la prochaine réplique ou un point sur le temps.</li>
         <li><b>Le compromis :</b> des écouteurs sur scène créent une petite dissonance visuelle, et le Bluetooth garde votre Mac dans un rayon d’environ 10 mètres.</li>
       </ul>
       <a class="btn btn-quiet" href="https://link.amazon/B032LQf73" target="_blank" rel="sponsored nofollow noopener">Voir sur Amazon</a>
@@ -198,7 +199,7 @@
     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#D7261C" stroke-width="1.5"/><rect x="7.25" y="7" width="1.5" height="5" rx=".75" fill="#D7261C"/><circle cx="8" cy="4.8" r=".9" fill="#D7261C"/></svg>
     <span>Les liens Amazon ci-dessus sont des liens affiliés. En tant que Partenaire Amazon, l’éditeur réalise un bénéfice sur les achats remplissant les conditions requises. <a href="#disclosure">En savoir plus</a>.</span>
   </p>
-</section>
+</div></section>
 
 <style>
   table { width: 100%; border-collapse: collapse; font-size: 1rem; }
@@ -217,7 +218,7 @@
     .stack td::before { content: attr(data-l) ": "; color: var(--ash); }
   }
 </style>
-<section class="wrap" id="compare">
+<section class="band dark" id="compare"><div class="wrap">
   <h2>Côte à côte</h2>
   <p class="intro">En bref : AirPods Pro 3 pour les petites salles et les répétitions, DJI Mic 3 pour les keynotes, les grandes salles et les tables rondes.</p>
   <div class="cmp">
@@ -228,14 +229,13 @@
         <tr><th scope="row">Portée</th><td data-l="AirPods Pro 3">Environ 10 m</td><td data-l="DJI Mic 3">Jusqu’à 400 m en terrain dégagé, sans interférences</td></tr>
         <tr><th scope="row">Où placer votre Mac</th><td data-l="AirPods Pro 3">Près de la scène</td><td data-l="DJI Mic 3">Coulisses, régie ou back-office</td></tr>
         <tr><th scope="row">Allure sur scène</th><td data-l="AirPods Pro 3">Écouteurs visibles</td><td data-l="DJI Mic 3">Un petit clip au col</td></tr>
-        <tr><th scope="row">Répliques soufflées à l’oreille</th><td data-l="AirPods Pro 3">Intégré</td><td data-l="DJI Mic 3">Ajouter une oreillette séparée</td></tr>
         <tr><th scope="row">Tables rondes <span class="premium">Premium</span></th><td data-l="AirPods Pro 3">Déconseillé</td><td data-l="DJI Mic 3">Un émetteur par intervenant</td></tr>
         <tr><th scope="row">Enregistrement de secours</th><td data-l="AirPods Pro 3">Non</td><td data-l="DJI Mic 3">Enregistrement interne 32 bits flottant</td></tr>
         <tr><th scope="row">Idéal pour</th><td data-l="AirPods Pro 3">Petites et moyennes salles, répétitions</td><td data-l="DJI Mic 3">Keynotes, grandes salles, tables rondes</td></tr>
       </tbody>
     </table>
   </div>
-</section>
+</div></section>
 
 <style>
   .faq { max-width: 48rem; }
@@ -253,7 +253,7 @@
   .faq .a b { color: var(--paper); font-weight: 600; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
-<section class="wrap" id="setup">
+<section class="band light" id="setup"><div class="wrap">
   <h2>Installation</h2>
   <p class="intro">Dix minutes de préparation le jour J sauvent le spectacle.</p>
   <div class="faq">
@@ -290,7 +290,7 @@
       </div>
     </details>
   </div>
-</section>
+</div></section>
 
 <style>
   .panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
@@ -302,7 +302,7 @@
   .rx { margin-top: .8rem; border-radius: 16px; padding: 1rem; text-align: center; background: rgba(215,38,28,.12); color: #FF7A70; font-weight: 600; }
   @media (max-width: 820px) { .panel { grid-template-columns: 1fr; gap: 2rem; } }
 </style>
-<section class="wrap" id="panels">
+<section class="band dark" id="panels"><div class="wrap">
   <div class="panel">
     <div>
       <h2>Tables rondes : un micro par voix <span class="premium">Premium</span></h2>
@@ -318,7 +318,7 @@
       <div class="rx">Un récepteur sur votre Mac</div>
     </div>
   </div>
-</section>
+</div></section>
 
 <style>
   .check { max-width: 48rem; border: 1px solid var(--rule); border-radius: 22px; padding: 1rem 1.6rem 1.4rem; }
@@ -332,25 +332,24 @@
   .check-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; color: var(--ash); font-size: .95rem; }
   .check-foot button { background: none; border: 0; color: var(--ash); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
 </style>
-<section class="wrap" id="checklist">
+<section class="band light" id="checklist"><div class="wrap">
   <h2>Check-list du jour J</h2>
   <p class="intro">Cochez au fur et à mesure en coulisses. Votre progression reste dans ce navigateur.</p>
   <div class="check">
     <ul id="list"></ul>
     <div class="check-foot"><span id="count" aria-live="polite"></span><button type="button" id="reset">Recommencer</button></div>
   </div>
-</section>
+</div></section>
 
-<section class="wrap" id="questions">
+<section class="band dark" id="questions"><div class="wrap">
   <h2>Questions sur le matériel</h2>
   <div class="faq">
     <details><summary>Faut-il un matériel particulier pour utiliser TASTE ?</summary><div class="a"><p>Non. Le micro intégré de votre Mac est parfait pour écrire et répéter à votre bureau. Sur scène, un micro porté garde votre voix nette et proche, quelle que soit l’acoustique de la salle et où que vous alliez.</p></div></details>
     <details><summary>Puis-je utiliser un autre micro, sans fil ou filaire ?</summary><div class="a"><p>Oui. Tout micro que votre Mac reconnaît comme entrée audio fonctionne avec TASTE, directement en USB ou via une interface audio. Les deux installations ci-dessus sont simplement celles que nous recommandons.</p></div></details>
     <details><summary>Puis-je utiliser un micro à main ?</summary><div class="a"><p>Ça marche, mais vous perdez la magie d’avoir les deux mains libres pour raconter votre histoire. Un émetteur à clipser convient mieux à TASTE.</p></div></details>
-    <details><summary>Puis-je associer le DJI Mic 3 à une oreillette ?</summary><div class="a"><p>Oui. Le DJI Mic 3 transmet votre voix, tandis qu’une oreillette discrète reliée à votre Mac vous transmet les répliques soufflées par TASTE. Gardez l’oreillette à portée sans fil du Mac.</p></div></details>
   </div>
   <p style="margin-top:1.5rem;color:var(--ash)">Les autres questions sur l’import, l’IA et les tarifs sont dans la <a href="faq.html">FAQ complète</a>.</p>
-</section>
+</div></section>
 
 <style>
   .disclosure { border: 1px solid var(--rule); border-radius: 22px; padding: 2.2rem; max-width: 52rem; background: rgba(255,233,199,.03); }
@@ -368,7 +367,7 @@
   footer .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
   footer .legal { font-size: .82rem; opacity: .85; }
 </style>
-<section class="wrap" id="disclosure">
+<section class="band light" id="disclosure"><div class="wrap">
   <h2>Transparence sur l’affiliation</h2>
   <div class="disclosure">
     <p>Les liens Amazon de cette page sont des liens affiliés. Si vous achetez par leur intermédiaire, nous pouvons toucher une commission. Cela ne vous coûte rien de plus.</p>
@@ -376,9 +375,9 @@
     <p class="fine">Nous ne recommandons que du matériel testé sur scène avec TASTE, et nous recommanderions le même équipement sans le lien. TASTE n’est ni sponsorisé ni approuvé par Apple ou DJI, et n’est pas affilié à ces sociétés.</p>
     <p class="fine">AirPods Pro est une marque d’Apple Inc. DJI et DJI Mic sont des marques de SZ DJI Technology Co., Ltd. Amazon et le logo Amazon sont des marques d’Amazon.com, Inc. ou de ses filiales.</p>
   </div>
-</section>
+</div></section>
 
-<section class="wrap finale">
+<section class="band dark finale"><div class="wrap">
   <h2>Matériel prêt. Place à l’histoire.</h2>
   <p>TASTE arrive sur le Mac App Store.</p>
   <div class="ctas">
@@ -386,7 +385,7 @@
     <a class="btn btn-light" href="index.html#download">TASTE pour Mac</a>
     <a class="btn btn-quiet" href="faq.html">Lire la FAQ</a>
   </div>
-</section>
+</div></section>
 </main>
 
 <footer>
@@ -454,5 +453,40 @@
   render();
 }
 </script>
+
+<style id="house">
+  /* House lights: the same system as the home page. Dark bands show the dithered stage behind them,
+     light bands are the room with the lights up. Accent: gilt. */
+  :root { --gilt: #C9A45C; --gilt-ink: #85601F; --house: #F3EADB; --ink: #1E0D10; --ink-2: #6E5B55; --red-ink: #B81E16; }
+  :focus-visible { outline-color: var(--gilt); }
+  .stagebg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #070304 url("../assets/stage-dither.png") center 62% / cover no-repeat; image-rendering: pixelated; }
+  body { background: var(--velvet); }
+  .headband { background: rgba(14,5,7,.9); }
+  .band { padding: 5.5rem 0; scroll-margin-top: 0; }
+  .band.dark { background: rgba(14,5,7,.88); }
+  .band.hero { padding: 2.5rem 0 5.5rem; background: linear-gradient(rgba(14,5,7,.9), rgba(14,5,7,.8)); }
+  .band.light { --paper: var(--ink); --ash: var(--ink-2); --rule: rgba(30,13,16,.14); --limelight: var(--red-ink); --velvet: var(--house);
+    background: var(--house); color: var(--ink); }
+  .light + .dark, .dark + .light { box-shadow: 0 -1px 0 rgba(201,164,92,.35); }
+  .eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1.1rem; font: 600 .8rem/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--gilt); }
+  .eyebrow::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
+  .dark li::marker { color: var(--gilt); }
+  .chips a:hover { box-shadow: inset 0 0 0 1px var(--gilt); }
+  .btn-quiet:hover { box-shadow: inset 0 0 0 1px var(--gilt); }
+  /* light-band fixes for colours the components set directly */
+  .light .tier.good { background: rgba(30,13,16,.07); }
+  .light .tier.best, .light thead th:last-child, .light .premium, .light .rx { color: var(--red-ink); }
+  .light thead th { border-bottom-color: rgba(30,13,16,.3); }
+  .light .check input { box-shadow: inset 0 0 0 1.5px rgba(30,13,16,.35); }
+  .light .disclosure { background: rgba(255,255,255,.5); }
+  .light .guide .arrow, .light .faq summary::after { color: var(--red-ink); }
+  .light .voice .dot { box-shadow: none; }
+  /* finale: the stage shows through */
+  .band.finale { padding: 10rem 0 8rem; background: linear-gradient(rgba(14,5,7,.75), rgba(14,5,7,.35) 50%, rgba(14,5,7,.85)); }
+  .finale h2 { text-shadow: 0 2px 30px rgba(0,0,0,.8); }
+  .finale p { color: var(--paper); text-shadow: 0 1px 16px rgba(0,0,0,.9); }
+  footer { background: var(--velvet-deep); border-top: 1px solid rgba(201,164,92,.3); }
+  @media (max-width: 720px) { .band { padding: 4rem 0; } .band.hero { padding: 1.5rem 0 4rem; } .band.finale { padding: 7rem 0 6rem; } }
+</style>
 </body>
 </html>
