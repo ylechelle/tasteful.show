@@ -386,6 +386,10 @@ TEXT = {
 }
 
 ATTR = {
+    "Speak, and the stage follows. TASTE is a Mac app that listens as you talk and plays each moment of your story on cue. No clicker, no remote.":
+        "Parlez, la scène suit. TASTE est une app Mac qui vous écoute et lance chaque moment de votre récit pile sur la réplique. Sans clicker, sans télécommande.",
+    "TASTE: a speaker on a red round rug in a full theatre. Speak, and the stage follows.":
+        "TASTE : un orateur sur un tapis rouge rond, dans un théâtre plein. Parlez, la scène suit.",
     "TASTE is a Mac app for speakers. It listens as you talk and plays each beat of your story on cue. No clicker, no remote.":
         "TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque temps fort de votre récit sur sa réplique. Sans clicker, sans télécommande.",
     "TASTE home": "Accueil TASTE",
@@ -403,6 +407,12 @@ ATTR = {
 
 # Raw substitutions: scripts, prices, and anything split across markup.
 RAW = [
+    # social cards and canonical: French URL, French card, French locale
+    ('<link rel="canonical" href="https://tasteful.show/', '<link rel="canonical" href="https://tasteful.show/fr/'),
+    ('<meta property="og:url" content="https://tasteful.show/', '<meta property="og:url" content="https://tasteful.show/fr/'),
+    ('https://tasteful.show/assets/og.jpg', 'https://tasteful.show/assets/og-fr.jpg'),
+    ('property="og:locale" content="en_US"', 'property="og:locale" content="fr_FR"'),
+    ('property="og:locale:alternate" content="fr_FR"', 'property="og:locale:alternate" content="en_US"'),
     # index demo
     ('text: "When", cue: "the lights go down,", after: "the room leans in."',
      'text: "Quand", cue: "la salle s\'éteint,", after: "le public retient son souffle."'),
