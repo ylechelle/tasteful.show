@@ -508,6 +508,8 @@ def build(src):
                   "onclick=\"try{localStorage.setItem('taste-lang','en')}catch(e){}\">EN</a>", html)
     for a in ASSETS:
         html = html.replace(f'"{a}"', f'"../{a}"')
+    # Early-access buttons: tasteful.live picks its language from the URL only, French lives under /fr.
+    html = html.replace('href="https://tasteful.live"', 'href="https://tasteful.live/fr"')
     # Translate text and attributes outside <script>/<style>.
     parts = re.split(r"(<(?:script|style)\b.*?</(?:script|style)>)", html, flags=re.S)
     out = []
