@@ -40,6 +40,22 @@ TEXT = {
     "Told live.": "Racontée en direct.",
     "Just the story.": "Juste l'histoire.",
     "Why TASTE": "Pourquoi TASTE",
+    "On the free plan, every show opens and closes with a card the audience can scan to discover TASTE. The free plan publishes nothing about you or your show to the web. With Pro, the card points to your own link.":
+        "Avec l'offre gratuite, chaque spectacle s'ouvre et se ferme sur une carte que le public peut scanner pour découvrir TASTE. L'offre gratuite ne publie rien sur vous ni sur votre spectacle. Avec Pro, la carte pointe vers votre propre lien.",
+    "Voice cues and rehearsal are in both plans. The free plan stays on your Mac and puts nothing on the web. Pro takes your show beyond the room.":
+        "Les répliques vocales et la répétition sont dans les deux offres. L'offre gratuite reste sur votre Mac et ne met rien en ligne. Pro emmène votre spectacle au-delà de la salle.",
+    "Nothing published online: your show stays on your Mac": "Rien n'est publié en ligne : votre spectacle reste sur votre Mac",
+    "Live, high-quality streaming of your show, with real-time translation": "Diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel",
+    "For coaches and moderators: dedicated tools and a marketplace": "Pour les coachs et les modérateurs : des outils dédiés et une place de marché",
+    "No. The live show runs entirely on your Mac, and voice recognition is done locally. A connection is only needed if you prepare your script with a cloud AI, or, on Pro, to stream your show live.":
+        "Non. Le spectacle en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n'est utile que si vous préparez votre texte avec une IA dans le cloud ou, avec Pro, pour diffuser votre spectacle en direct.",
+    "The free plan never puts anything online. Live streaming with real-time translation, coming to TASTE Pro, will need a connection.":
+        "L'offre gratuite ne met jamais rien en ligne. La diffusion en direct avec traduction en temps réel, bientôt dans TASTE Pro, demandera une connexion.",
+    "Pro will also bring dedicated tools for coaches and moderators, including a marketplace.":
+        "Pro apportera aussi des outils dédiés aux coachs et aux modérateurs, avec une place de marché.",
+    "Can I stream my show or translate it live?": "Puis-je diffuser mon spectacle ou le traduire en direct ?",
+    "That's coming to TASTE Pro: high-quality live streaming of your show, with real-time translation. The free plan stays entirely on your Mac and publishes nothing to the web.":
+        "C'est pour bientôt dans TASTE Pro : la diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel. L'offre gratuite reste entièrement sur votre Mac et ne publie rien sur le web.",
     "Register for early access": "Inscrivez-vous en avant-première",
     "TASTE is coming to the Mac App Store. Register now to get it first.": "TASTE arrive sur le Mac App Store. Inscrivez-vous pour l'avoir en premier.",
     "Live moments will matter": "Le direct comptera",
