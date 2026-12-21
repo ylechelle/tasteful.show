@@ -31,8 +31,8 @@ TEXT = {
     "No.": "Non.",
     "No": "Non",
     # ---------- index ----------
-    "Speak, and the stage follows. TASTE is a Mac app for speakers. It listens as you talk and plays each moment of your story on cue: the image, the number, the line you want the room to remember. No clicker, no remote.":
-        "Parlez, la scène suit. TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque moment de votre récit pile sur la réplique : l'image, le chiffre, la phrase que la salle doit retenir. Sans clicker, sans télécommande.",
+    "TASTE is a Mac app for speakers. It listens as you talk and plays each moment of your story on cue: the image, the number, the line you want the room to remember. No clicker, no remote.":
+        "TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque moment de votre récit pile sur la réplique : l'image, le chiffre, la phrase que la salle doit retenir. Sans clicker, sans télécommande.",
     "Download on the Mac App Store": "Télécharger dans le Mac App Store",
     "Coming soon": "Bientôt",
     "See how a show comes together": "Voir comment se construit un spectacle",
@@ -63,18 +63,20 @@ TEXT = {
     ", not less.": ", pas moins.",
     "AI will saturate our screens and numb our senses. That is exactly why the room, the voice and the moment we share are about to become precious again.":
         "L'IA va saturer nos écrans et engourdir nos sens. C'est précisément pour cela que la salle, la voix et le moment partagé vont redevenir précieux.",
-    "Lights down.": "Noir salle.",
-    "The room leans in.": "Le public retient son souffle.",
-    "The stage follows.": "La scène suit.",
+    "Eureka moment!": "Moment Eureka !",
+    "The whole room sees it.": "Toute la salle le voit.",
+    "Stop presenting. Start telling.": "Ne présentez plus. Racontez.",
+    "Stop presenting.": "Ne présentez plus.",
+    "Start telling.": "Racontez.",
     "No clicker. No remote.": "Sans clicker. Sans télécommande.",
     "See it in action": "Voir la démo",
-    "Speak, and the stage follows": "Parlez, la scène suit",
+    "Your voice runs the show": "Votre voix mène le spectacle",
     "A show running in TASTE. The caption is the speaker; each red word is a cue.":
         "Un spectacle joué dans TASTE. La légende, c'est l'orateur ; chaque mot en rouge est une réplique.",
-    "Cue: “the lights go down”": "Réplique : « la salle s'éteint »",
+    "Cue: “it suddenly became clear”": "Réplique : « l'évidence s'imposa »",
     "TASTE is a technologist’s answer: put the machine at the service of the room, so the speaker can look at the audience and nothing else.":
         "TASTE est une réponse de technologue : mettre la machine au service de la salle, pour que l'orateur ne regarde que son public.",
-    "Founder of TASTE": "Fondateur de TASTE",
+    "Designer of TASTE": "Concepteur de TASTE",
     "Your keynote, 15 minutes": "Votre keynote, 15 minutes",
     "The turning point": "Le tournant",
     "Listening": "À l'écoute",
@@ -92,7 +94,7 @@ TEXT = {
     "Rehearse": "Répétez",
     "Run the show out loud, as often as you like, free. TASTE learns how you say each cue and tells you where the pacing drags.":
         "Jouez le spectacle à voix haute, aussi souvent que vous voulez, gratuitement. TASTE apprend comment vous dites chaque réplique et vous signale les passages où le rythme s'essouffle.",
-    "Perform": "Jouez",
+    "Perform": "Showtime",
     "Walk on stage and talk. Each beat appears when you reach its cue, wherever you happen to be standing.":
         "Montez sur scène et parlez. Chaque temps fort apparaît quand vous arrivez à sa réplique, où que vous soyez sur le plateau.",
     "Think in shows, not slides": "Pensez spectacle, pas diapos",
@@ -404,10 +406,10 @@ TEXT = {
 }
 
 ATTR = {
-    "Speak, and the stage follows. TASTE is a Mac app that listens as you talk and plays each moment of your story on cue. No clicker, no remote.":
-        "Parlez, la scène suit. TASTE est une app Mac qui vous écoute et lance chaque moment de votre récit pile sur la réplique. Sans clicker, sans télécommande.",
-    "TASTE: a speaker on a red round rug in a full theatre. Speak, and the stage follows.":
-        "TASTE : un orateur sur un tapis rouge rond, dans un théâtre plein. Parlez, la scène suit.",
+    "Stop presenting. Start telling. TASTE is a Mac app that listens as you talk and plays each moment of your story on cue. No clicker, no remote.":
+        "Ne présentez plus. Racontez. TASTE est une app Mac qui vous écoute et lance chaque moment de votre récit pile sur la réplique. Sans clicker, sans télécommande.",
+    "TASTE: a speaker on a red round rug in a full theatre. Stop presenting. Start telling.":
+        "TASTE : un orateur sur un tapis rouge rond, dans un théâtre plein. Ne présentez plus. Racontez.",
     "TASTE is a Mac app for speakers. It listens as you talk and plays each beat of your story on cue. No clicker, no remote.":
         "TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque temps fort de votre récit sur sa réplique. Sans clicker, sans télécommande.",
     "TASTE home": "Accueil TASTE",
@@ -432,10 +434,10 @@ RAW = [
     ('property="og:locale" content="en_US"', 'property="og:locale" content="fr_FR"'),
     ('property="og:locale:alternate" content="fr_FR"', 'property="og:locale:alternate" content="en_US"'),
     # index demo
-    ('text: "When", cue: "the lights go down,", after: "the room leans in."',
-     'text: "Quand", cue: "la salle s\'éteint,", after: "le public retient son souffle."'),
-    ('text: "You speak, and", cue: "the stage follows", after: "on every word."',
-     'text: "Vous parlez, et", cue: "la scène suit", after: "à chaque mot."'),
+    ('text: "And then,", cue: "it suddenly became clear,", after: "the whole room saw it."',
+     'text: "Et soudain,", cue: "l\'évidence s\'imposa,", after: "toute la salle l\'a vu."'),
+    ('text: "So stop presenting,", cue: "start telling.", after: ""',
+     'text: "Alors ne présentez plus,", cue: "racontez.", after: ""'),
     ('text: "Nothing between you, the room and", cue: "the story."',
      'text: "Rien entre vous, la salle et", cue: "l\'histoire."'),
     ('"Act 1, beat 1"', '"Acte 1, temps fort 1"'),
