@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 PAGES = ["index.html", "faq.html", "hardware.html"]
-ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png", "assets/stage-dither.png", "assets/hero.jpg", "assets/hero-portrait.jpg"]
+ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png", "assets/stage-dither.png", "assets/hero.jpg", "assets/hero-portrait.jpg", "assets/yann.jpg"]
 
 # Vocabulary: Show > Acts > Beats > Cues  ->  Spectacle > Actes > Temps forts > Répliques
 # Brand lines kept in English on purpose: "The Art of Story Telling, Enhanced" (spells TASTE)
@@ -58,6 +58,17 @@ TEXT = {
         "C'est pour bientôt dans TASTE Pro : la diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel. L'offre gratuite reste entièrement sur votre Mac et ne publie rien sur le web.",
     "Register for early access": "Inscrivez-vous en avant-première",
     "TASTE is coming to the Mac App Store. Register now to get it first.": "TASTE arrive sur le Mac App Store. Inscrivez-vous pour l'avoir en premier.",
+    "Humans on stage.": "L'humain sur scène.",
+    "Machines backstage.": "La machine en coulisses.",
+    "For thirty years, speakers have served their slides. They click, they turn their back to the room, they read.":
+        "Depuis trente ans, l'orateur est au service de ses slides. Il clique, tourne le dos à la salle, lit.",
+    "AI will flood our screens and numb our senses. What will stay precious is what no machine can copy: a voice, a room, a moment shared.":
+        "L'IA va inonder nos écrans et engourdir nos sens. Ce qui restera précieux, c'est ce qu'aucune machine ne peut copier : une voix, une salle, un moment partagé.",
+    "So the technology should step back. It listens, it follows, it disappears.":
+        "Alors la technologie doit s'effacer. Elle écoute, elle suit, elle disparaît.",
+    "The speaker looks at the audience. The audience looks at the speaker. That’s the whole point.":
+        "L'orateur regarde son public. Le public regarde l'orateur. Tout est là.",
+    "Yann Lechelle on LinkedIn": "Yann Lechelle sur LinkedIn",
     "Live moments will matter": "Le direct comptera",
     "more": "davantage",
     ", not less.": ", pas moins.",

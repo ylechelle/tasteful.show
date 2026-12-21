@@ -174,10 +174,15 @@
   /* Why */
   .why { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: end; }
   .why h2 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); max-width: 13ch; margin: 0; }
-  .why h2 em { font-style: normal; color: var(--red-ink); }
+  .why h2 em { font-style: normal; color: var(--red-ink); display: block; }
   .why .body { color: var(--fg-2); font-size: 1.12rem; max-width: 32rem; }
   .why .body p + p { margin-top: 1rem; }
-  .sig { margin-top: 1.6rem; font-weight: 600; color: var(--fg); }
+  .why .body .last { color: var(--fg); font-weight: 600; }
+  .sig { display: inline-flex; align-items: center; gap: .9rem; margin-top: 1.8rem; font-weight: 600; color: var(--fg); text-decoration: none; }
+  .sig img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--accent); flex: none; }
+  .sig .n { display: inline-flex; align-items: center; gap: .4rem; }
+  .sig .n svg { color: var(--fg-2); }
+  .sig:hover .n { text-decoration: underline; text-underline-offset: 3px; }
   .sig small { display: block; font-weight: 400; color: var(--fg-2); font-size: .92rem; }
 
   /* Steps */
@@ -315,12 +320,17 @@
     <div class="wrap why">
       <div>
         <p class="eyebrow">Why TASTE</p>
-        <h2>Live moments will matter <em>more</em>, not less.</h2>
+        <h2>Humans on stage. <em>Machines backstage.</em></h2>
       </div>
       <div class="body">
-        <p>AI will saturate our screens and numb our senses. That is exactly why the room, the voice and the moment we share are about to become precious again.</p>
-        <p>TASTE is a technologist’s answer: put the machine at the service of the room, so the speaker can look at the audience and nothing else.</p>
-        <p class="sig">Yann Lechelle<small>Designer of TASTE</small></p>
+        <p>For thirty years, speakers have served their slides. They click, they turn their back to the room, they read.</p>
+        <p>AI will flood our screens and numb our senses. What will stay precious is what no machine can copy: a voice, a room, a moment shared.</p>
+        <p>So the technology should step back. It listens, it follows, it disappears.</p>
+        <p class="last">The speaker looks at the audience. The audience looks at the speaker. That’s the whole point.</p>
+        <a class="sig" href="https://www.linkedin.com/in/ylechelle/" target="_blank" rel="noopener" aria-label="Yann Lechelle on LinkedIn">
+          <img src="assets/yann.jpg" alt="" width="60" height="60">
+          <span><span class="n">Yann Lechelle <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect width="16" height="16" rx="3" fill="currentColor"/><path d="M4.2 6.4h1.9V12H4.2zM5.15 3.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1zM7.3 6.4h1.8v.8c.3-.5.9-.95 1.85-.95 1.9 0 2.25 1.2 2.25 2.8V12h-1.9V9.4c0-.65 0-1.45-.9-1.45s-1.05.7-1.05 1.4V12H7.3z" fill="var(--bg, #F4EDE6)"/></svg></span><small>Designer of TASTE</small></span>
+        </a>
       </div>
     </div>
   </section>
