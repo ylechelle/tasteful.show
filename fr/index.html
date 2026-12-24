@@ -196,7 +196,6 @@
   .features { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5rem 3rem; }
   /* five features: three across, then two wider */
   .features > div { grid-column: span 2; }
-  .features > div:nth-child(n+4) { grid-column: span 3; }
   .features > div { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
   .features h3::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); margin-right: .6rem; vertical-align: .15em; }
   .features p { color: var(--fg-2); font-size: .98rem; }
@@ -388,6 +387,7 @@
         <div><h3>Cinématographique par défaut</h3><p>Les temps forts apparaissent, se posent et tiennent comme un titre de film. Choisissez un style pour tout le spectacle, et chaque temps fort le suit.</p></div>
         <div><h3>Une IA qui prépare avec vous</h3><p>Rédigez des temps forts à partir de vos notes, d’une ambiance et de références. Utilisez l’IA intégrée à votre Mac, ou votre propre clé d’API. Dans toutes les formules.</p></div>
         <div><h3>Le micro de votre choix</h3><p>Fonctionne avec le micro de votre Mac, un micro-cravate sans fil ou des AirPods.</p></div>
+        <div><h3>Mode discours <span class="soon">Bientôt</span></h3><p>Pour les discours prononcés mot pour mot, avec TASTE Pro. Votre texte s’affiche en prompteur sur votre portable, pour le lire pendant que vos temps forts se jouent pour la salle.</p></div>
       </div>
     </div>
   </section>
@@ -433,8 +433,9 @@
           <ul>
             <li>Sans la marque TASTE, ou un code qui pointe vers votre propre lien</li>
             <li>Styles cinématographiques premium et vos propres arrière-plans</li>
-            <li>Diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel <span class="soon">Bientôt</span></li>
+            <li>Diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel</li>
             <li>Tables rondes : plusieurs intervenants, chaque voix reconnue et ses temps forts joués sur réplique</li>
+            <li>Mode discours : votre texte en prompteur, à lire mot pour mot <span class="soon">Bientôt</span></li>
             <li>Pour les coachs et les modérateurs : des outils dédiés et une place de marché <span class="soon">Bientôt</span></li>
             <li>Si Pro expire, vos spectacles se jouent toujours. La marque TASTE revient.</li>
           </ul>

@@ -208,7 +208,6 @@
   .features { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5rem 3rem; }
   /* five features: three across, then two wider */
   .features > div { grid-column: span 2; }
-  .features > div:nth-child(n+4) { grid-column: span 3; }
   .features > div { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
   .features h3::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); margin-right: .6rem; vertical-align: .15em; }
   .features p { color: var(--fg-2); font-size: .98rem; }
@@ -400,6 +399,7 @@
         <div><h3>Cinematic by default</h3><p>Beats fade, settle and hold like a film title. Pick a style for the whole show and every beat follows it.</p></div>
         <div><h3>AI that preps with you</h3><p>Draft beats from your notes, mood and references. Use the AI built into your Mac, or bring your own API key. Same on every plan.</p></div>
         <div><h3>Any mic you trust</h3><p>Works with your Mac's microphone, a wireless lavalier, or AirPods.</p></div>
+        <div><h3>Speech mode <span class="soon">Coming soon</span></h3><p>For the speeches you deliver word for word, with TASTE Pro. Your script appears as a teleprompter on your laptop, so you can read along while your beats play for the room.</p></div>
       </div>
     </div>
   </section>
@@ -445,8 +445,9 @@
           <ul>
             <li>No TASTE branding, or a code that points to your own link</li>
             <li>Premium cinematic styles and your own backgrounds</li>
-            <li>Live, high-quality streaming of your show, with real-time translation <span class="soon">Coming soon</span></li>
+            <li>Live, high-quality streaming of your show, with real-time translation</li>
             <li>Panels: several speakers, each voice recognised and its beats played on cue</li>
+            <li>Speech mode: your script as a teleprompter, to read along word for word <span class="soon">Coming soon</span></li>
             <li>For coaches and moderators: dedicated tools and a marketplace <span class="soon">Coming soon</span></li>
             <li>If Pro lapses, your shows still play. The branding comes back.</li>
           </ul>
