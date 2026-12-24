@@ -129,35 +129,54 @@
   .ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
   .hero .btn-quiet { background: rgba(7,3,4,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
-  /* The demo stage */
-  .theatre { margin: 0 0 4.5rem; }
-  .proscenium {
-    position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; container-type: inline-size;
-    background: radial-gradient(55% 70% at 50% 40%, rgba(255,233,199,.07), transparent 70%),
-      radial-gradient(40% 12% at 50% 100%, rgba(215,38,28,.28), transparent 80%), var(--velvet-deep);
-    box-shadow: 0 0 0 1px rgba(201,164,92,.4), 0 40px 120px -30px rgba(0,0,0,.9);
-  }
-  .curtain { position: absolute; top: 0; bottom: 0; width: 9%; z-index: 3; pointer-events: none;
-    background: repeating-linear-gradient(90deg, #3E0A10 0 14px, #5A0E16 14px 30px, #2E070C 30px 40px); }
-  .curtain.l { left: 0; mask-image: linear-gradient(90deg, #000 40%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent); }
-  .curtain.r { right: 0; mask-image: linear-gradient(270deg, #000 40%, transparent); -webkit-mask-image: linear-gradient(270deg, #000 40%, transparent); }
-  .beat { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 0 14%;
-    opacity: 0; transform: scale(1.04); transition: opacity .9s ease, transform 1.6s cubic-bezier(.2,.7,.2,1); }
-  .beat.on { opacity: 1; transform: scale(1); }
-  .beat b { display: block; font: 800 clamp(1.5rem, 9.5cqw, 7.5rem)/1 var(--display); font-stretch: 112%; color: var(--limelight); letter-spacing: -0.02em; }
-  .beat i { display: block; margin-top: .8rem; font: 300 clamp(.8rem, 2.6cqw, 1.6rem)/1.3 var(--display); font-style: normal; color: var(--paper); }
-  .beat.num b { color: var(--gilt); }
-  .beat.opening b { color: var(--paper); font-weight: 600; }
-  .caption { position: absolute; left: 12%; right: 12%; bottom: 6%; z-index: 2; text-align: center; margin: 0;
-    font-size: clamp(.68rem, 1.7cqw, 1.1rem); line-height: 1.45; color: rgba(244,237,230,.35); }
-  .caption .w { transition: color .25s; }
-  .caption .w.said { color: rgba(244,237,230,.85); }
-  .caption .w.cue { color: #FF5A4E; }
-  .stage-meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: .9rem; font-size: .9rem; color: var(--ash); }
-  .listening { display: inline-flex; align-items: center; gap: .55rem; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(215,38,28,.6); animation: pulse 1.6s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(215,38,28,0); } 100% { box-shadow: 0 0 0 0 rgba(215,38,28,0); } }
-  .stage-meta button { background: none; border: 0; color: var(--ash); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+  /* Walkthrough: the five tabs of the app, as the app shows them */
+  .tour { margin-top: .5rem; }
+  .tabs { display: inline-flex; gap: .25rem; padding: .3rem; border-radius: 999px; background: rgba(244,237,230,.06);
+    box-shadow: inset 0 0 0 1px var(--rule); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; border: 0; background: transparent; color: var(--ash); cursor: pointer; min-height: 44px;
+    padding: .55rem 1.15rem; border-radius: 999px; font: 600 .95rem/1 var(--text); position: relative; overflow: hidden; }
+  .tabs button:hover { color: var(--paper); }
+  .tabs button[aria-selected="true"] { background: rgba(244,237,230,.12); color: var(--paper); }
+  .tabs button .k { color: var(--gilt); margin-right: .45rem; font-variant-numeric: tabular-nums; }
+  .tabs button .bar { position: absolute; left: 14%; right: 14%; bottom: 5px; height: 2px; border-radius: 2px; background: var(--gilt);
+    transform: scaleX(0); transform-origin: left; }
+  .tour.playing .tabs button[aria-selected="true"] .bar { animation: fill var(--dwell, 8s) linear forwards; }
+  @keyframes fill { to { transform: scaleX(1); } }
+  .step { margin-top: 2rem; }
+  .tour.js .step:not(.on) { display: none; }
+  .step-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 2rem; align-items: end; margin-bottom: 1.5rem; }
+  .step-text h3 { font: 700 clamp(1.4rem, 2.4vw, 1.9rem)/1.15 var(--display); font-stretch: 110%; margin: 0 0 .5rem; }
+  .step-text p { color: var(--fg-2); max-width: 44rem; }
+  .step-text .of { color: var(--ash); font-size: .9rem; white-space: nowrap; }
+  .shot { margin: 0; border-radius: 14px; overflow: hidden; background: var(--velvet-deep); line-height: 0;
+    box-shadow: 0 0 0 1px rgba(201,164,92,.45), 0 50px 120px -40px rgba(0,0,0,.95); }
+  .shot img { width: 100%; height: auto; display: block; }
+  .tour.js .step.on { animation: rise .5s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+  /* Broadcast */
+  .bc-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+  .figures { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; }
+  .figures div { background: var(--house); padding: 1.3rem 1.5rem; display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: center; }
+  .figures b { font: 800 clamp(2rem, 4vw, 2.9rem)/1 var(--display); font-stretch: 112%; color: var(--fg); white-space: nowrap; }
+  .figures span { color: var(--fg-2); font-size: .98rem; }
+  .bc-head .intro { margin-bottom: 0; }
+  .card-note { margin-top: 1rem; color: var(--fg-2); font-size: .92rem; }
+  .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; margin-top: 4.5rem; }
+  .specs h3 { font: 700 1.25rem/1.2 var(--display); font-stretch: 110%; margin: 0 0 1rem; padding-bottom: .8rem; border-bottom: 2px solid var(--accent); }
+  .specs dl { margin: 0; display: grid; gap: 1.1rem; }
+  .specs dt { font-weight: 600; }
+  .specs dd { margin: .2rem 0 0; color: var(--fg-2); font-size: .98rem; }
+  .langs { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; padding: 0; list-style: none; }
+  .langs li { padding: .2rem .6rem; border-radius: 999px; font-size: .85rem; color: var(--fg); box-shadow: inset 0 0 0 1px var(--rule); }
+  .privacy { margin-top: 3rem; padding: 1.4rem 1.6rem; border-radius: 16px; background: rgba(30,13,16,.05); box-shadow: inset 0 0 0 1px var(--rule);
+    display: flex; gap: 1rem; align-items: flex-start; color: var(--fg-2); }
+  .privacy svg { flex: none; color: var(--accent); margin-top: .15rem; }
+  .privacy b { color: var(--fg); }
+  .live-pill { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .7rem; border-radius: 999px; background: rgba(184,30,22,.1); color: var(--red-ink); font: 600 .8rem/1.4 var(--text); }
+  .live-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(215,38,28,.5); } 70% { box-shadow: 0 0 0 7px rgba(215,38,28,0); } 100% { box-shadow: 0 0 0 0 rgba(215,38,28,0); } }
 
   /* Why */
   .why { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: end; }
@@ -173,12 +192,6 @@
   .sig:hover .n { text-decoration: underline; text-underline-offset: 3px; }
   .sig small { display: block; font-weight: 400; color: var(--fg-2); font-size: .92rem; }
 
-  /* Steps */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: step; }
-  .steps li { counter-increment: step; border-top: 1px solid var(--rule); padding-top: 1.25rem; }
-  .steps li::before { content: counter(step); display: block; font: 800 2.4rem/1 var(--display); font-stretch: 125%; color: var(--accent); margin-bottom: 1rem; }
-  .steps p { color: var(--fg-2); font-size: .98rem; }
-
   /* Vocabulary */
   .anatomy { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
   .nest { border-radius: 22px; padding: 1.4rem; background: var(--velvet); color: var(--paper); box-shadow: 0 30px 60px -30px rgba(30,13,16,.5); }
@@ -186,7 +199,8 @@
   .nest .lvl .lvl { border-radius: 12px; border-color: rgba(201,164,92,.45); }
   .nest .name { font: 700 1.3rem/1 var(--display); font-stretch: 112%; }
   .nest .note { color: var(--ash); font-size: .92rem; margin-top: .25rem; }
-  .nest .cue { margin-top: .8rem; display: inline-block; padding: .35rem .7rem; border-radius: 999px; background: rgba(215,38,28,.2); color: #FF8A80; font-size: .9rem; }
+  .nest .cue.out { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,138,128,.5); }
+  .nest .cue { margin: .8rem .4rem 0 0; display: inline-block; padding: .35rem .7rem; border-radius: 999px; background: rgba(215,38,28,.2); color: #FF8A80; font-size: .9rem; }
   .terms { display: grid; gap: 1.4rem; margin: 0; }
   .terms div { border-left: 2px solid var(--accent); padding-left: 1rem; }
   .terms dt { font: 700 1.4rem/1.1 var(--display); font-stretch: 112%; }
@@ -200,15 +214,16 @@
   .features h3::before { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); margin-right: .6rem; vertical-align: .15em; }
   .features p { color: var(--fg-2); font-size: .98rem; }
 
-  /* Closing card */
-  .closing { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
-  .card-mock { aspect-ratio: 16 / 9; border-radius: 14px; background: var(--velvet-deep); color: var(--paper);
-    box-shadow: 0 0 0 1px rgba(201,164,92,.45), 0 30px 60px -30px rgba(30,13,16,.6);
-    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; padding: 2rem 2.4rem; }
-  .card-mock .thanks { font: 700 clamp(1.3rem, 2.8vw, 2rem)/1.15 var(--display); font-stretch: 110%; }
-  .card-mock .told { margin-top: .8rem; color: var(--gilt); font-size: .95rem; }
-  .qr { width: clamp(90px, 13vw, 150px); aspect-ratio: 1; background: var(--paper); border-radius: 8px; padding: 8px; }
-  .qr canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+  /* By design: what TASTE leaves behind, and what it gives instead */
+  .design { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); border-radius: 22px; overflow: hidden; }
+  .design > div { background: rgba(14,5,7,.92); padding: 1.8rem 1.6rem 2rem; }
+  .design .out { display: flex; align-items: center; gap: .55rem; color: var(--ash); font-size: .9rem; margin-bottom: .9rem; }
+  .design .out s { text-decoration-color: rgba(215,38,28,.85); text-decoration-thickness: 2px; }
+  .design .out b { font: 600 .72rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: rgba(168,151,154,.75); }
+  .design h3 { font: 700 1.3rem/1.2 var(--display); font-stretch: 110%; margin: 0 0 .55rem; color: var(--paper); }
+  .design h3 b { display: block; font: 600 .72rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--gilt); margin-bottom: .55rem; }
+  .design p { color: var(--fg-2); font-size: .98rem; }
 
   /* Pricing */
   .plans { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 22px; overflow: hidden; background: rgba(7,3,4,.55); }
@@ -245,9 +260,8 @@
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
   @media (max-width: 900px) {
-    .steps, .features { grid-template-columns: 1fr 1fr; }
-    .features > div, .features > div:nth-child(n+4) { grid-column: auto; }
-    .anatomy, .closing, .why { grid-template-columns: 1fr; }
+    .design, .specs { grid-template-columns: 1fr 1fr; }
+    .anatomy, .bc-head, .why { grid-template-columns: 1fr; }
     .why { gap: 2rem; }
     .hero-copy > div { width: min(100%, 30rem); }
   }
@@ -260,17 +274,19 @@
         var(--velvet) url("../assets/hero-portrait.jpg") center top / 100% auto no-repeat; }
     .hero-copy { padding-top: 92vw; }
     .hero .lede { font-size: 1.05rem; }
-    .steps, .features, .plans { grid-template-columns: 1fr; }
+    .design, .plans, .specs { grid-template-columns: 1fr; }
+    .step-text { grid-template-columns: 1fr; }
+    .step-text .of { display: none; }
+    .tabs button { padding: .55rem .85rem; }
     .plan + .plan { border-left: 0; border-top: 1px solid rgba(201,164,92,.4); }
-    .card-mock { padding: 1.2rem 1.4rem; }
-    .curtain { width: 6%; }
     .finale { padding: 8rem 0 7rem; }
   }
   @media (max-width: 400px) { .top { gap: .9rem; } .top nav { gap: .9rem; } .top .brand span { font-size: 1.05rem; } .top .btn { padding: .5rem .85rem; font-size: .85rem; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .beat { transition: none; transform: none; }
-    .dot { animation: none; }
+    .tour.js .step.on { animation: none; }
+    .tour.playing .tabs button[aria-selected="true"] .bar { animation: none; transform: scaleX(1); }
+    .live-pill i { animation: none; }
   }
 </style>
 </head>
@@ -282,6 +298,7 @@
     <a class="brand" href="#" aria-label="Accueil TASTE"><img src="../taste-mark.svg" alt="" width="40" height="40"><span>TASTE</span></a>
     <nav aria-label="Principal">
       <a href="#how">Comment ça marche</a>
+      <a href="#broadcast">Diffusion</a>
       <a href="#pricing">Tarifs</a>
       <a href="hardware.html">Matériel</a>
       <a href="faq.html">FAQ</a>
@@ -293,7 +310,7 @@
   <div class="wrap hero-copy">
     <div>
       <h1><span class="title">TASTE</span><span class="sub">The Art of Story Telling, Enhanced</span></h1>
-      <p class="lede"><strong>Ne présentez plus. Racontez.</strong> TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque moment de votre récit pile sur la réplique : l’image, le chiffre, la phrase que la salle doit retenir. Sans clicker, sans télécommande.</p>
+      <p class="lede"><strong>Ne présentez plus. Racontez.</strong> TASTE est une app Mac pour les keynotes, les discours et les tables rondes. Elle vous écoute et lance chaque moment de votre récit pile sur la réplique : l’image, le chiffre, la phrase que la salle doit retenir. Sans clicker, sans télécommande.</p>
       <div class="ctas">
         <a class="btn btn-red" id="download" href="https://tasteful.live/fr">Inscrivez-vous en avant-première</a>
         <a class="btn btn-quiet" href="#how">Voir la démo</a>
@@ -325,52 +342,64 @@
   <section class="band dark" id="how">
     <div class="wrap">
       <p class="eyebrow">Comment ça marche</p>
-      <h2>Votre voix mène le spectacle</h2>
-      <p class="intro">Un spectacle joué dans TASTE. La légende, c’est l’orateur ; chaque mot en rouge est une réplique.</p>
-      <figure class="theatre" aria-label="Démo : une intervention jouée dans TASTE">
-        <div class="proscenium" id="stage">
-          <div class="curtain l"></div><div class="curtain r"></div>
-          <div class="beat opening on" data-beat="0"><b>Une histoire.</b><i>Racontée en direct.</i></div>
-          <div class="beat num" data-beat="1"><b>Moment Eureka !</b><i>Toute la salle le voit.</i></div>
-          <div class="beat" data-beat="2"><b>Ne présentez plus.</b><i>Racontez.</i></div>
-          <div class="beat" data-beat="3"><b>Juste l’histoire.</b></div>
-          <p class="caption" id="caption" aria-hidden="true"></p>
-        </div>
-        <figcaption class="stage-meta">
-          <span class="listening"><span class="dot"></span><span id="status">À l’écoute</span></span>
-          <span><span id="where">Acte 1, temps fort 1</span> &nbsp; <button type="button" id="replay">Rejouer</button></span>
-        </figcaption>
-      </figure>
-      <h2>Comment se construit un spectacle</h2>
-      <p class="intro">Vous apportez l’histoire. TASTE vous aide à la mettre en scène, à la répéter, puis s’efface.</p>
-      <ol class="steps">
-        <li><h3>Racontez l’histoire</h3><p>Écrivez ou collez votre intervention, puis découpez-la en actes. De simples notes suffisent.</p></li>
-        <li><h3>Façonnez les temps forts</h3><p>Décrivez l’ambiance, le ton et l’univers visuel que vous voulez. TASTE propose un temps fort pour chaque moment clé, et vous le retouchez jusqu’à ce qu’il vous ressemble.</p></li>
-        <li><h3>Répétez</h3><p>Jouez le spectacle à voix haute, aussi souvent que vous voulez, gratuitement. TASTE apprend comment vous dites chaque réplique et vous signale les passages où le rythme s’essouffle.</p></li>
-        <li><h3>Showtime</h3><p>Montez sur scène et parlez. Chaque temps fort apparaît quand vous arrivez à sa réplique, où que vous soyez sur le plateau.</p></li>
-      </ol>
+      <h2>Des premières notes au Showtime</h2>
+      <p class="intro">Keynotes, discours, tables rondes : vous apportez l’histoire. TASTE vous aide à la construire, à la répéter et à la livrer, puis s’efface.</p>
+      <div class="tour" id="tour">
+      <div class="tabs" role="tablist" aria-label="TASTE, étape par étape">
+        <button type="button" role="tab" id="tab-setup" aria-controls="step-setup" aria-selected="true"><span class="k">1</span>Préparation<span class="bar"></span></button>
+        <button type="button" role="tab" id="tab-script" aria-controls="step-script" aria-selected="false"><span class="k">2</span>Texte<span class="bar"></span></button>
+        <button type="button" role="tab" id="tab-rehearse" aria-controls="step-rehearse" aria-selected="false"><span class="k">3</span>Répétition<span class="bar"></span></button>
+        <button type="button" role="tab" id="tab-runs" aria-controls="step-runs" aria-selected="false"><span class="k">4</span>Filages<span class="bar"></span></button>
+        <button type="button" role="tab" id="tab-showtime" aria-controls="step-showtime" aria-selected="false"><span class="k">5</span>Showtime<span class="bar"></span></button>
+      </div>
+      <div class="step on" id="step-setup" role="tabpanel" aria-labelledby="tab-setup">
+        <div class="step-text"><div><h3>Préparation : construire l’histoire</h3><p>Apportez votre matière : notes, présentation, PDF. Fixez la durée, la langue et le ton. Votre coach de storytelling, animé par votre propre clé Mistral, OpenAI ou Anthropic, ou par l’IA intégrée à macOS, propose trois arcs narratifs adaptés ; choisissez-en un, et TASTE rédige le texte. Ou écrivez chaque mot vous-même.</p></div><span class="of">1 / 5</span></div>
+        <figure class="shot"><img src="../assets/screens/fr/1-setup-1280.webp" srcset="../assets/screens/fr/1-setup-1280.webp 1280w, ../assets/screens/fr/1-setup-2400.webp 2400w" sizes="(max-width: 1170px) 100vw, 1120px" width="2880" height="1800" alt="TASTE, Préparation : trois arcs narratifs proposés pour l’intervention"></figure>
+      </div>
+      <div class="step" id="step-script" role="tabpanel" aria-labelledby="tab-script">
+        <div class="step-text"><div><h3>Texte : actes, scènes et visuels</h3><p>Votre intervention en actes et en scènes, minutée à la seconde. Chaque visuel est placé à côté des mots qui le font entrer, sa réplique d’entrée, et si vous voulez, des mots qui le font sortir, sa réplique de sortie.</p></div><span class="of">2 / 5</span></div>
+        <figure class="shot"><img src="../assets/screens/fr/2-script-1280.webp" srcset="../assets/screens/fr/2-script-1280.webp 1280w, ../assets/screens/fr/2-script-2400.webp 2400w" sizes="(max-width: 1170px) 100vw, 1120px" width="2880" height="1800" alt="TASTE, Texte : actes et scènes, chaque visuel à côté de ses répliques d’entrée et de sortie" loading="lazy"></figure>
+      </div>
+      <div class="step" id="step-rehearse" role="tabpanel" aria-labelledby="tab-rehearse">
+        <div class="step-text"><div><h3>Répétition : à voix haute, autant que vous voulez</h3><p>TASTE suit votre voix mot à mot, coche chaque réplique entendue et montre la suivante, avec une note de mise en scène pour le moment. Gardez à l’écran le texte intégral, vos répliques seules, ou rien du tout.</p></div><span class="of">3 / 5</span></div>
+        <figure class="shot"><img src="../assets/screens/fr/3-rehearse-1280.webp" srcset="../assets/screens/fr/3-rehearse-1280.webp 1280w, ../assets/screens/fr/3-rehearse-2400.webp 2400w" sizes="(max-width: 1170px) 100vw, 1120px" width="2880" height="1800" alt="TASTE, Répétition : le texte suit la voix, avec le visuel en scène et la réplique suivante" loading="lazy"></figure>
+      </div>
+      <div class="step" id="step-runs" role="tabpanel" aria-labelledby="tab-runs">
+        <div class="step-text"><div><h3>Filages : savoir où vous en êtes</h3><p>Chaque filage reçoit un verdict : le timing par rapport à votre créneau, le tempo en mots par minute, les répliques entendues, et le détail scène par scène. Recommencez jusqu’à ce que tout soit au vert.</p></div><span class="of">4 / 5</span></div>
+        <figure class="shot"><img src="../assets/screens/fr/4-run-throughs-1280.webp" srcset="../assets/screens/fr/4-run-throughs-1280.webp 1280w, ../assets/screens/fr/4-run-throughs-2400.webp 2400w" sizes="(max-width: 1170px) 100vw, 1120px" width="2880" height="1800" alt="TASTE, Filages : le verdict d’une répétition, avec timing, tempo, répliques entendues et détail par scène" loading="lazy"></figure>
+      </div>
+      <div class="step" id="step-showtime" role="tabpanel" aria-labelledby="tab-showtime">
+        <div class="step-text"><div><h3>Showtime : entrez en scène</h3><p>Une seule liste de contrôle avant d’entrer en scène : scènes, réplique d’ouverture, micro, reconnaissance vocale, écrans, répétition et timing. Armez le plateau et dites votre première phrase. Tout tourne sur votre Mac : ni réseau, ni service d’IA.</p></div><span class="of">5 / 5</span></div>
+        <figure class="shot"><img src="../assets/screens/fr/5-showtime-1280.webp" srcset="../assets/screens/fr/5-showtime-1280.webp 1280w, ../assets/screens/fr/5-showtime-2400.webp 2400w" sizes="(max-width: 1170px) 100vw, 1120px" width="2880" height="1800" alt="TASTE, Showtime : la liste de contrôle avant le show, et le bouton pour armer le plateau" loading="lazy"></figure>
+      </div>
+      </div>
     </div>
   </section>
 
   <section class="band light" id="anatomy">
     <div class="wrap anatomy">
       <div>
-        <h2>Pensez spectacle, pas diapos</h2>
+        <h2>Pensez show, pas diapos</h2>
         <p class="intro" style="margin-bottom:2rem">Les diapos vous font cliquer. TASTE vous donne le vocabulaire du théâtre, pour concevoir ce que le public ressent, moment après moment.</p>
         <dl class="terms">
-          <div><dt>Spectacle</dt><dd>Toute votre intervention, du premier mot à la carte de clôture.</dd></div>
+          <div><dt>Show</dt><dd>Toute votre intervention, de son texte à la carte de clôture.</dd></div>
           <div><dt>Acte</dt><dd>Un chapitre de l’histoire. La plupart des interventions en comptent trois ou quatre.</dd></div>
-          <div><dt>Temps fort</dt><dd>Un moment que le public voit : une image, un chiffre, une phrase.</dd></div>
-          <div><dt>Réplique</dt><dd>Ce que vous dites pour faire entrer le temps fort en scène.</dd></div>
+          <div><dt>Scène</dt><dd>Là où se joue une idée. Elle peut contenir aucun visuel, un seul, ou plusieurs.</dd></div>
+          <div><dt>Visuel</dt><dd>Ce que voit le public : une image, un chiffre, une phrase, un extrait. Il remplace la diapo.</dd></div>
+          <div><dt>Réplique</dt><dd>Les mots qui font entrer un visuel. Une réplique de sortie, si vous en ajoutez une, le fait disparaître.</dd></div>
         </dl>
       </div>
       <div class="nest" aria-hidden="true">
-        <div class="name">Spectacle</div><div class="note">Votre keynote, 15 minutes</div>
+        <div class="name">Show</div><div class="note">Votre keynote, 15 minutes</div>
         <div class="lvl">
           <div class="name">Acte 2</div><div class="note">Le tournant</div>
           <div class="lvl">
-            <div class="name">Temps fort</div><div class="note">Moment Eureka !</div>
-            <div class="cue">Réplique : « l’évidence s’imposa »</div>
+            <div class="name">Scène 3</div><div class="note">La découverte</div>
+            <div class="lvl">
+              <div class="name">Visuel</div><div class="note">Moment Eureka !</div>
+              <div class="cue">Réplique d’entrée : « l’évidence s’imposa »</div>
+              <div class="cue out">Réplique de sortie : « et tout a changé »</div>
+            </div>
           </div>
         </div>
       </div>
@@ -379,51 +408,92 @@
 
   <section class="band dark" id="features">
     <div class="wrap">
-      <h2>Pensé pour le moment où vous entrez en scène</h2>
-      <p class="intro">Tout dans TASTE sert un seul but : vous regardez la salle, jamais un ordinateur.</p>
-      <div class="features">
-        <div><h3>Votre voix est la télécommande</h3><p>TASTE suit vos mots pendant que vous parlez et fait entrer chaque temps fort sur sa réplique. Vous pouvez aussi avancer à tout moment d’une simple touche.</p></div>
-        <div><h3>Des répliques indulgentes</h3><p>Vous le dites autrement le jour J ? TASTE écoute l’idée derrière une réplique, pas une phrase exacte.</p></div>
-        <div><h3>Cinématographique par défaut</h3><p>Les temps forts apparaissent, se posent et tiennent comme un titre de film. Choisissez un style pour tout le spectacle, et chaque temps fort le suit.</p></div>
-        <div><h3>Une IA qui prépare avec vous</h3><p>Rédigez des temps forts à partir de vos notes, d’une ambiance et de références. Utilisez l’IA intégrée à votre Mac, ou votre propre clé d’API. Dans toutes les formules.</p></div>
-        <div><h3>Le micro de votre choix</h3><p>Fonctionne avec le micro de votre Mac, un micro-cravate sans fil ou des AirPods.</p></div>
-        <div><h3>Mode discours <span class="soon">Bientôt</span></h3><p>Pour les discours prononcés mot pour mot, avec TASTE Pro. Votre texte s’affiche en prompteur sur votre portable, pour le lire pendant que vos temps forts se jouent pour la salle.</p></div>
+      <p class="eyebrow">Par conception</p>
+      <h2>Fini les diapos. Place au récit.</h2>
+      <p class="intro">Les diapos ont été faites pour les réunions, pas pour les récits. Elles enferment l’orateur, l’auteur du discours et le public dans une suite de clics. TASTE est conçu à l’inverse : les gens d’abord, la technologie en coulisses.</p>
+      <div class="design">
+        <div><p class="out"><b>Fini</b><s>le clicker à la main</s></p><h3><b>Place à</b>Votre voix</h3><p>TASTE suit vos mots et fait entrer chaque visuel sur sa réplique. Une touche reste là, au cas où.</p></div>
+        <div><p class="out"><b>Fini</b><s>la présentation qui impose l’ordre</s></p><h3><b>Place à</b>Le récit</h3><p>Vous écrivez actes et scènes, seul ou avec un coach IA : Mistral, OpenAI ou Anthropic avec votre propre clé, ou l’IA intégrée à macOS. Les visuels servent le récit, pas l’inverse.</p></div>
+        <div><p class="out"><b>Fini</b><s>apprendre la diapo 14 par cœur</s></p><h3><b>Place à</b>Des répliques indulgentes</h3><p>Dites-le autrement le jour J : TASTE écoute l’idée derrière la réplique, pas la phrase exacte.</p></div>
+        <div><p class="out"><b>Fini</b><s>les puces projetées au mur</s></p><h3><b>Place à</b>Des visuels de cinéma</h3><p>Une image, un chiffre, une phrase. Chacun apparaît, se pose et tient comme un titre de film, puis s’efface sur sa réplique de sortie.</p></div>
+        <div><p class="out"><b>Fini</b><s>le texte de l’auteur, perdu dans les diapos</s></p><h3><b>Place à</b>Les mots, tels qu’ils ont été écrits <span class="soon">Pro · Bientôt</span></h3><p>Le mode discours affiche le texte en prompteur : l’orateur lit les mots de l’auteur pendant que les visuels se jouent pour la salle.</p></div>
+        <div><p class="out"><b>Fini</b><s>deviner si vous êtes prêt</s></p><h3><b>Place à</b>Des répétitions avec verdict</h3><p>Le timing par rapport à votre créneau, le tempo en mots par minute, les répliques entendues, scène par scène. Gratuit, autant de fois que vous voulez.</p></div>
+        <div><p class="out"><b>Fini</b><s>le portable au pupitre</s></p><h3><b>Place à</b>Tout le plateau</h3><p>Un micro sans fil au col, votre Mac en coulisses. Vous marchez, vous regardez les gens, le show suit.</p></div>
+        <div><p class="out"><b>Fini</b><s>un cloud entre vous et la salle</s></p><h3><b>Place à</b>Tout sur votre Mac</h3><p>Sur scène, la reconnaissance vocale et le suivi des répliques tournent sur le Mac lui-même : ni réseau, ni service d’IA, rien qui puisse lâcher.</p></div>
+        <div><p class="out"><b>Fini</b><s>la salle pour seule limite</s></p><h3><b>Place à</b>Diffusion <span class="soon">Pro</span></h3><p>Le son en direct, des sous-titres en 12 langues, la traduction et le replay pour tous ceux qui n’ont pas pu venir.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band light" id="closing">
-    <div class="wrap closing">
-      <div>
-        <h2>Told with TASTE</h2>
-        <p class="intro" style="margin-bottom:0">Avec l’offre gratuite, chaque spectacle s’ouvre et se ferme sur une carte que le public peut scanner pour découvrir TASTE. L’offre gratuite ne publie rien sur vous ni sur votre spectacle. Avec Pro, la carte pointe vers votre propre lien.</p>
-      </div>
-      <div class="card-mock" role="img" aria-label="Exemple de carte de clôture avec un QR code et la mention Told with TASTE">
+  <section class="band light" id="broadcast">
+    <div class="wrap">
+      <div class="bc-head">
         <div>
-          <div class="thanks">Merci. Restons en contact.</div>
-          <div class="told">Told with TASTE</div>
+          <p class="eyebrow">Diffusion · TASTE Pro</p>
+          <h2>Au-delà de la salle</h2>
+          <p class="intro">Activez la diffusion et votre show a sa propre page sur tasteful.live. Le code de vos cartes d’ouverture et de clôture y mène le public : votre son en direct, des sous-titres dans sa langue, puis le replay. Rien à installer, sur n’importe quel téléphone ou ordinateur.</p>
+          <p style="margin-top:1.4rem"><span class="live-pill"><i></i>Disponible</span></p>
         </div>
-        <div class="qr"><canvas id="qr" width="25" height="25"></canvas></div>
+        <div class="figures">
+          <div><b>5 000</b><span>auditeurs par show, dans n’importe quel navigateur</span></div>
+          <div><b>12</b><span>langues pour les sous-titres et la traduction en direct</span></div>
+          <div><b>&lt; 1 s</b><span>en général, de votre voix à leurs oreilles</span></div>
+        </div>
       </div>
+      <p class="card-note" style="margin-top:2rem;max-width:44rem">Avec l’offre gratuite, le code de vos cartes renvoie vers TASTE et rien de votre show n’est mis en ligne. Avec Pro, il ouvre la page de votre show, ou votre propre lien.</p>
+
+      <div class="specs">
+        <div>
+          <h3>En direct</h3>
+          <dl>
+            <div><dt>Son</dt><dd>Capté à 48 kHz sur votre micro de scène et diffusé en WebRTC, en Opus jusqu’à 48 kbit/s.</dd></div>
+            <div><dt>Latence</dt><dd>Temps réel, comme un appel : un seul relais, à Paris, entre votre Mac et chaque auditeur, généralement bien moins d’une seconde, jamais le différé d’une diffusion classique.</dd></div>
+            <div><dt>Synchronisé</dt><dd>Chaque changement de scène parvient aux auditeurs à l’instant où il se produit sur le plateau, avec le son.</dd></div>
+            <div><dt>Public</dt><dd>Jusqu’à 5 000 auditeurs par show, dans n’importe quel navigateur.</dd></div>
+            <div><dt>Réseaux difficiles</dt><dd>Quand un lieu bloque l’UDP, le flux passe par TURN sur TLS, port 443. Si le son ne passe toujours pas, la page continue de suivre vos scènes.</dd></div>
+            <div><dt>Coupures</dt><dd>Si votre Mac perd le réseau, la salle virtuelle l’attend cinq minutes et TASTE se reconnecte tout seul. L’enregistrement ne s’arrête jamais.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Sous-titres et traduction</h3>
+          <dl>
+            <div><dt>Transcription en direct</dt><dd>Les sous-titres s’affichent mot à mot pendant que vous parlez, dans la langue parlée.</dd></div>
+            <div><dt>Traduction en direct</dt><dd>Jusqu’à 3 langues par show, chaque phrase traduite dès que vous marquez une pause.</dd></div>
+            <div><dt>12 langues</dt><dd>Pour les sous-titres et la traduction :
+              <ul class="langs"><li>Anglais</li><li>Français</li><li>Espagnol</li><li>Allemand</li><li>Italien</li><li>Portugais</li><li>Néerlandais</li><li>Arabe</li><li>Chinois</li><li>Japonais</li><li>Coréen</li><li>Russe</li></ul></dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Enregistrement et replay</h3>
+          <dl>
+            <div><dt>Enregistrement</dt><dd>Réalisé sur votre Mac en AAC à 128 kbit/s, 48 kHz, quoi que fasse le réseau, et sauvegardé au fil de l’eau, toutes les quelques secondes.</dd></div>
+            <div><dt>Rejouer</dt><dd>Après le show, sa page devient le replay : vos scènes en chapitres, et la transcription complète, à lire en écoutant, à copier, ou pour reprendre l’écoute à n’importe quelle phrase.</dd></div>
+            <div><dt>Archive</dt><dd>Exportez un zip avec l’enregistrement, les chapitres, et la transcription en texte et en sous-titres SRT, dans la langue d’origine et dans chaque traduction.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span><b>Hébergé à Paris, confidentiel par conception.</b> Le relais du direct n’enregistre rien. Les sous-titres sont traités dans l’UE et supprimés après chaque show. Désactivez le replay, ou supprimez le show, et son replay comme sa transcription disparaissent aussitôt.</span></p>
     </div>
   </section>
 
   <section class="band dark" id="pricing">
     <div class="wrap">
       <h2>Gratuit pour jouer. Pro pour le faire vôtre.</h2>
-      <p class="intro">Les répliques vocales et la répétition sont dans les deux offres. L’offre gratuite reste sur votre Mac et ne met rien en ligne. Pro emmène votre spectacle au-delà de la salle.</p>
+      <p class="intro">Les répliques vocales et la répétition sont dans les deux offres. L’offre gratuite reste sur votre Mac et ne met rien en ligne. Pro emmène votre show au-delà de la salle.</p>
       <div class="plans">
         <div class="plan">
           <h3>Gratuit</h3>
           <div class="price">0 €</div>
-          <div class="per">pour autant de spectacles que vous voulez</div>
+          <div class="per">pour autant de shows que vous voulez</div>
           <ul>
-            <li>Répliques vocales pour chaque temps fort</li>
+            <li>Répliques vocales pour chaque visuel</li>
             <li>Mode répétition, pour avoir confiance avant d’entrer en scène</li>
-            <li>Une discrète mention « Told with TASTE » sur chaque temps fort</li>
+            <li>Une discrète mention « Told with TASTE » sur chaque visuel</li>
             <li>Cartes d’ouverture et de clôture avec un code à scanner</li>
-            <li>Rien n’est publié en ligne : votre spectacle reste sur votre Mac</li>
-            <li>Assistance IA : l’IA intégrée à votre Mac, ou votre propre clé d’API</li>
+            <li>Rien n’est publié en ligne : votre show reste sur votre Mac</li>
+            <li>L’IA pour la préparation : votre propre clé Mistral, OpenAI ou Anthropic, ou l’IA intégrée à macOS</li>
           </ul>
         </div>
         <div class="plan">
@@ -433,11 +503,11 @@
           <ul>
             <li>Sans la marque TASTE, ou un code qui pointe vers votre propre lien</li>
             <li>Styles cinématographiques premium et vos propres arrière-plans</li>
-            <li>Diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel</li>
-            <li>Tables rondes : plusieurs intervenants, chaque voix reconnue et ses temps forts joués sur réplique</li>
+            <li><a href="#broadcast">Diffusion en direct</a> : un son de haute qualité, sous-titres et traduction en direct, et replays</li>
+            <li>Tables rondes : plusieurs intervenants, chaque voix reconnue et ses visuels joués sur réplique</li>
             <li>Mode discours : votre texte en prompteur, à lire mot pour mot <span class="soon">Bientôt</span></li>
             <li>Pour les coachs et les modérateurs : des outils dédiés et une place de marché <span class="soon">Bientôt</span></li>
-            <li>Si Pro expire, vos spectacles se jouent toujours. La marque TASTE revient.</li>
+            <li>Si Pro expire, vos shows se jouent toujours. La marque TASTE revient.</li>
           </ul>
         </div>
       </div>
@@ -449,10 +519,11 @@
     <div class="wrap">
       <h2>Questions</h2>
       <div class="faq">
-        <details><summary>Et si je m’écarte du texte ?</summary><p>Rien ne casse. TASTE garde le temps fort en cours jusqu’à la réplique suivante, et une seule touche fait avancer le spectacle si vous sautez un passage.</p></details>
+        <details><summary>Et si je m’écarte du texte ?</summary><p>Rien ne casse. TASTE garde le visuel en cours jusqu’à la réplique suivante, et une seule touche fait avancer le show si vous sautez un passage.</p></details>
         <details><summary>Faut-il un matériel particulier ?</summary><p>Non. Un Mac et son micro intégré suffisent pour commencer. Sur scène, un micro porté garde votre voix nette : les AirPods Pro 3 fonctionnent bien, et le DJI Mic 3 permet de laisser votre Mac en coulisses. Voir le <a href="hardware.html">guide du matériel</a>.</p></details>
-        <details><summary>Faut-il une connexion internet sur scène ?</summary><p>Non. Le spectacle en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n’est utile que si vous préparez votre texte avec une IA dans le cloud ou, avec Pro, pour diffuser votre spectacle en direct.</p></details>
-        <details><summary>Quelles langues TASTE comprend-il ?</summary><p>L’anglais et le français au lancement. D’autres langues suivront.</p></details>
+        <details><summary>Faut-il une connexion internet sur scène ?</summary><p>Non. Le show en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n’est utile que si vous préparez votre texte avec une IA dans le cloud ou, avec Pro, pour diffuser votre show en direct.</p></details>
+        <details><summary>Quelle IA m’aide à préparer ?</summary><p>Pendant la préparation, l’IA de votre choix lit votre matière, propose des arcs narratifs et rédige le texte : Mistral, OpenAI ou Anthropic avec votre propre clé d’API, ou l’IA intégrée à macOS, gratuite et hors ligne mais plus légère. Sur scène, aucun service d’IA n’est utilisé. <a href="faq.html#ai">En savoir plus sur l’IA</a>.</p></details>
+        <details><summary>Quelles langues TASTE comprend-il ?</summary><p>TASTE suit votre voix en anglais et en français au lancement, d’autres langues suivront. Les sous-titres et la traduction en direct pour votre public couvrent 12 langues.</p></details>
         <details><summary>Existe-t-il une version iPhone ou Windows ?</summary><p>TASTE démarre sur Mac. L’iPad et d’autres plateformes sont prévus.</p></details>
       </div>
       <p class="faq-more"><a href="faq.html">Toutes les questions</a> &nbsp;·&nbsp; <a href="hardware.html">Guide du matériel</a></p>
@@ -480,64 +551,42 @@
 
 <script>
 (() => {
-  /* Demo: the caption fills word by word; when a cue lands, its beat takes the stage. */
-  const script = [
-    { act: 1, text: "Et soudain,", cue: "l’évidence s’imposa,", after: "toute la salle l’a vu.", beat: 1 },
-    { act: 2, text: "Alors ne présentez plus,", cue: "racontez.", after: "", beat: 2 },
-    { act: 3, text: "Rien entre vous, la salle et", cue: "l’histoire.", after: "", beat: 3 }
-  ];
-  const stage = document.getElementById("stage");
-  const beats = [...stage.querySelectorAll(".beat")];
-  const caption = document.getElementById("caption");
-  const where = document.getElementById("where");
-  const status = document.getElementById("status");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let timers = [];
-
-  const show = n => beats.forEach(b => b.classList.toggle("on", +b.dataset.beat === n));
-  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-
-  function run() {
-    timers.forEach(clearTimeout); timers = [];
-    if (reduce) { show(1); caption.textContent = ""; where.textContent = "Acte 1, temps fort 1"; status.textContent = "À l’écoute"; return; }
-    show(0);
-    let t = 1600;
-    script.forEach(line => {
-      later(() => {
-        caption.innerHTML = "";
-        where.textContent = "Acte " + line.act + ", temps fort 1";
-        status.textContent = "À l’écoute";
-      }, t);
-      const words = [
-        ...line.text.split(" ").map(w => [w, false]),
-        ...line.cue.split(" ").map(w => [w, true]),
-        ...line.after.split(" ").filter(Boolean).map(w => [w, false])
-      ];
-      const cueLast = line.text.split(" ").length + line.cue.split(" ").length - 1;
-      words.forEach(([w, isCue], k) => {
-        later(() => {
-          const s = document.createElement("span");
-          s.className = "w said" + (isCue ? " cue" : "");
-          s.textContent = w + " ";
-          caption.appendChild(s);
-          if (k === cueLast) { show(line.beat); status.textContent = "Réplique entendue : " + line.cue.replace(/[.,]$/, ""); }
-        }, t + 140 + k * 260);
-      });
-      t += 140 + words.length * 260 + 2600;
+  /* Walkthrough: tabs switch the step; it advances by itself while in view, until someone picks a step. */
+  const tour = document.getElementById("tour");
+  const tabsEl = [...tour.querySelectorAll('[role="tab"]')];
+  const stepsEl = [...tour.querySelectorAll(".step")];
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DWELL = 8000;
+  let cur = 0, timer = null, chosen = false;
+  tour.classList.add("js");
+  tour.style.setProperty("--dwell", DWELL + "ms");
+  const go = (n, focus) => {
+    cur = (n + stepsEl.length) % stepsEl.length;
+    tabsEl.forEach((t, k) => { t.setAttribute("aria-selected", String(k === cur)); t.tabIndex = k === cur ? 0 : -1; });
+    stepsEl.forEach((p, k) => p.classList.toggle("on", k === cur));
+    const t = tabsEl[cur], bar = t.parentElement;
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - 16, behavior: "smooth" });
+    if (focus) t.focus();
+  };
+  const stop = () => { chosen = true; clearInterval(timer); timer = null; tour.classList.remove("playing"); };
+  const play = () => {
+    if (chosen || still || timer) return;
+    tour.classList.add("playing");
+    timer = setInterval(() => { go(cur + 1); }, DWELL);
+  };
+  tabsEl.forEach((t, k) => {
+    t.addEventListener("click", () => { stop(); go(k); });
+    t.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); go(cur + (e.key === "ArrowRight" ? 1 : -1), true); }
     });
-    later(run, t + 1200);
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) play(); else { clearInterval(timer); timer = null; tour.classList.remove("playing"); }
+    }), { threshold: .45 }).observe(tour);
   }
-  document.getElementById("replay").addEventListener("click", run);
-  run();
+  go(0);
 
-  /* Placeholder QR-style pattern for the closing card mock (not scannable). */
-  const c = document.getElementById("qr"), g = c.getContext("2d"), N = 25;
-  g.fillStyle = "#070304";
-  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  const finder = (x, y) => { g.fillRect(x, y, 7, 7); g.clearRect(x + 1, y + 1, 5, 5); g.fillRect(x + 2, y + 2, 3, 3); };
-  const inFinder = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!inFinder(x, y) && rnd() > 0.52) g.fillRect(x, y, 1, 1);
-  finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
 })();
 </script>
 </body>

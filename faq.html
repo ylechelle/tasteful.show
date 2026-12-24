@@ -260,7 +260,7 @@
   <!-- ============ IMPORT ============ -->
   <section class="band dark" id="import"><div class="wrap">
     <h2>Bring your existing material</h2>
-    <p class="intro">You don't start from a blank page. Import what you already have, then shape it into Acts, Beats and Cues.</p>
+    <p class="intro">You don't start from a blank page. Import what you already have, then shape it into acts, scenes and visuals.</p>
     <div class="formats">
       <div><div class="ext">.pptx</div><p>PowerPoint decks</p></div>
       <div><div class="ext">.pdf</div><p>Slides exported as PDF, or any document</p></div>
@@ -270,7 +270,7 @@
     <div class="faq">
       <details>
         <summary>Which files can I import?</summary>
-        <div class="a"><p>PowerPoint (.pptx), PDF and plain text. Your imported content becomes the raw material for your Show: you then decide what becomes a Beat, and which words become its Cue.</p></div>
+        <div class="a"><p>PowerPoint (.pptx), PDF and plain text. Your imported content becomes the raw material for your Show: you then decide what becomes a visual, and which words cue it in.</p></div>
       </details>
       <details>
         <summary>Can I import my Apple Keynote files?</summary>
@@ -286,30 +286,68 @@
   <!-- ============ AI ============ -->
   <section class="band light" id="ai"><div class="wrap">
     <h2>AI is your assistant, not the author</h2>
-    <p class="intro">AI can help you work on your script, your mood and your beats. You stay in charge, and you can do without it entirely.</p>
+    <p class="intro">During Setup, AI helps you turn your material into a story, a script and its visuals. Bring your own key from Mistral, OpenAI or Anthropic, use the AI built into macOS, or do without it entirely. You stay in charge.</p>
     <div class="faq">
       <details>
         <summary>Which AI can I use?</summary>
-        <div class="a"><p>Use your best AI to work on your script: <b>Mistral, Anthropic, OpenAI, Google</b>, or any provider with an <b>OpenAI-compatible API</b>. Add your own API key in TASTE's settings and pick the model you trust.</p></div>
+        <div class="a">
+          <p>The service you trust, with your own API key: <b>Mistral AI</b>, <b>OpenAI</b> or <b>Anthropic (Claude)</b>. Google Gemini works too.</p>
+          <p>Add your key in <b>Settings › AI</b>, where each provider has a link to the page that issues keys. Pick a default for all your shows, switch to another for a given show, and choose the model: TASTE suggests a few, and you can type any model ID.</p>
+          <p>No key yet? TASTE uses the AI built into macOS instead (see below).</p>
+        </div>
+      </details>
+      <details>
+        <summary>What does the AI do during Setup?</summary>
+        <div class="a">
+          <p>It works through the Setup steps with you:</p>
+          <ul>
+            <li><b>Digest and library:</b> it reads your sources (notes, decks, PDFs, images) and builds a digest of what matters and a library of material for your visuals.</li>
+            <li><b>Story arc:</b> your storytelling coach proposes three structures that fit your material, mood and duration, with an opening hook and a closing line. You pick one.</li>
+            <li><b>Draft the script:</b> it writes the script in acts and scenes, with the visuals and their cues. You edit every word.</li>
+            <li><b>Coach chat:</b> ask for a stronger opening, a shorter act or a sharper line, at any point.</li>
+          </ul>
+          <p>On stage, no AI service is used at all: Showtime runs entirely on your Mac.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does it matter which provider I choose?</summary>
+        <div class="a">
+          <p>A little, mostly in what they can read. Anthropic, OpenAI and Gemini read your PDFs as documents, charts and layout included, and look at your images. Mistral works from the text: PDFs as their extracted text, images through their captions.</p>
+          <p>They also take different amounts of material at once: up to about 600,000 characters of sources for Anthropic and Gemini, 400,000 for OpenAI and 200,000 for Mistral. That is plenty for most talks.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What does an API key cost, and where is it kept?</summary>
+        <div class="a">
+          <p>You pay the provider directly, at its own rates, for what you use while preparing. TASTE adds nothing on top, and it is the same on the free plan and on Pro.</p>
+          <p>Your keys are stored in your Mac's Keychain, never in your show files, so a show you send to someone doesn't carry your key.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What about the AI built into macOS?</summary>
+        <div class="a">
+          <p>TASTE can use <b>Apple Intelligence</b>, the language model built into macOS. It is free, private and works offline: nothing leaves your Mac. It is also the fallback whenever no key is set, so Setup always works.</p>
+          <p>Its depth is limited. The model has a small context, so TASTE sends it about 5,000 characters of your sources at a time and asks it for shorter answers. Expect simpler story arcs and lighter drafts, and plan to edit more. For a big keynote built from long documents, a cloud provider does far more.</p>
+          <p>It needs a Mac that supports Apple Intelligence, with Apple Intelligence turned on in System Settings. Right after you turn it on, the model may still be downloading for a while.</p>
+        </div>
       </details>
       <details>
         <summary>Do I need an internet connection to prepare my show?</summary>
         <div class="a">
-          <p>Only if you use a cloud AI. Working on your script with Mistral, Anthropic, OpenAI, Google or another provider goes through their API, so your Mac needs to be online during preparation.</p>
-          <p>Writing in full manual mode, or with the AI built into your Mac, works offline. And whichever way you prepare, the <b>live show runs locally, with no connection required</b>.</p>
+          <p>Only if you use a cloud AI. Working on your script with Mistral, OpenAI, Anthropic or Gemini goes through their API, so your Mac needs to be online during preparation.</p>
+          <p>Writing in full manual mode, or with the AI built into macOS, works offline. And whichever way you prepare, the <b>live show runs locally, with no connection required</b>.</p>
         </div>
       </details>
       <details>
-        <summary>Is there AI built in?</summary>
-        <div class="a"><p>Yes. By default, TASTE offers some limited assistance using the AI embedded in your Mac. It's free and works on your machine, but mileage will vary. For serious script work, we recommend connecting one of the providers above.</p></div>
-      </details>
-      <details>
         <summary>Can I use TASTE without any AI?</summary>
-        <div class="a"><p>Absolutely. Full manual mode lets you write every beat and choose every cue yourself, and it achieves great results. AI is there to speed up your preparation, never to replace your voice.</p></div>
+        <div class="a"><p>Absolutely. Full manual mode lets you write every scene, choose every visual and set every cue yourself, and it achieves great results. AI is there to speed up your preparation, never to replace your voice.</p></div>
       </details>
       <details>
         <summary>Where does my script go when I use AI?</summary>
-        <div class="a"><p>With the built-in Mac AI, your text stays on your Mac. When you connect an external provider, the text you send is processed by that provider, under your own account and its terms. In manual mode, nothing leaves your Mac for AI purposes.</p></div>
+        <div class="a">
+          <p>With the AI built into macOS, your text stays on your Mac. With Mistral, OpenAI, Anthropic or Gemini, what you send is processed by that provider, under your own account and its terms. In manual mode, nothing leaves your Mac for AI purposes.</p>
+          <p>With Gemini, use a key from a Google project with billing turned on: on Google's free tier, what you send may be used to improve Google's products.</p>
+        </div>
       </details>
     </div>
   </div></section>
@@ -325,23 +363,23 @@
       </details>
       <details>
         <summary>Can I read my speech word for word?</summary>
-        <div class="a"><p>Soon, with TASTE Pro. Speech mode shows your script as a teleprompter on your laptop, so you can read along in front of it while your beats play for the room. Handy for formal speeches, where every word counts.</p></div>
+        <div class="a"><p>Soon, with TASTE Pro. Speech mode shows your script as a teleprompter on your laptop, so you can read along in front of it while your visuals play for the room. Handy for formal speeches, where every word counts.</p></div>
       </details>
       <details>
         <summary>Can I use TASTE for a panel with several speakers?</summary>
         <div class="a">
-          <p>Yes. Panels are a premium feature, included in TASTE Pro. TASTE recognises who is speaking and attributes each cue to the right person, so beats land whoever says them.</p>
+          <p>Yes. Panels are a premium feature, included in TASTE Pro. TASTE recognises who is speaking and attributes each cue to the right person, so visuals land whoever says them.</p>
           <p>Give each panellist their own microphone: see <a href="hardware.html#panels">panel kits</a> in the hardware guide.</p>
           <p>Pro will also bring dedicated tools for coaches and moderators, including a marketplace.</p>
         </div>
       </details>
       <details>
         <summary>Can I stream my show or translate it live?</summary>
-        <div class="a"><p>Yes, with TASTE Pro: high-quality live streaming of your show, with real-time translation. The free plan stays entirely on your Mac and publishes nothing to the web.</p></div>
+        <div class="a"><p>Yes, with TASTE Pro: high-quality live sound, live captions and translation in 12 languages, and a replay afterwards. See the <a href="index.html#broadcast">broadcast details</a>. The free plan stays entirely on your Mac and publishes nothing to the web.</p></div>
       </details>
       <details>
         <summary>Which languages does TASTE understand?</summary>
-        <div class="a"><p>English and French at launch. More languages will follow.</p></div>
+        <div class="a"><p>TASTE follows your voice in English and French at launch, with more to follow. Live captions and translation for your audience cover 12 languages.</p></div>
       </details>
       <details>
         <summary>Is there an iPhone, iPad or Windows version?</summary>

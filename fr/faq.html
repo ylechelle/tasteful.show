@@ -227,14 +227,14 @@
         <div class="a">
           <p>Un Mac. TASTE sort d’abord sur macOS, et un Mac avec puce Apple (M1 ou ultérieure) est recommandé pour un suivi vocal fluide et pour l’IA intégrée au Mac.</p>
           <!-- TODO: confirm minimum macOS version and Intel support before launch -->
-          <p>Il vous faut aussi de quoi montrer votre spectacle à la salle : le projecteur ou l’écran du lieu, relié en HDMI, USB-C ou AirPlay.</p>
+          <p>Il vous faut aussi de quoi montrer votre show à la salle : le projecteur ou l’écran du lieu, relié en HDMI, USB-C ou AirPlay.</p>
         </div>
       </details>
       <details>
         <summary>Faut-il une connexion internet sur scène ?</summary>
         <div class="a">
-          <p><b>Non.</b> Pendant le spectacle en direct, TASTE fonctionne entièrement sur votre Mac. La reconnaissance vocale tourne en local : aucune connexion réseau n’est nécessaire.</p>
-          <p>Le Wi-Fi du lieu peut lâcher sans prévenir, votre spectacle ne s’en apercevra pas : ni latence, ni coupure. Et votre voix reste sur votre Mac pendant que vous parlez.</p>
+          <p><b>Non.</b> Pendant le show en direct, TASTE fonctionne entièrement sur votre Mac. La reconnaissance vocale tourne en local : aucune connexion réseau n’est nécessaire.</p>
+          <p>Le Wi-Fi du lieu peut lâcher sans prévenir, votre show ne s’en apercevra pas : ni latence, ni coupure. Et votre voix reste sur votre Mac pendant que vous parlez.</p>
           <p>L’offre gratuite ne met jamais rien en ligne. La diffusion en direct avec traduction en temps réel, disponible avec TASTE Pro, demande une connexion.</p>
         </div>
       </details>
@@ -248,7 +248,7 @@
   <!-- ============ IMPORT ============ -->
   <section class="band dark" id="import"><div class="wrap">
     <h2>Apportez vos supports existants</h2>
-    <p class="intro">Pas besoin de partir d’une page blanche. Importez ce que vous avez déjà, puis transformez-le en actes, temps forts et répliques.</p>
+    <p class="intro">Pas besoin de partir d’une page blanche. Importez ce que vous avez déjà, puis transformez-le en actes, scènes et visuels.</p>
     <div class="formats">
       <div><div class="ext">.pptx</div><p>Présentations PowerPoint</p></div>
       <div><div class="ext">.pdf</div><p>Diapos exportées en PDF, ou tout document</p></div>
@@ -258,7 +258,7 @@
     <div class="faq">
       <details>
         <summary>Quels fichiers puis-je importer ?</summary>
-        <div class="a"><p>PowerPoint (.pptx), PDF et texte brut. Le contenu importé devient la matière première de votre spectacle : vous décidez ensuite ce qui devient un temps fort, et quels mots deviennent sa réplique.</p></div>
+        <div class="a"><p>PowerPoint (.pptx), PDF et texte brut. Le contenu importé devient la matière première de votre show : vous décidez ensuite ce qui devient un visuel, et quels mots le font entrer.</p></div>
       </details>
       <details>
         <summary>Puis-je importer mes fichiers Apple Keynote ?</summary>
@@ -274,30 +274,68 @@
   <!-- ============ AI ============ -->
   <section class="band light" id="ai"><div class="wrap">
     <h2>L’IA vous assiste, elle n’écrit pas à votre place</h2>
-    <p class="intro">L’IA peut vous aider à travailler votre texte, votre ambiance et vos temps forts. Vous gardez la main, et vous pouvez totalement vous en passer.</p>
+    <p class="intro">Pendant la préparation, l’IA vous aide à transformer votre matière en récit, en texte et en visuels. Apportez votre propre clé Mistral, OpenAI ou Anthropic, utilisez l’IA intégrée à macOS, ou passez-vous-en complètement. Vous gardez la main.</p>
     <div class="faq">
       <details>
         <summary>Quelle IA puis-je utiliser ?</summary>
-        <div class="a"><p>Utilisez votre meilleure IA pour travailler votre texte : <b>Mistral, Anthropic, OpenAI, Google</b>, ou tout fournisseur proposant une <b>API compatible OpenAI</b>. Ajoutez votre propre clé d’API dans les réglages de TASTE et choisissez le modèle qui vous inspire confiance.</p></div>
-      </details>
-      <details>
-        <summary>Faut-il une connexion internet pour préparer mon spectacle ?</summary>
         <div class="a">
-          <p>Seulement si vous utilisez une IA dans le cloud. Travailler votre texte avec Mistral, Anthropic, OpenAI, Google ou un autre fournisseur passe par leur API : votre Mac doit donc être en ligne pendant la préparation.</p>
-          <p>L’écriture en mode entièrement manuel, ou avec l’IA intégrée à votre Mac, fonctionne hors ligne. Et quelle que soit votre préparation, le <b>spectacle en direct tourne en local, sans connexion</b>.</p>
+          <p>Le service en qui vous avez confiance, avec votre propre clé d’API : <b>Mistral AI</b>, <b>OpenAI</b> ou <b>Anthropic (Claude)</b>. Google Gemini fonctionne aussi.</p>
+          <p>Ajoutez votre clé dans <b>Réglages › IA</b>, où chaque fournisseur a un lien vers la page qui délivre les clés. Choisissez une IA par défaut pour tous vos shows, passez à une autre pour un show donné, et choisissez le modèle : TASTE en suggère quelques-uns, et vous pouvez saisir n’importe quel identifiant de modèle.</p>
+          <p>Pas encore de clé ? TASTE utilise alors l’IA intégrée à macOS (voir plus bas).</p>
         </div>
       </details>
       <details>
-        <summary>Y a-t-il une IA intégrée ?</summary>
-        <div class="a"><p>Oui. Par défaut, TASTE propose une assistance limitée grâce à l’IA intégrée à votre Mac. Elle est gratuite et fonctionne sur votre machine, mais les résultats varient. Pour un vrai travail sur le texte, nous recommandons de connecter l’un des fournisseurs ci-dessus.</p></div>
+        <summary>Que fait l’IA pendant la préparation ?</summary>
+        <div class="a">
+          <p>Elle avance avec vous dans les étapes de la préparation :</p>
+          <ul>
+            <li><b>Synthèse et bibliothèque :</b> elle lit vos sources (notes, présentations, PDF, images), en tire une synthèse de l’essentiel et une bibliothèque de matière pour vos visuels.</li>
+            <li><b>Arc narratif :</b> votre coach de storytelling propose trois structures adaptées à votre matière, à votre ton et à votre durée, avec une accroche d’ouverture et une phrase de fin. Vous en choisissez une.</li>
+            <li><b>Rédaction du texte :</b> elle rédige le texte en actes et en scènes, avec les visuels et leurs répliques. Vous retouchez chaque mot.</li>
+            <li><b>Discussion avec le coach :</b> demandez une ouverture plus forte, un acte plus court ou une phrase plus percutante, à tout moment.</li>
+          </ul>
+          <p>Sur scène, aucun service d’IA n’est utilisé : le Showtime tourne entièrement sur votre Mac.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Le choix du fournisseur change-t-il quelque chose ?</summary>
+        <div class="a">
+          <p>Un peu, surtout dans ce qu’ils savent lire. Anthropic, OpenAI et Gemini lisent vos PDF comme des documents, graphiques et mise en page compris, et regardent vos images. Mistral travaille à partir du texte : les PDF par leur texte extrait, les images par leurs légendes.</p>
+          <p>Ils acceptent aussi plus ou moins de matière à la fois : jusqu’à environ 600 000 caractères de sources pour Anthropic et Gemini, 400 000 pour OpenAI et 200 000 pour Mistral. C’est largement assez pour la plupart des interventions.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Combien coûte une clé d’API, et où est-elle conservée ?</summary>
+        <div class="a">
+          <p>Vous payez directement le fournisseur, à ses propres tarifs, pour ce que vous utilisez pendant la préparation. TASTE n’ajoute rien, et c’est pareil avec l’offre gratuite et avec Pro.</p>
+          <p>Vos clés sont conservées dans le trousseau de votre Mac, jamais dans vos fichiers de show : un show que vous envoyez à quelqu’un n’emporte pas votre clé.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Et l’IA intégrée à macOS ?</summary>
+        <div class="a">
+          <p>TASTE peut utiliser <b>Apple Intelligence</b>, le modèle de langage intégré à macOS. Gratuit, confidentiel et hors ligne : rien ne quitte votre Mac. C’est aussi la solution de repli quand aucune clé n’est configurée, si bien que la préparation fonctionne toujours.</p>
+          <p>Sa profondeur est limitée. Le modèle a un petit contexte : TASTE lui envoie environ 5 000 caractères de vos sources à la fois et lui demande des réponses plus courtes. Attendez-vous à des arcs plus simples et à des brouillons plus légers, et prévoyez de retoucher davantage. Pour une grande keynote construite à partir de longs documents, un fournisseur dans le cloud va bien plus loin.</p>
+          <p>Il faut un Mac compatible avec Apple Intelligence, et Apple Intelligence activé dans les Réglages Système. Juste après l’activation, le modèle peut encore être en cours de téléchargement pendant un moment.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Faut-il une connexion internet pour préparer mon show ?</summary>
+        <div class="a">
+          <p>Seulement si vous utilisez une IA dans le cloud. Travailler votre texte avec Mistral, OpenAI, Anthropic ou Gemini passe par leur API : votre Mac doit donc être en ligne pendant la préparation.</p>
+          <p>En mode entièrement manuel, ou avec l’IA intégrée à macOS, tout fonctionne hors ligne. Et quelle que soit votre façon de préparer, le <b>show en direct tourne en local, sans connexion</b>.</p>
+        </div>
       </details>
       <details>
         <summary>Puis-je utiliser TASTE sans aucune IA ?</summary>
-        <div class="a"><p>Bien sûr. Le mode entièrement manuel vous laisse écrire chaque temps fort et choisir chaque réplique vous-même, avec d’excellents résultats. L’IA est là pour accélérer votre préparation, jamais pour remplacer votre voix.</p></div>
+        <div class="a"><p>Bien sûr. Le mode entièrement manuel vous laisse écrire chaque scène, choisir chaque visuel et fixer chaque réplique vous-même, avec d’excellents résultats. L’IA est là pour accélérer votre préparation, jamais pour remplacer votre voix.</p></div>
       </details>
       <details>
         <summary>Où va mon texte quand j’utilise l’IA ?</summary>
-        <div class="a"><p>Avec l’IA intégrée au Mac, votre texte reste sur votre Mac. Si vous connectez un fournisseur externe, le texte envoyé est traité par ce fournisseur, sous votre propre compte et selon ses conditions. En mode manuel, rien ne quitte votre Mac pour l’IA.</p></div>
+        <div class="a">
+          <p>Avec l’IA intégrée à macOS, votre texte reste sur votre Mac. Avec Mistral, OpenAI, Anthropic ou Gemini, ce que vous envoyez est traité par ce fournisseur, sous votre propre compte et selon ses conditions. En mode manuel, rien ne quitte votre Mac à des fins d’IA.</p>
+          <p>Avec Gemini, utilisez une clé issue d’un projet Google avec la facturation activée : avec l’offre gratuite de Google, ce que vous envoyez peut servir à améliorer ses produits.</p>
+        </div>
       </details>
     </div>
   </div></section>
@@ -309,27 +347,27 @@
     <div class="faq">
       <details>
         <summary>TASTE fonctionne-t-il pour un seul intervenant ?</summary>
-        <div class="a"><p>Oui. Les spectacles à un seul intervenant sont le cœur de TASTE et fonctionnent dans toutes les formules, gratuite comprise.</p></div>
+        <div class="a"><p>Oui. Les shows à un seul intervenant sont le cœur de TASTE et fonctionnent dans toutes les formules, gratuite comprise.</p></div>
       </details>
       <details>
         <summary>Puis-je lire mon discours mot pour mot ?</summary>
-        <div class="a"><p>Bientôt, avec TASTE Pro. Le mode discours affiche votre texte en prompteur sur votre portable : vous le lisez devant votre écran pendant que vos temps forts se jouent pour la salle. Idéal pour les discours officiels, où chaque mot compte.</p></div>
+        <div class="a"><p>Bientôt, avec TASTE Pro. Le mode discours affiche votre texte en prompteur sur votre portable : vous le lisez devant votre écran pendant que vos visuels se jouent pour la salle. Idéal pour les discours officiels, où chaque mot compte.</p></div>
       </details>
       <details>
         <summary>Puis-je utiliser TASTE pour une table ronde à plusieurs intervenants ?</summary>
         <div class="a">
-          <p>Oui. Les tables rondes sont une fonction premium, incluse dans TASTE Pro. TASTE reconnaît qui parle et attribue chaque réplique à la bonne personne : les temps forts tombent juste, quel que soit l’intervenant.</p>
+          <p>Oui. Les tables rondes sont une fonction premium, incluse dans TASTE Pro. TASTE reconnaît qui parle et attribue chaque réplique à la bonne personne : les visuels tombent juste, quel que soit l’intervenant.</p>
           <p>Donnez à chaque intervenant son propre micro : voir les <a href="hardware.html#panels">kits pour tables rondes</a> dans le guide du matériel.</p>
           <p>Pro apportera aussi des outils dédiés aux coachs et aux modérateurs, avec une place de marché.</p>
         </div>
       </details>
       <details>
-        <summary>Puis-je diffuser mon spectacle ou le traduire en direct ?</summary>
-        <div class="a"><p>Oui, avec TASTE Pro : la diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel. L’offre gratuite reste entièrement sur votre Mac et ne publie rien sur le web.</p></div>
+        <summary>Puis-je diffuser mon show ou le traduire en direct ?</summary>
+        <div class="a"><p>Oui, avec TASTE Pro : un son en direct de haute qualité, des sous-titres et la traduction en direct en 12 langues, et un replay ensuite. Voir les <a href="index.html#broadcast">détails de la diffusion</a>. L’offre gratuite reste entièrement sur votre Mac et ne publie rien sur le web.</p></div>
       </details>
       <details>
         <summary>Quelles langues TASTE comprend-il ?</summary>
-        <div class="a"><p>L’anglais et le français au lancement. D’autres langues suivront.</p></div>
+        <div class="a"><p>TASTE suit votre voix en anglais et en français au lancement, d’autres langues suivront. Les sous-titres et la traduction en direct pour votre public couvrent 12 langues.</p></div>
       </details>
       <details>
         <summary>Existe-t-il une version iPhone, iPad ou Windows ?</summary>

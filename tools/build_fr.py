@@ -14,7 +14,7 @@ from pathlib import Path
 PAGES = ["index.html", "faq.html", "hardware.html"]
 ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png", "assets/stage-dither.png", "assets/hero.jpg", "assets/hero-portrait.jpg", "assets/yann.jpg"]
 
-# Vocabulary: Show > Acts > Beats > Cues  ->  Spectacle > Actes > Temps forts > Répliques
+# Vocabulary: Show > Acts > Beats > Cues  ->  Show > Actes > Temps forts > Répliques
 # Brand lines kept in English on purpose: "The Art of Story Telling, Enhanced" (spells TASTE)
 # and the slide signature "Told with TASTE".
 
@@ -35,27 +35,27 @@ TEXT = {
         "TASTE est une app Mac pour les orateurs. Elle vous écoute et lance chaque moment de votre récit pile sur la réplique : l'image, le chiffre, la phrase que la salle doit retenir. Sans clicker, sans télécommande.",
     "Download on the Mac App Store": "Télécharger dans le Mac App Store",
     "Coming soon": "Bientôt",
-    "See how a show comes together": "Voir comment se construit un spectacle",
+    "See how a show comes together": "Voir comment se construit un show",
     "One story.": "Une histoire.",
     "Told live.": "Racontée en direct.",
     "Just the story.": "Juste l'histoire.",
     "Why TASTE": "Pourquoi TASTE",
     "On the free plan, every show opens and closes with a card the audience can scan to discover TASTE. The free plan publishes nothing about you or your show to the web. With Pro, the card points to your own link.":
-        "Avec l'offre gratuite, chaque spectacle s'ouvre et se ferme sur une carte que le public peut scanner pour découvrir TASTE. L'offre gratuite ne publie rien sur vous ni sur votre spectacle. Avec Pro, la carte pointe vers votre propre lien.",
+        "Avec l'offre gratuite, chaque show s'ouvre et se ferme sur une carte que le public peut scanner pour découvrir TASTE. L'offre gratuite ne publie rien sur vous ni sur votre show. Avec Pro, la carte pointe vers votre propre lien.",
     "Voice cues and rehearsal are in both plans. The free plan stays on your Mac and puts nothing on the web. Pro takes your show beyond the room.":
-        "Les répliques vocales et la répétition sont dans les deux offres. L'offre gratuite reste sur votre Mac et ne met rien en ligne. Pro emmène votre spectacle au-delà de la salle.",
-    "Nothing published online: your show stays on your Mac": "Rien n'est publié en ligne : votre spectacle reste sur votre Mac",
-    "Live, high-quality streaming of your show, with real-time translation": "Diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel",
+        "Les répliques vocales et la répétition sont dans les deux offres. L'offre gratuite reste sur votre Mac et ne met rien en ligne. Pro emmène votre show au-delà de la salle.",
+    "Nothing published online: your show stays on your Mac": "Rien n'est publié en ligne : votre show reste sur votre Mac",
+    "Live, high-quality streaming of your show, with real-time translation": "Diffusion en direct de votre show en haute qualité, avec traduction en temps réel",
     "For coaches and moderators: dedicated tools and a marketplace": "Pour les coachs et les modérateurs : des outils dédiés et une place de marché",
     "No. The live show runs entirely on your Mac, and voice recognition is done locally. A connection is only needed if you prepare your script with a cloud AI, or, on Pro, to stream your show live.":
-        "Non. Le spectacle en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n'est utile que si vous préparez votre texte avec une IA dans le cloud ou, avec Pro, pour diffuser votre spectacle en direct.",
+        "Non. Le show en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n'est utile que si vous préparez votre texte avec une IA dans le cloud ou, avec Pro, pour diffuser votre show en direct.",
     "The free plan never puts anything online. Live streaming with real-time translation, available with TASTE Pro, needs a connection.":
         "L'offre gratuite ne met jamais rien en ligne. La diffusion en direct avec traduction en temps réel, disponible avec TASTE Pro, demande une connexion.",
     "Pro will also bring dedicated tools for coaches and moderators, including a marketplace.":
         "Pro apportera aussi des outils dédiés aux coachs et aux modérateurs, avec une place de marché.",
-    "Can I stream my show or translate it live?": "Puis-je diffuser mon spectacle ou le traduire en direct ?",
+    "Can I stream my show or translate it live?": "Puis-je diffuser mon show ou le traduire en direct ?",
     "Yes, with TASTE Pro: high-quality live streaming of your show, with real-time translation. The free plan stays entirely on your Mac and publishes nothing to the web.":
-        "Oui, avec TASTE Pro : la diffusion en direct de votre spectacle en haute qualité, avec traduction en temps réel. L'offre gratuite reste entièrement sur votre Mac et ne publie rien sur le web.",
+        "Oui, avec TASTE Pro : la diffusion en direct de votre show en haute qualité, avec traduction en temps réel. L'offre gratuite reste entièrement sur votre Mac et ne publie rien sur le web.",
     "Register for early access": "Inscrivez-vous en avant-première",
     "TASTE is coming to the Mac App Store. Register now to get it first.": "TASTE arrive sur le Mac App Store. Inscrivez-vous pour l'avoir en premier.",
     "Speech mode":
@@ -68,6 +68,371 @@ TEXT = {
         "Puis-je lire mon discours mot pour mot ?",
     "Soon, with TASTE Pro. Speech mode shows your script as a teleprompter on your laptop, so you can read along in front of it while your beats play for the room. Handy for formal speeches, where every word counts.":
         "Bientôt, avec TASTE Pro. Le mode discours affiche votre texte en prompteur sur votre portable : vous le lisez devant votre écran pendant que vos temps forts se jouent pour la salle. Idéal pour les discours officiels, où chaque mot compte.",
+    # ---------- Dec 24: walkthrough, broadcast, scenes and visuals ----------
+    "12 languages":
+        "12 langues",
+    ": high-quality sound, live captions and translation, and replays":
+        " : un son de haute qualité, sous-titres et traduction en direct, et replays",
+    "A small “Told with TASTE” mark on each visual":
+        "Une discrète mention « Told with TASTE » sur chaque visuel",
+    "After the show, its page becomes the replay: your scenes as chapters, and the full transcript to read along, copy, or play from any line.":
+        "Après le show, sa page devient le replay : vos scènes en chapitres, et la transcription complète, à lire en écoutant, à copier, ou pour reprendre l'écoute à n'importe quelle phrase.",
+    "Arabic":
+        "Arabe",
+    "Chinese":
+        "Chinois",
+    "Dutch":
+        "Néerlandais",
+    "English":
+        "Anglais",
+    "French":
+        "Français",
+    "German":
+        "Allemand",
+    "Italian":
+        "Italien",
+    "Japanese":
+        "Japonais",
+    "Korean":
+        "Coréen",
+    "Portuguese":
+        "Portugais",
+    "Russian":
+        "Russe",
+    "Spanish":
+        "Espagnol",
+    "Archive":
+        "Archive",
+    "Beyond the room":
+        "Au-delà de la salle",
+    "Bring your material: notes, a deck, a PDF. Set the duration, language and mood. Your storytelling coach proposes three story arcs that fit; pick one, and TASTE drafts the script. Or write every word yourself.":
+        "Apportez votre matière : notes, présentation, PDF. Fixez la durée, la langue et le ton. Votre coach de storytelling propose trois arcs narratifs adaptés ; choisissez-en un, et TASTE rédige le texte. Ou écrivez chaque mot vous-même.",
+    "Broadcast":
+        "Diffusion",
+    "Broadcast · TASTE Pro":
+        "Diffusion · TASTE Pro",
+    "Captions and translation":
+        "Sous-titres et traduction",
+    "Captions appear word by word as you speak, in the language spoken.":
+        "Les sous-titres s'affichent mot à mot pendant que vous parlez, dans la langue parlée.",
+    "Captured at 48 kHz from your stage microphone and streamed over WebRTC, in Opus at up to 48 kbps.":
+        "Capté à 48 kHz sur votre micro de scène et diffusé en WebRTC, en Opus jusqu'à 48 kbit/s.",
+    "Cue in: “it suddenly became clear”":
+        "Réplique d'entrée : « l'évidence s'imposa »",
+    "Cue out: “and that changed everything”":
+        "Réplique de sortie : « et tout a changé »",
+    "Draft scenes and visuals from your notes, mood and references. Use the AI built into your Mac, or bring your own API key. Same on every plan.":
+        "Rédigez scènes et visuels à partir de vos notes, d'une ambiance et de références. Utilisez l'IA intégrée à votre Mac, ou votre propre clé d'API. Pareil dans toutes les offres.",
+    "Every rehearsal gets a verdict: timing against your slot, tempo in words a minute, cues heard, and the detail scene by scene. Run it again until it says Great.":
+        "Chaque filage reçoit un verdict : le timing par rapport à votre créneau, le tempo en mots par minute, les répliques entendues, et le détail scène par scène. Recommencez jusqu'à ce que tout soit au vert.",
+    "Export a zip with the recording, the chapters, and the transcript as text and SRT subtitles, in the original language and every translation.":
+        "Exportez un zip avec l'enregistrement, les chapitres, et la transcription en texte et en sous-titres SRT, dans la langue d'origine et dans chaque traduction.",
+    "For captions and translation:":
+        "Pour les sous-titres et la traduction :",
+    "For the speeches you deliver word for word, with TASTE Pro. Your script appears as a teleprompter on your laptop, so you can read along while your visuals play for the room.":
+        "Pour les discours prononcés mot pour mot, avec TASTE Pro. Votre texte s'affiche en prompteur sur votre portable, pour le lire pendant que vos visuels se jouent pour la salle.",
+    "From first notes to Showtime":
+        "Des premières notes au Showtime",
+    "Hosted in Paris, private by design.":
+        "Hébergé à Paris, confidentiel par conception.",
+    "Keynotes, speeches, panels: everything in TASTE serves one goal, keeping your attention on the room.":
+        "Keynotes, discours, tables rondes : tout, dans TASTE, sert un seul but, garder votre attention sur la salle.",
+    "Keynotes, speeches, panels: you bring the story. TASTE helps you shape it, rehearse it and deliver it, then gets out of your way.":
+        "Keynotes, discours, tables rondes : vous apportez l'histoire. TASTE vous aide à la construire, à la répéter et à la livrer, puis s'efface.",
+    "Latency":
+        "Latence",
+    "Live":
+        "En direct",
+    "Live broadcast":
+        "Diffusion en direct",
+    "Available now":
+        "Disponible",
+    "Live transcription":
+        "Transcription en direct",
+    "Live translation":
+        "Traduction en direct",
+    "Made on your Mac in AAC at 128 kbps, 48 kHz, whatever the network does, and saved every few seconds as it goes.":
+        "Réalisé sur votre Mac en AAC à 128 kbit/s, 48 kHz, quoi que fasse le réseau, et sauvegardé au fil de l'eau, toutes les quelques secondes.",
+    "Nothing breaks. TASTE holds the current visual until you reach the next cue, and a single key press moves the show forward if you skip a section.":
+        "Rien ne casse. TASTE garde le visuel en cours jusqu'à la réplique suivante, et une seule touche fait avancer le show si vous sautez un passage.",
+    "On the free plan, the card points to TASTE and nothing about your show goes online. With Pro, it opens your show’s page, or your own link.":
+        "Avec l'offre gratuite, la carte renvoie vers TASTE et rien de votre show n'est mis en ligne. Avec Pro, elle ouvre la page de votre show, ou votre propre lien.",
+    "One checklist before you go on: scenes, opening cue, microphone, speech recognition, displays, rehearsal and timing. Arm the stage and say your first line. Everything runs on your Mac: no network, no AI service.":
+        "Une seule liste de contrôle avant d'entrer en scène : scènes, réplique d'ouverture, micro, reconnaissance vocale, écrans, répétition et timing. Armez le plateau et dites votre première phrase. Tout tourne sur votre Mac : ni réseau, ni service d'IA.",
+    "Panels: several speakers, each voice recognised and its visuals played on cue":
+        "Tables rondes : plusieurs intervenants, chaque voix reconnue et ses visuels joués sur réplique",
+    "Real time, like a call: listeners hear you as you speak, not a broadcast delay later.":
+        "Temps réel, comme un appel : on vous entend pendant que vous parlez, sans le différé d'une diffusion classique.",
+    "Recording":
+        "Enregistrement",
+    "Recording and replay":
+        "Enregistrement et replay",
+    "Rehearse: out loud, as often as you like":
+        "Répétition : à voix haute, autant que vous voulez",
+    "Run-throughs":
+        "Filages",
+    "Run-throughs: know where you stand":
+        "Filages : savoir où vous en êtes",
+    "Scene":
+        "Scène",
+    "Scene 3":
+        "Scène 3",
+    "Script":
+        "Texte",
+    "Script: acts, scenes and visuals":
+        "Texte : actes, scènes et visuels",
+    "Setup":
+        "Préparation",
+    "Setup: shape the story":
+        "Préparation : construire l'histoire",
+    "Showtime":
+        "Showtime",
+    "Showtime: walk on":
+        "Showtime : entrez en scène",
+    "Sound":
+        "Son",
+    "TASTE follows your voice in English and French at launch, with more to follow. Live captions and translation for your audience cover 12 languages.":
+        "TASTE suit votre voix en anglais et en français au lancement, d'autres langues suivront. Les sous-titres et la traduction en direct pour votre public couvrent 12 langues.",
+    "TASTE follows your voice, marks each cue as heard and shows what comes next, with a stage note for the moment. Keep the full script on screen, your cues only, or nothing at all.":
+        "TASTE suit votre voix, coche chaque réplique entendue et montre la suivante, avec une note de mise en scène pour le moment. Gardez à l'écran le texte intégral, vos répliques seules, ou rien du tout.",
+    "TASTE follows your words as you speak and brings each visual in on its cue. You can also tap a key to move on at any time.":
+        "TASTE suit vos mots pendant que vous parlez et fait entrer chaque visuel sur sa réplique. Vous pouvez aussi avancer à tout moment d'une simple touche.",
+    "TASTE is a Mac app for keynotes, speeches and panels. It listens as you talk and plays each moment of your story on cue: the image, the number, the line you want the room to remember. No clicker, no remote.":
+        "TASTE est une app Mac pour les keynotes, les discours et les tables rondes. Elle vous écoute et lance chaque moment de votre récit pile sur la réplique : l'image, le chiffre, la phrase que la salle doit retenir. Sans clicker, sans télécommande.",
+    "The discovery":
+        "La découverte",
+    "The live relay records nothing. Captions are processed in the EU and deleted after each show. Turn Replay off, or delete the show, and its replay and transcript go at once.":
+        "Le relais du direct n'enregistre rien. Les sous-titres sont traités dans l'UE et supprimés après chaque show. Désactivez le replay, ou supprimez le show, et son replay comme sa transcription disparaissent aussitôt.",
+    "The words that bring a visual on stage. A cue out, if you add one, clears it.":
+        "Les mots qui font entrer un visuel. Une réplique de sortie, si vous en ajoutez une, le fait disparaître.",
+    "Tough networks":
+        "Réseaux difficiles",
+    "Turn Broadcast on and your show gets its own page on tasteful.live. The code on your opening and closing cards takes the audience there: your live sound, captions in their own language, and the replay afterwards. Nothing to install, on any phone or laptop.":
+        "Activez la diffusion et votre show a sa propre page sur tasteful.live. Le code de vos cartes d'ouverture et de clôture y mène le public : votre son en direct, des sous-titres dans sa langue, puis le replay. Rien à installer, sur n'importe quel téléphone ou ordinateur.",
+    "Up to 3 languages per show, each sentence translated as soon as you finish it.":
+        "Jusqu'à 3 langues par show, chaque phrase traduite dès que vous l'avez terminée.",
+    "Up to 5,000 listeners per show, in any browser.":
+        "Jusqu'à 5 000 auditeurs par show, dans n'importe quel navigateur.",
+    "Visual":
+        "Visuel",
+    "Visuals fade, settle and hold like a film title. Pick a style for the whole show and every visual follows it.":
+        "Les visuels apparaissent, se posent et tiennent comme un titre de film. Choisissez un style pour tout le show, et chaque visuel le suit.",
+    "Voice cues for every visual":
+        "Répliques vocales pour chaque visuel",
+    "What the audience sees: an image, a number, a line, a clip. It replaces the slide.":
+        "Ce que voit le public : une image, un chiffre, une phrase, un extrait. Il remplace la diapo.",
+    "Where a venue blocks UDP, the stream falls back to TURN over TLS on port 443. If the sound still can’t get through, the page keeps following your scenes.":
+        "Quand un lieu bloque l'UDP, le flux passe par TURN sur TLS, port 443. Si le son ne passe toujours pas, la page continue de suivre vos scènes.",
+    "Where one idea plays out. It can hold no visual, one, or several.":
+        "Là où se joue une idée. Elle peut contenir aucun visuel, un seul, ou plusieurs.",
+    "Your talk in acts and scenes, timed to the second. Each visual sits beside the words that bring it on stage, its cue in, and if you like, the words that clear the stage, its cue out.":
+        "Votre intervention en actes et en scènes, minutée à la seconde. Chaque visuel est placé à côté des mots qui le font entrer, sa réplique d'entrée, et si vous voulez, des mots qui le font sortir, sa réplique de sortie.",
+    "Your whole talk, from its script to the closing card.":
+        "Toute votre intervention, de son texte à la carte de clôture.",
+    ". The free plan stays entirely on your Mac and publishes nothing to the web.":
+        ". L'offre gratuite reste entièrement sur votre Mac et ne publie rien sur le web.",
+    "AI can help you work on your script, your mood and your visuals. You stay in charge, and you can do without it entirely.":
+        "L'IA peut vous aider à travailler votre texte, votre ambiance et vos visuels. Vous gardez la main, et vous pouvez totalement vous en passer.",
+    "Absolutely. Full manual mode lets you write every scene, choose every visual and set every cue yourself, and it achieves great results. AI is there to speed up your preparation, never to replace your voice.":
+        "Bien sûr. Le mode entièrement manuel vous laisse écrire chaque scène, choisir chaque visuel et fixer chaque réplique vous-même, avec d'excellents résultats. L'IA est là pour accélérer votre préparation, jamais pour remplacer votre voix.",
+    "PowerPoint (.pptx), PDF and plain text. Your imported content becomes the raw material for your Show: you then decide what becomes a visual, and which words cue it in.":
+        "PowerPoint (.pptx), PDF et texte brut. Le contenu importé devient la matière première de votre show : vous décidez ensuite ce qui devient un visuel, et quels mots le font entrer.",
+    "Soon, with TASTE Pro. Speech mode shows your script as a teleprompter on your laptop, so you can read along in front of it while your visuals play for the room. Handy for formal speeches, where every word counts.":
+        "Bientôt, avec TASTE Pro. Le mode discours affiche votre texte en prompteur sur votre portable : vous le lisez devant votre écran pendant que vos visuels se jouent pour la salle. Idéal pour les discours officiels, où chaque mot compte.",
+    "Yes, with TASTE Pro: high-quality live sound, live captions and translation in 12 languages, and a replay afterwards. See the":
+        "Oui, avec TASTE Pro : un son en direct de haute qualité, des sous-titres et la traduction en direct en 12 langues, et un replay ensuite. Voir les",
+    "broadcast details":
+        "détails de la diffusion",
+    "Yes. Panels are a premium feature, included in TASTE Pro. TASTE recognises who is speaking and attributes each cue to the right person, so visuals land whoever says them.":
+        "Oui. Les tables rondes sont une fonction premium, incluse dans TASTE Pro. TASTE reconnaît qui parle et attribue chaque réplique à la bonne personne : les visuels tombent juste, quel que soit l'intervenant.",
+    "You don't start from a blank page. Import what you already have, then shape it into acts, scenes and visuals.":
+        "Pas besoin de partir d'une page blanche. Importez ce que vous avez déjà, puis transformez-le en actes, scènes et visuels.",
+    "Panels are a premium feature, included in TASTE Pro. TASTE recognises who is speaking and attributes each cue to the right person, so visuals land whoever says them.":
+        "Les tables rondes sont une fonction premium, incluse dans TASTE Pro. TASTE reconnaît qui parle et attribue chaque réplique à la bonne personne : les visuels tombent juste, quel que soit l'intervenant.",
+    "TASTE, step by step":
+        "TASTE, étape par étape",
+    "TASTE Setup: three story arcs proposed for a four-minute talk":
+        "TASTE, Préparation : trois arcs narratifs proposés pour l'intervention",
+    "TASTE Script: acts and scenes, with each visual beside its cue in and cue out":
+        "TASTE, Texte : actes et scènes, chaque visuel à côté de ses répliques d'entrée et de sortie",
+    "TASTE Rehearse: the script follows the voice, the visual on stage and the next cue":
+        "TASTE, Répétition : le texte suit la voix, avec le visuel en scène et la réplique suivante",
+    "TASTE Run-throughs: a rehearsal verdict with timing, tempo, cues heard and per-scene detail":
+        "TASTE, Filages : le verdict d'une répétition, avec timing, tempo, répliques entendues et détail par scène",
+    "TASTE Showtime: the checklist before the show, and the Arm the Stage button":
+        "TASTE, Showtime : la liste de contrôle avant le show, et le bouton pour armer le plateau",
+    "A wireless mic on your collar, your Mac backstage. You walk, you look at people, the show follows.":
+        "Un micro sans fil au col, votre Mac en coulisses. Vous marchez, vous regardez les gens, le show suit.",
+    "An image, a number, a line. Each fades in, settles and holds like a film title, then clears on its cue out.":
+        "Une image, un chiffre, une phrase. Chacun apparaît, se pose et tient comme un titre de film, puis s'efface sur sa réplique de sortie.",
+    "By design":
+        "Par conception",
+    "Cinematic visuals":
+        "Des visuels de cinéma",
+    "Dropouts":
+        "Coupures",
+    "Each scene change reaches listeners the moment it happens on stage, alongside the sound.":
+        "Chaque changement de scène parvient aux auditeurs à l'instant où il se produit sur le plateau, avec le son.",
+    "Everything on your Mac":
+        "Tout sur votre Mac",
+    "If your Mac loses the network, the room waits five minutes for it and TASTE reconnects by itself. The recording never stops.":
+        "Si votre Mac perd le réseau, la salle virtuelle l'attend cinq minutes et TASTE se reconnecte tout seul. L'enregistrement ne s'arrête jamais.",
+    "In":
+        "Place à",
+    "In sync":
+        "Synchronisé",
+    "Live sound, captions in 12 languages, translation and replays for everyone who couldn’t be there.":
+        "Le son en direct, des sous-titres en 12 langues, la traduction et le replay pour tous ceux qui n'ont pas pu venir.",
+    "On stage, speech recognition and cue tracking run on the Mac itself: no network, no AI service, nothing to fail.":
+        "Sur scène, la reconnaissance vocale et le suivi des répliques tournent sur le Mac lui-même : ni réseau, ni service d'IA, rien qui puisse lâcher.",
+    "On the free plan, the code on your cards points to TASTE and nothing about your show goes online. With Pro, it opens your show’s page, or your own link.":
+        "Avec l'offre gratuite, le code de vos cartes renvoie vers TASTE et rien de votre show n'est mis en ligne. Avec Pro, il ouvre la page de votre show, ou votre propre lien.",
+    "Out":
+        "Fini",
+    "Out with the deck. In with the story.":
+        "Fini les diapos. Place au récit.",
+    "Pro · Coming soon":
+        "Pro · Bientôt",
+    "Real time, like a call: one relay in Paris between your Mac and each listener, typically well under a second, never a broadcast delay.":
+        "Temps réel, comme un appel : un seul relais, à Paris, entre votre Mac et chaque auditeur, généralement bien moins d'une seconde, jamais le différé d'une diffusion classique.",
+    "Rehearsal with a verdict":
+        "Des répétitions avec verdict",
+    "Say it differently on the night: TASTE listens for the idea behind a cue, not the exact sentence.":
+        "Dites-le autrement le jour J : TASTE écoute l'idée derrière la réplique, pas la phrase exacte.",
+    "Slides were made for meetings, not for stories. They frame the speaker, the speech author and the audience inside a sequence of clicks. TASTE is designed the other way round: the people first, the technology backstage.":
+        "Les diapos ont été faites pour les réunions, pas pour les récits. Elles enferment l'orateur, l'auteur du discours et le public dans une suite de clics. TASTE est conçu à l'inverse : les gens d'abord, la technologie en coulisses.",
+    "Speech mode puts the script on a teleprompter, so the speaker reads the author’s words while the visuals play for the room.":
+        "Le mode discours affiche le texte en prompteur : l'orateur lit les mots de l'auteur pendant que les visuels se jouent pour la salle.",
+    "TASTE follows your voice word by word, marks each cue as heard and shows what comes next, with a stage note for the moment. Keep the full script on screen, your cues only, or nothing at all.":
+        "TASTE suit votre voix mot à mot, coche chaque réplique entendue et montre la suivante, avec une note de mise en scène pour le moment. Gardez à l'écran le texte intégral, vos répliques seules, ou rien du tout.",
+    "TASTE follows your words and brings each visual in on its cue. A key press is there if you ever need it.":
+        "TASTE suit vos mots et fait entrer chaque visuel sur sa réplique. Une touche reste là, au cas où.",
+    "The story":
+        "Le récit",
+    "The whole stage":
+        "Tout le plateau",
+    "Timing against your slot, tempo in words a minute, cues heard, scene by scene. Free, as often as you like.":
+        "Le timing par rapport à votre créneau, le tempo en mots par minute, les répliques entendues, scène par scène. Gratuit, autant de fois que vous voulez.",
+    "Up to 3 languages per show, each sentence translated as soon as you pause.":
+        "Jusqu'à 3 langues par show, chaque phrase traduite dès que vous marquez une pause.",
+    "Words, delivered as written":
+        "Les mots, tels qu'ils ont été écrits",
+    "You write acts and scenes, alone or with your AI storytelling coach. Visuals serve the story, not the other way round.":
+        "Vous écrivez actes et scènes, seul ou avec votre coach de storytelling IA. Les visuels servent le récit, pas l'inverse.",
+    "Your voice":
+        "Votre voix",
+    "a cloud between you and the room":
+        "un cloud entre vous et la salle",
+    "bullet points on a wall":
+        "les puces projetées au mur",
+    "guessing whether you are ready":
+        "deviner si vous êtes prêt",
+    "languages for live captions and translation":
+        "langues pour les sous-titres et la traduction en direct",
+    "listeners per show, in any browser":
+        "auditeurs par show, dans n'importe quel navigateur",
+    "memorising slide 14":
+        "apprendre la diapo 14 par cœur",
+    "the clicker in your hand":
+        "le clicker à la main",
+    "the deck that decides the order":
+        "la présentation qui impose l'ordre",
+    "the laptop at the lectern":
+        "le portable au pupitre",
+    "the room as the limit":
+        "la salle pour seule limite",
+    "the speech author’s text, lost in a deck":
+        "le texte de l'auteur, perdu dans les diapos",
+    "typically, from your voice to their ears":
+        "en général, de votre voix à leurs oreilles",
+    "5,000":
+        "5 000",
+    "AI for Setup: your own Mistral, OpenAI or Anthropic key, or the AI built into macOS":
+        "L'IA pour la préparation : votre propre clé Mistral, OpenAI ou Anthropic, ou l'IA intégrée à macOS",
+    "Bring your material: notes, a deck, a PDF. Set the duration, language and mood. Your storytelling coach, powered by your own Mistral, OpenAI or Anthropic key or by the AI built into macOS, proposes three story arcs that fit; pick one, and TASTE drafts the script. Or write every word yourself.":
+        "Apportez votre matière : notes, présentation, PDF. Fixez la durée, la langue et le ton. Votre coach de storytelling, animé par votre propre clé Mistral, OpenAI ou Anthropic, ou par l'IA intégrée à macOS, propose trois arcs narratifs adaptés ; choisissez-en un, et TASTE rédige le texte. Ou écrivez chaque mot vous-même.",
+    "During Setup, the AI you choose reads your material, proposes story arcs and drafts the script: Mistral, OpenAI or Anthropic with your own API key, or the AI built into macOS, free and offline but lighter. On stage, no AI service is used.":
+        "Pendant la préparation, l'IA de votre choix lit votre matière, propose des arcs narratifs et rédige le texte : Mistral, OpenAI ou Anthropic avec votre propre clé d'API, ou l'IA intégrée à macOS, gratuite et hors ligne mais plus légère. Sur scène, aucun service d'IA n'est utilisé.",
+    "More about AI":
+        "En savoir plus sur l'IA",
+    "Which AI helps me prepare?":
+        "Quelle IA m'aide à préparer ?",
+    "You write acts and scenes, alone or with an AI coach: Mistral, OpenAI or Anthropic with your own key, or the AI built into macOS. Visuals serve the story, not the other way round.":
+        "Vous écrivez actes et scènes, seul ou avec un coach IA : Mistral, OpenAI ou Anthropic avec votre propre clé, ou l'IA intégrée à macOS. Les visuels servent le récit, pas l'inverse.",
+    ", the language model built into macOS. It is free, private and works offline: nothing leaves your Mac. It is also the fallback whenever no key is set, so Setup always works.":
+        ", le modèle de langage intégré à macOS. Gratuit, confidentiel et hors ligne : rien ne quitte votre Mac. C'est aussi la solution de repli quand aucune clé n'est configurée, si bien que la préparation fonctionne toujours.",
+    ", where each provider has a link to the page that issues keys. Pick a default for all your shows, switch to another for a given show, and choose the model: TASTE suggests a few, and you can type any model ID.":
+        ", où chaque fournisseur a un lien vers la page qui délivre les clés. Choisissez une IA par défaut pour tous vos shows, passez à une autre pour un show donné, et choisissez le modèle : TASTE en suggère quelques-uns, et vous pouvez saisir n'importe quel identifiant de modèle.",
+    ". Google Gemini works too.":
+        ". Google Gemini fonctionne aussi.",
+    "A little, mostly in what they can read. Anthropic, OpenAI and Gemini read your PDFs as documents, charts and layout included, and look at your images. Mistral works from the text: PDFs as their extracted text, images through their captions.":
+        "Un peu, surtout dans ce qu'ils savent lire. Anthropic, OpenAI et Gemini lisent vos PDF comme des documents, graphiques et mise en page compris, et regardent vos images. Mistral travaille à partir du texte : les PDF par leur texte extrait, les images par leurs légendes.",
+    "Add your key in":
+        "Ajoutez votre clé dans",
+    "Anthropic (Claude)":
+        "Anthropic (Claude)",
+    "Apple Intelligence":
+        "Apple Intelligence",
+    "Coach chat:":
+        "Discussion avec le coach :",
+    "Digest and library:":
+        "Synthèse et bibliothèque :",
+    "Does it matter which provider I choose?":
+        "Le choix du fournisseur change-t-il quelque chose ?",
+    "Draft the script:":
+        "Rédaction du texte :",
+    "During Setup, AI helps you turn your material into a story, a script and its visuals. Bring your own key from Mistral, OpenAI or Anthropic, use the AI built into macOS, or do without it entirely. You stay in charge.":
+        "Pendant la préparation, l'IA vous aide à transformer votre matière en récit, en texte et en visuels. Apportez votre propre clé Mistral, OpenAI ou Anthropic, utilisez l'IA intégrée à macOS, ou passez-vous-en complètement. Vous gardez la main.",
+    "It needs a Mac that supports Apple Intelligence, with Apple Intelligence turned on in System Settings. Right after you turn it on, the model may still be downloading for a while.":
+        "Il faut un Mac compatible avec Apple Intelligence, et Apple Intelligence activé dans les Réglages Système. Juste après l'activation, le modèle peut encore être en cours de téléchargement pendant un moment.",
+    "It works through the Setup steps with you:":
+        "Elle avance avec vous dans les étapes de la préparation :",
+    "Its depth is limited. The model has a small context, so TASTE sends it about 5,000 characters of your sources at a time and asks it for shorter answers. Expect simpler story arcs and lighter drafts, and plan to edit more. For a big keynote built from long documents, a cloud provider does far more.":
+        "Sa profondeur est limitée. Le modèle a un petit contexte : TASTE lui envoie environ 5 000 caractères de vos sources à la fois et lui demande des réponses plus courtes. Attendez-vous à des arcs plus simples et à des brouillons plus légers, et prévoyez de retoucher davantage. Pour une grande keynote construite à partir de longs documents, un fournisseur dans le cloud va bien plus loin.",
+    "Mistral AI":
+        "Mistral AI",
+    "No key yet? TASTE uses the AI built into macOS instead (see below).":
+        "Pas encore de clé ? TASTE utilise alors l'IA intégrée à macOS (voir plus bas).",
+    "On stage, no AI service is used at all: Showtime runs entirely on your Mac.":
+        "Sur scène, aucun service d'IA n'est utilisé : le Showtime tourne entièrement sur votre Mac.",
+    "Only if you use a cloud AI. Working on your script with Mistral, OpenAI, Anthropic or Gemini goes through their API, so your Mac needs to be online during preparation.":
+        "Seulement si vous utilisez une IA dans le cloud. Travailler votre texte avec Mistral, OpenAI, Anthropic ou Gemini passe par leur API : votre Mac doit donc être en ligne pendant la préparation.",
+    "OpenAI":
+        "OpenAI",
+    "Settings › AI":
+        "Réglages › IA",
+    "Story arc:":
+        "Arc narratif :",
+    "TASTE can use":
+        "TASTE peut utiliser",
+    "The service you trust, with your own API key:":
+        "Le service en qui vous avez confiance, avec votre propre clé d'API :",
+    "They also take different amounts of material at once: up to about 600,000 characters of sources for Anthropic and Gemini, 400,000 for OpenAI and 200,000 for Mistral. That is plenty for most talks.":
+        "Ils acceptent aussi plus ou moins de matière à la fois : jusqu'à environ 600 000 caractères de sources pour Anthropic et Gemini, 400 000 pour OpenAI et 200 000 pour Mistral. C'est largement assez pour la plupart des interventions.",
+    "What about the AI built into macOS?":
+        "Et l'IA intégrée à macOS ?",
+    "What does an API key cost, and where is it kept?":
+        "Combien coûte une clé d'API, et où est-elle conservée ?",
+    "What does the AI do during Setup?":
+        "Que fait l'IA pendant la préparation ?",
+    "With Gemini, use a key from a Google project with billing turned on: on Google's free tier, what you send may be used to improve Google's products.":
+        "Avec Gemini, utilisez une clé issue d'un projet Google avec la facturation activée : avec l'offre gratuite de Google, ce que vous envoyez peut servir à améliorer ses produits.",
+    "With the AI built into macOS, your text stays on your Mac. With Mistral, OpenAI, Anthropic or Gemini, what you send is processed by that provider, under your own account and its terms. In manual mode, nothing leaves your Mac for AI purposes.":
+        "Avec l'IA intégrée à macOS, votre texte reste sur votre Mac. Avec Mistral, OpenAI, Anthropic ou Gemini, ce que vous envoyez est traité par ce fournisseur, sous votre propre compte et selon ses conditions. En mode manuel, rien ne quitte votre Mac à des fins d'IA.",
+    "Writing in full manual mode, or with the AI built into macOS, works offline. And whichever way you prepare, the":
+        "En mode entièrement manuel, ou avec l'IA intégrée à macOS, tout fonctionne hors ligne. Et quelle que soit votre façon de préparer, le",
+    "You pay the provider directly, at its own rates, for what you use while preparing. TASTE adds nothing on top, and it is the same on the free plan and on Pro.":
+        "Vous payez directement le fournisseur, à ses propres tarifs, pour ce que vous utilisez pendant la préparation. TASTE n'ajoute rien, et c'est pareil avec l'offre gratuite et avec Pro.",
+    "Your keys are stored in your Mac's Keychain, never in your show files, so a show you send to someone doesn't carry your key.":
+        "Vos clés sont conservées dans le trousseau de votre Mac, jamais dans vos fichiers de show : un show que vous envoyez à quelqu'un n'emporte pas votre clé.",
+    "ask for a stronger opening, a shorter act or a sharper line, at any point.":
+        "demandez une ouverture plus forte, un acte plus court ou une phrase plus percutante, à tout moment.",
+    "it reads your sources (notes, decks, PDFs, images) and builds a digest of what matters and a library of material for your visuals.":
+        "elle lit vos sources (notes, présentations, PDF, images), en tire une synthèse de l'essentiel et une bibliothèque de matière pour vos visuels.",
+    "it writes the script in acts and scenes, with the visuals and their cues. You edit every word.":
+        "elle rédige le texte en actes et en scènes, avec les visuels et leurs répliques. Vous retouchez chaque mot.",
+    "your storytelling coach proposes three structures that fit your material, mood and duration, with an opening hook and a closing line. You pick one.":
+        "votre coach de storytelling propose trois structures adaptées à votre matière, à votre ton et à votre durée, avec une accroche d'ouverture et une phrase de fin. Vous en choisissez une.",
     "Humans on stage.": "L'humain sur scène.",
     "Machines backstage.": "La machine en coulisses.",
     "For thirty years, speakers have served their slides. They click, they turn their back to the room, they read.":
@@ -91,9 +456,9 @@ TEXT = {
     "Start telling.": "Racontez.",
     "No clicker. No remote.": "Sans clicker. Sans télécommande.",
     "See it in action": "Voir la démo",
-    "Your voice runs the show": "Votre voix mène le spectacle",
+    "Your voice runs the show": "Votre voix mène le show",
     "A show running in TASTE. The caption is the speaker; each red word is a cue.":
-        "Un spectacle joué dans TASTE. La légende, c'est l'orateur ; chaque mot en rouge est une réplique.",
+        "Un show joué dans TASTE. La légende, c'est l'orateur ; chaque mot en rouge est une réplique.",
     "Cue: “it suddenly became clear”": "Réplique : « l'évidence s'imposa »",
     "TASTE is a technologist’s answer: put the machine at the service of the room, so the speaker can look at the audience and nothing else.":
         "TASTE est une réponse de technologue : mettre la machine au service de la salle, pour que l'orateur ne regarde que son public.",
@@ -103,7 +468,7 @@ TEXT = {
     "Listening": "À l'écoute",
     "Act 1, beat 1": "Acte 1, temps fort 1",
     "Replay": "Rejouer",
-    "How a show comes together": "Comment se construit un spectacle",
+    "How a show comes together": "Comment se construit un show",
     "You bring the story. TASTE helps you stage it, rehearse it, and then gets out of your way.":
         "Vous apportez l'histoire. TASTE vous aide à la mettre en scène, à la répéter, puis s'efface.",
     "Tell the story": "Racontez l'histoire",
@@ -112,16 +477,16 @@ TEXT = {
     "Shape the beats": "Façonnez les temps forts",
     "Describe the mood, tone and visual world you want. TASTE drafts a beat for each key moment, and you edit until it feels like you.":
         "Décrivez l'ambiance, le ton et l'univers visuel que vous voulez. TASTE propose un temps fort pour chaque moment clé, et vous le retouchez jusqu'à ce qu'il vous ressemble.",
-    "Rehearse": "Répétez",
+    "Rehearse": "Répétition",
     "Run the show out loud, as often as you like, free. TASTE learns how you say each cue and tells you where the pacing drags.":
-        "Jouez le spectacle à voix haute, aussi souvent que vous voulez, gratuitement. TASTE apprend comment vous dites chaque réplique et vous signale les passages où le rythme s'essouffle.",
+        "Jouez le show à voix haute, aussi souvent que vous voulez, gratuitement. TASTE apprend comment vous dites chaque réplique et vous signale les passages où le rythme s'essouffle.",
     "Perform": "Showtime",
     "Walk on stage and talk. Each beat appears when you reach its cue, wherever you happen to be standing.":
         "Montez sur scène et parlez. Chaque temps fort apparaît quand vous arrivez à sa réplique, où que vous soyez sur le plateau.",
-    "Think in shows, not slides": "Pensez spectacle, pas diapos",
+    "Think in shows, not slides": "Pensez show, pas diapos",
     "Slides make you click. TASTE gives you the vocabulary of the theatre, so you plan what the audience feels, moment by moment.":
         "Les diapos vous font cliquer. TASTE vous donne le vocabulaire du théâtre, pour concevoir ce que le public ressent, moment après moment.",
-    "Show": "Spectacle",
+    "Show": "Show",
     "Your whole talk, from the first word to the closing card.": "Toute votre intervention, du premier mot à la carte de clôture.",
     "Act": "Acte",
     "A chapter of the story. Most talks have three or four.": "Un chapitre de l'histoire. La plupart des interventions en comptent trois ou quatre.",
@@ -141,20 +506,20 @@ TEXT = {
         "Vous le dites autrement le jour J ? TASTE écoute l'idée derrière une réplique, pas une phrase exacte.",
     "Cinematic by default": "Cinématographique par défaut",
     "Beats fade, settle and hold like a film title. Pick a style for the whole show and every beat follows it.":
-        "Les temps forts apparaissent, se posent et tiennent comme un titre de film. Choisissez un style pour tout le spectacle, et chaque temps fort le suit.",
+        "Les temps forts apparaissent, se posent et tiennent comme un titre de film. Choisissez un style pour tout le show, et chaque temps fort le suit.",
     "AI that preps with you": "Une IA qui prépare avec vous",
     "Draft beats from your notes, mood and references. Use the AI built into your Mac, or bring your own API key. Same on every plan.":
         "Rédigez des temps forts à partir de vos notes, d'une ambiance et de références. Utilisez l'IA intégrée à votre Mac, ou votre propre clé d'API. Dans toutes les formules.",
     "Any mic you trust": "Le micro de votre choix",
     "Works with your Mac's microphone, a wireless lavalier, or AirPods.": "Fonctionne avec le micro de votre Mac, un micro-cravate sans fil ou des AirPods.",
     "On the free plan, every show opens and closes with a card the audience can scan. It takes them to a page with your links and resources, so the conversation keeps going after you leave the stage.":
-        "Avec la formule gratuite, chaque spectacle s'ouvre et se termine par une carte que le public peut scanner. Elle mène à une page avec vos liens et ressources, pour que la conversation continue après votre sortie de scène.",
+        "Avec la formule gratuite, chaque show s'ouvre et se termine par une carte que le public peut scanner. Elle mène à une page avec vos liens et ressources, pour que la conversation continue après votre sortie de scène.",
     "Thank you. Let’s keep talking.": "Merci. Restons en contact.",
     "Free to perform. Pro to make it yours.": "Gratuit pour jouer. Pro pour le faire vôtre.",
     "Voice cues and rehearsal are in both plans. Pro is for speakers who want their own brand on stage, or share it with others.":
         "Les répliques vocales et la répétition sont dans les deux formules. Pro s'adresse aux orateurs qui veulent leur propre marque sur scène, ou partager la scène avec d'autres.",
     "Free": "Gratuit",
-    "for as many shows as you like": "pour autant de spectacles que vous voulez",
+    "for as many shows as you like": "pour autant de shows que vous voulez",
     "Voice cues for every beat": "Répliques vocales pour chaque temps fort",
     "Rehearsal mode, so you trust it before you walk on": "Mode répétition, pour avoir confiance avant d'entrer en scène",
     "A small “Told with TASTE” mark on each beat": "Une discrète mention « Told with TASTE » sur chaque temps fort",
@@ -165,18 +530,18 @@ TEXT = {
     "Premium cinematic styles and your own backgrounds": "Styles cinématographiques premium et vos propres arrière-plans",
     "Panels: several speakers, each voice recognised and its beats played on cue":
         "Tables rondes : plusieurs intervenants, chaque voix reconnue et ses temps forts joués sur réplique",
-    "If Pro lapses, your shows still play. The branding comes back.": "Si Pro expire, vos spectacles se jouent toujours. La marque TASTE revient.",
+    "If Pro lapses, your shows still play. The branding comes back.": "Si Pro expire, vos shows se jouent toujours. La marque TASTE revient.",
     "Producing a conference or a corporate event? A plan for organisers and agencies is on the way.":
         "Vous produisez une conférence ou un événement d'entreprise ? Une formule pour les organisateurs et les agences est en préparation.",
     "What happens if I go off script?": "Et si je m'écarte du texte ?",
     "Nothing breaks. TASTE holds the current beat until you reach the next cue, and a single key press moves the show forward if you skip a section.":
-        "Rien ne casse. TASTE garde le temps fort en cours jusqu'à la réplique suivante, et une seule touche fait avancer le spectacle si vous sautez un passage.",
+        "Rien ne casse. TASTE garde le temps fort en cours jusqu'à la réplique suivante, et une seule touche fait avancer le show si vous sautez un passage.",
     "Do I need special hardware?": "Faut-il un matériel particulier ?",
     "No. A Mac and its built-in microphone are enough to start. On stage, a wearable mic keeps your voice clean: AirPods Pro 3 work well, and DJI Mic 3 lets your Mac stay backstage. See the":
         "Non. Un Mac et son micro intégré suffisent pour commencer. Sur scène, un micro porté garde votre voix nette : les AirPods Pro 3 fonctionnent bien, et le DJI Mic 3 permet de laisser votre Mac en coulisses. Voir le",
     "Do I need an internet connection on stage?": "Faut-il une connexion internet sur scène ?",
     "No. The live show runs entirely on your Mac, and voice recognition is done locally. A connection is only needed if you prepare your script with a cloud AI.":
-        "Non. Le spectacle en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n'est utile que si vous préparez votre texte avec une IA dans le cloud.",
+        "Non. Le show en direct tourne entièrement sur votre Mac, et la reconnaissance vocale se fait en local. Une connexion n'est utile que si vous préparez votre texte avec une IA dans le cloud.",
     "Which languages does TASTE understand?": "Quelles langues TASTE comprend-il ?",
     "English and French at launch. More languages will follow.": "L'anglais et le français au lancement. D'autres langues suivront.",
     "Is there an iPhone or Windows version?": "Existe-t-il une version iPhone ou Windows ?",
@@ -212,11 +577,11 @@ TEXT = {
     "A Mac. TASTE launches on macOS first, and a Mac with Apple silicon (M1 or later) is recommended for smooth voice following and for the built-in Mac AI.":
         "Un Mac. TASTE sort d'abord sur macOS, et un Mac avec puce Apple (M1 ou ultérieure) est recommandé pour un suivi vocal fluide et pour l'IA intégrée au Mac.",
     "You also need a way to show your Show to the room: the venue's projector or screen, connected by HDMI, USB-C or AirPlay.":
-        "Il vous faut aussi de quoi montrer votre spectacle à la salle : le projecteur ou l'écran du lieu, relié en HDMI, USB-C ou AirPlay.",
+        "Il vous faut aussi de quoi montrer votre show à la salle : le projecteur ou l'écran du lieu, relié en HDMI, USB-C ou AirPlay.",
     "During the live show, TASTE works entirely on your Mac. Voice recognition runs locally, so no network connection is required.":
-        "Pendant le spectacle en direct, TASTE fonctionne entièrement sur votre Mac. La reconnaissance vocale tourne en local : aucune connexion réseau n'est nécessaire.",
+        "Pendant le show en direct, TASTE fonctionne entièrement sur votre Mac. La reconnaissance vocale tourne en local : aucune connexion réseau n'est nécessaire.",
     "Venue Wi-Fi can fail without warning, and your show won't notice: no lag, no dropouts. Your voice also stays on your Mac while you speak.":
-        "Le Wi-Fi du lieu peut lâcher sans prévenir, votre spectacle ne s'en apercevra pas : ni latence, ni coupure. Et votre voix reste sur votre Mac pendant que vous parlez.",
+        "Le Wi-Fi du lieu peut lâcher sans prévenir, votre show ne s'en apercevra pas : ni latence, ni coupure. Et votre voix reste sur votre Mac pendant que vous parlez.",
     "Can I use another microphone, or the venue's own?": "Puis-je utiliser un autre micro, ou celui du lieu ?",
     "Yes. Any microphone your Mac sees as an audio input works with TASTE, including a feed from the venue's mixing desk through a USB audio interface. See":
         "Oui. Tout micro que votre Mac reconnaît comme entrée audio fonctionne avec TASTE, y compris un signal venant de la console de mixage du lieu via une interface audio USB. Voir la",
@@ -231,7 +596,7 @@ TEXT = {
     "Keynote files: convert first (see below)": "Fichiers Keynote : à convertir d'abord (voir ci-dessous)",
     "Which files can I import?": "Quels fichiers puis-je importer ?",
     "PowerPoint (.pptx), PDF and plain text. Your imported content becomes the raw material for your Show: you then decide what becomes a Beat, and which words become its Cue.":
-        "PowerPoint (.pptx), PDF et texte brut. Le contenu importé devient la matière première de votre spectacle : vous décidez ensuite ce qui devient un temps fort, et quels mots deviennent sa réplique.",
+        "PowerPoint (.pptx), PDF et texte brut. Le contenu importé devient la matière première de votre show : vous décidez ensuite ce qui devient un temps fort, et quels mots deviennent sa réplique.",
     "Can I import my Apple Keynote files?": "Puis-je importer mes fichiers Apple Keynote ?",
     "Not directly. Native Keynote files need to be converted first. In Keynote, choose":
         "Pas directement. Les fichiers Keynote natifs doivent d'abord être convertis. Dans Keynote, choisissez",
@@ -251,12 +616,12 @@ TEXT = {
     "OpenAI-compatible API": "API compatible OpenAI",
     ". Add your own API key in TASTE's settings and pick the model you trust.":
         ". Ajoutez votre propre clé d'API dans les réglages de TASTE et choisissez le modèle qui vous inspire confiance.",
-    "Do I need an internet connection to prepare my show?": "Faut-il une connexion internet pour préparer mon spectacle ?",
+    "Do I need an internet connection to prepare my show?": "Faut-il une connexion internet pour préparer mon show ?",
     "Only if you use a cloud AI. Working on your script with Mistral, Anthropic, OpenAI, Google or another provider goes through their API, so your Mac needs to be online during preparation.":
         "Seulement si vous utilisez une IA dans le cloud. Travailler votre texte avec Mistral, Anthropic, OpenAI, Google ou un autre fournisseur passe par leur API : votre Mac doit donc être en ligne pendant la préparation.",
     "Writing in full manual mode, or with the AI built into your Mac, works offline. And whichever way you prepare, the":
         "L'écriture en mode entièrement manuel, ou avec l'IA intégrée à votre Mac, fonctionne hors ligne. Et quelle que soit votre préparation, le",
-    "live show runs locally, with no connection required": "spectacle en direct tourne en local, sans connexion",
+    "live show runs locally, with no connection required": "show en direct tourne en local, sans connexion",
     "Is there AI built in?": "Y a-t-il une IA intégrée ?",
     "Yes. By default, TASTE offers some limited assistance using the AI embedded in your Mac. It's free and works on your machine, but mileage will vary. For serious script work, we recommend connecting one of the providers above.":
         "Oui. Par défaut, TASTE propose une assistance limitée grâce à l'IA intégrée à votre Mac. Elle est gratuite et fonctionne sur votre machine, mais les résultats varient. Pour un vrai travail sur le texte, nous recommandons de connecter l'un des fournisseurs ci-dessus.",
@@ -271,7 +636,7 @@ TEXT = {
         "TASTE suit une voix dans toutes les formules. Les tables rondes à plusieurs voix sont une fonction premium.",
     "Does TASTE work for a single speaker?": "TASTE fonctionne-t-il pour un seul intervenant ?",
     "Yes. Single-speaker shows are the core of TASTE and work on every plan, free included.":
-        "Oui. Les spectacles à un seul intervenant sont le cœur de TASTE et fonctionnent dans toutes les formules, gratuite comprise.",
+        "Oui. Les shows à un seul intervenant sont le cœur de TASTE et fonctionnent dans toutes les formules, gratuite comprise.",
     "Can I use TASTE for a panel with several speakers?": "Puis-je utiliser TASTE pour une table ronde à plusieurs intervenants ?",
     "Yes. Panels are a premium feature, included in TASTE Pro. TASTE recognises who is speaking and attributes each cue to the right person, so beats land whoever says them.":
         "Oui. Les tables rondes sont une fonction premium, incluse dans TASTE Pro. TASTE reconnaît qui parle et attribue chaque réplique à la bonne personne : les temps forts tombent juste, quel que soit l'intervenant.",
@@ -353,7 +718,7 @@ TEXT = {
     "Small to mid-sized rooms, rehearsals": "Petites et moyennes salles, répétitions",
     "Keynotes, large halls, panels": "Keynotes, grandes salles, tables rondes",
     "Set it up": "Installation",
-    "Ten minutes of preparation on the day saves the show.": "Dix minutes de préparation le jour J sauvent le spectacle.",
+    "Ten minutes of preparation on the day saves the show.": "Dix minutes de préparation le jour J sauvent le show.",
     "DJI Mic 3 with your Mac": "DJI Mic 3 avec votre Mac",
     "Plug the": "Branchez le",
     "receiver into your Mac over USB-C": "récepteur sur votre Mac en USB-C",
@@ -391,7 +756,7 @@ TEXT = {
     "Apple silicon (M1 or later)": "puce Apple (M1 ou ultérieure)",
     "is recommended for smooth voice following and for the built-in Mac AI.": "est recommandé pour un suivi vocal fluide et pour l'IA intégrée au Mac.",
     "You also need a way to show your Show to the room: the venue's projector or screen, connected by HDMI, USB-C or AirPlay. Keep a keyboard within reach: a single key press moves the show forward if you ever need it.":
-        "Il vous faut aussi de quoi montrer votre spectacle à la salle : le projecteur ou l'écran du lieu, relié en HDMI, USB-C ou AirPlay. Gardez un clavier à portée de main : une seule touche fait avancer le spectacle en cas de besoin.",
+        "Il vous faut aussi de quoi montrer votre show à la salle : le projecteur ou l'écran du lieu, relié en HDMI, USB-C ou AirPlay. Gardez un clavier à portée de main : une seule touche fait avancer le show en cas de besoin.",
     "Panels: one mic per voice": "Tables rondes : un micro par voix",
     "Panels are a premium feature, included in TASTE Pro. TASTE recognises who is speaking and attributes each cue to the right person, so beats land whoever says them.":
         "Les tables rondes sont une fonction premium, incluse dans TASTE Pro. TASTE reconnaît qui parle et attribue chaque réplique à la bonne personne : les temps forts tombent juste, quel que soit l'intervenant.",
@@ -462,6 +827,8 @@ RAW = [
     ('text: "Nothing between you, the room and", cue: "the story."',
      'text: "Rien entre vous, la salle et", cue: "l\'histoire."'),
     ('"Act 1, beat 1"', '"Acte 1, temps fort 1"'),
+    # walkthrough screenshots: the French app on the French pages
+    ('assets/screens/en/', '../assets/screens/fr/'),
     ('"Act " + line.act + ", beat 1"', '"Acte " + line.act + ", temps fort 1"'),
     ('"Listening"', '"À l\'écoute"'),
     ('"Cue heard: "', '"Réplique entendue : "'),
