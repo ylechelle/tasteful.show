@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-PAGES = ["index.html", "faq.html", "hardware.html"]
+PAGES = ["index.html", "faq.html", "hardware.html", "partners.html"]
 ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png", "assets/stage-dither.png", "assets/hero.jpg", "assets/hero-portrait.jpg", "assets/yann.jpg"]
 
 # Vocabulary: Show > Acts > Beats > Cues  ->  Show > Actes > Temps forts > Répliques
@@ -433,6 +433,174 @@ TEXT = {
         "elle rédige le texte en actes et en scènes, avec les visuels et leurs répliques. Vous retouchez chaque mot.",
     "your storytelling coach proposes three structures that fit your material, mood and duration, with an opening hook and a closing line. You pick one.":
         "votre coach de storytelling propose trois structures adaptées à votre matière, à votre ton et à votre durée, avec une accroche d'ouverture et une phrase de fin. Vous en choisissez une.",
+    "A small “Told with TASTE” mark and QR code in a corner of the screen during the show":
+        "Une discrète mention « Told with TASTE » et un QR code dans un coin de l'écran pendant le show",
+    "No TASTE branding: with Broadcast on, the QR code on stage opens your show’s page":
+        "Sans la marque TASTE : avec la diffusion activée, le QR code à l'écran ouvre la page de votre show",
+    "On the free plan, the QR code on stage points to TASTE and nothing about your show goes online. With Pro and Broadcast on, it opens your show’s page.":
+        "Avec l'offre gratuite, le QR code à l'écran renvoie vers TASTE et rien de votre show n'est mis en ligne. Avec Pro et la diffusion activée, il ouvre la page de votre show.",
+    "Partners":
+        "Partenaires",
+    "Producing a conference or a corporate event? A plan for organisers and agencies is on the way. Coach, moderator or speaker bureau? See":
+        "Vous organisez une conférence ou un événement d'entreprise ? Une offre pour les organisateurs et les agences est en préparation. Coach, modérateur ou agence de conférenciers ? Voir",
+    "Speech mode and the prompter: your script on your own screen, to read word for word or glance at":
+        "Mode discours et prompteur : votre texte sur votre propre écran, à lire mot pour mot ou d'un coup d'œil",
+    "Turn Broadcast on and your show gets its own page on tasteful.live. The QR code on stage takes the audience there: your live sound, captions in their own language, and the replay afterwards. Nothing to install, on any phone or laptop.":
+        "Activez la diffusion et votre show a sa propre page sur tasteful.live. Le QR code à l'écran y mène le public : votre son en direct, des sous-titres dans sa langue, puis le replay. Rien à installer, sur n'importe quel téléphone ou ordinateur.",
+    "Your whole talk, from its first line to its last.":
+        "Toute votre intervention, de la première phrase à la dernière.",
+    "hello@tasteful.show":
+        "hello@tasteful.show",
+    ". The hardware guide also answers most setup questions.":
+        ". Le guide du matériel répond aussi à la plupart des questions d'installation.",
+    "Write to us at":
+        "Écrivez-nous à",
+    "Yes, with TASTE Pro. Speech mode shows your script as a teleprompter on your laptop, so you can read along in front of it while your visuals play for the room. Handy for formal speeches, where every word counts. The prompter also works on its own, for any talk.":
+        "Oui, avec TASTE Pro. Le mode discours affiche votre texte en prompteur sur votre portable : vous le lisez devant votre écran pendant que vos visuels se jouent pour la salle. Idéal pour les discours officiels, où chaque mot compte. Le prompteur fonctionne aussi seul, pour n'importe quelle intervention.",
+    "TASTE for speakers, coaches, moderators and speaker bureaux":
+        "TASTE pour les conférenciers, les coachs, les modérateurs et les agences de conférenciers",
+    "What TASTE does for professional speakers, speaking coaches, moderators and speaker bureaux, and the TASTE directory, coming soon. Write to hello@tasteful.show.":
+        "Ce que TASTE apporte aux conférenciers professionnels, aux coachs de prise de parole, aux modérateurs et aux agences de conférenciers, et l'annuaire TASTE, bientôt. Écrivez à hello@tasteful.show.",
+    "Better stories, together.":
+        "De meilleurs récits, ensemble.",
+    "Behind every great talk there are other people: a coach who shapes it, a moderator who holds a panel together, a bureau that finds the stage. Here is what TASTE does for each of you.":
+        "Derrière chaque grande intervention, il y a d'autres personnes : un coach qui la façonne, un modérateur qui tient la table ronde, une agence qui trouve la scène. Voici ce que TASTE apporte à chacun de vous.",
+    "Speakers":
+        "Conférenciers",
+    "Coaches":
+        "Coachs",
+    "Moderators":
+        "Modérateurs",
+    "Speaker bureaux":
+        "Agences de conférenciers",
+    "The directory":
+        "L'annuaire",
+    "Professional speakers":
+        "Conférenciers professionnels",
+    "Your stage, without the deck":
+        "Votre scène, sans les diapos",
+    "You give the same talk in many rooms, sometimes a speech word for word. TASTE keeps your eyes on the audience, and Pro takes your talk beyond the room.":
+        "Vous donnez la même intervention dans de nombreuses salles, parfois un discours mot pour mot. TASTE garde vos yeux sur le public, et Pro emmène votre intervention au-delà de la salle.",
+    "Speech mode and the prompter":
+        "Mode discours et prompteur",
+    "Your script on your own screen, to read word for word or glance at, while your visuals play for the room.":
+        "Votre texte sur votre propre écran, à lire mot pour mot ou d'un coup d'œil, pendant que vos visuels se jouent pour la salle.",
+    "Broadcast and replays":
+        "Diffusion et replays",
+    "Each talk gets its own page: live sound, captions translated into up to 3 of 12 languages, and a replay with chapters afterwards.":
+        "Chaque intervention a sa propre page : le son en direct, des sous-titres traduits dans jusqu'à 3 langues parmi 12, et un replay chapitré ensuite.",
+    "Rehearsal with a verdict":
+        "Des répétitions avec verdict",
+    "Timing against your slot, tempo, cues heard, scene by scene. Run it again until it holds.":
+        "Le timing par rapport à votre créneau, le tempo, les répliques entendues, scène par scène. Recommencez jusqu'à ce que tout tienne.",
+    "Your brand on stage":
+        "Votre marque à l'écran",
+    "No TASTE mark on screen, and your own backgrounds.":
+        "Pas de marque TASTE à l'écran, et vos propres fonds.",
+    "Design partners":
+        "Partenaires de conception",
+    "We are inviting experienced speakers into the beta to shape what comes next. Every feature is open while TASTE is in beta.":
+        "Nous invitons des conférenciers expérimentés dans la bêta pour façonner la suite. Toutes les fonctions sont ouvertes tant que TASTE est en bêta.",
+    "Join as a speaker":
+        "Rejoindre en tant que conférencier",
+    "Speaking coaches":
+        "Coachs de prise de parole",
+    "Coach the story, not the slides":
+        "Coachez le récit, pas les diapos",
+    "TASTE gives you and your clients the same view of a talk: acts, scenes, cues and an honest verdict after every run-through. Soon, speakers will find you right inside the app.":
+        "TASTE vous donne, à vous et à vos clients, la même vue d'une intervention : actes, scènes, répliques et un verdict honnête après chaque filage. Bientôt, les conférenciers vous trouveront directement dans l'app.",
+    "A shared script":
+        "Un texte partagé",
+    "Acts and scenes, each visual tied to the words that bring it on. Work on the story itself, line by line.":
+        "Actes et scènes, chaque visuel lié aux mots qui le font entrer. Travaillez le récit lui-même, ligne à ligne.",
+    "Run-throughs to compare":
+        "Des filages à comparer",
+    "Each rehearsal comes back with its timing, tempo and cues heard, so progress is visible from one session to the next.":
+        "Chaque répétition revient avec son timing, son tempo et les répliques entendues : les progrès se voient d'une séance à l'autre.",
+    "Listed in the TASTE directory":
+        "Référencé dans l'annuaire TASTE",
+    "Speakers preparing a talk see coaches near them, in their language, in Setup.":
+        "Les conférenciers qui préparent une intervention voient les coachs proches d'eux, dans leur langue, pendant la préparation.",
+    "Apply as a coach":
+        "Candidater en tant que coach",
+    "A panel that flows":
+        "Une table ronde qui coule de source",
+    "TASTE recognises each voice on a panel, so every speaker brings on their own visuals and you keep the conversation moving.":
+        "TASTE reconnaît chaque voix d'une table ronde : chaque intervenant fait entrer ses propres visuels, et vous gardez la conversation en mouvement.",
+    "Panels":
+        "Tables rondes",
+    "Several speakers in one show, each voice recognised and each visual played on its owner’s cue.":
+        "Plusieurs intervenants dans un même show, chaque voix reconnue et chaque visuel joué sur la réplique de son auteur.",
+    "I am the moderator":
+        "Je suis le modérateur",
+    "On a panel show, one tick tells TASTE you lead it, and it stops suggesting moderators to you.":
+        "Sur un show en table ronde, une case cochée indique à TASTE que vous l'animez, et il cesse de vous suggérer des modérateurs.",
+    "Found for panels":
+        "Trouvé pour les tables rondes",
+    "Speakers preparing a panel see moderators near the venue, in the panel’s language, in Setup.":
+        "Ceux qui préparent une table ronde voient les modérateurs proches du lieu, dans la langue de la table ronde, pendant la préparation.",
+    "Apply as a moderator":
+        "Candidater en tant que modérateur",
+    "Give your speakers an edge":
+        "Donnez une longueur d'avance à vos conférenciers",
+    "Your speakers deliver talks that hold a room without a clicker, and your clients get more than a talk: a live page, translated captions and a replay.":
+        "Vos conférenciers donnent des interventions qui tiennent une salle sans clicker, et vos clients obtiennent plus qu'une intervention : une page en direct, des sous-titres traduits et un replay.",
+    "For your whole roster":
+        "Pour tous vos conférenciers",
+    "Bring TASTE to the speakers you represent, and set it up with them from their first show.":
+        "Apportez TASTE aux conférenciers que vous représentez, et installez-le avec eux dès leur premier show.",
+    "More for event clients":
+        "Plus pour vos clients événementiels",
+    "Broadcast pages, captions in 12 languages and replays to share with attendees after the event.":
+        "Des pages de diffusion, des sous-titres en 12 langues et des replays à partager avec les participants après l'événement.",
+    "Listed for talks and panels":
+        "Référencé pour les interventions et les tables rondes",
+    "Bureaux appear in Setup beside coaches for talks, and beside moderators for panels.":
+        "Les agences apparaissent pendant la préparation à côté des coachs pour les interventions, et des modérateurs pour les tables rondes.",
+    "Partnerships":
+        "Partenariats",
+    "We are opening partnerships with speaker bureaux. Terms are set together, case by case.":
+        "Nous ouvrons des partenariats avec les agences de conférenciers. Les conditions se fixent ensemble, au cas par cas.",
+    "Talk to us":
+        "Parlons-en",
+    "Coming soon":
+        "Bientôt",
+    "The TASTE directory":
+        "L'annuaire TASTE",
+    "A speaker preparing a show in TASTE will be able to find a real person to help, near them and in their language, at the moment they need one: during Setup.":
+        "Un conférencier qui prépare un show dans TASTE pourra trouver une vraie personne pour l'aider, près de chez lui et dans sa langue, au moment où il en a besoin : pendant la préparation.",
+    "Declare yourself":
+        "Déclarez-vous",
+    "In the app: coach, moderator, speaker bureau, or several. Your name, picture, links, city, country and working languages.":
+        "Dans l'app : coach, modérateur, agence de conférenciers, ou plusieurs à la fois. Votre nom, votre photo, vos liens, votre ville, votre pays et vos langues de travail.",
+    "Pitch in two languages":
+        "Un pitch en deux langues",
+    "A short pitch in English and in French, the languages TASTE speaks today.":
+        "Un court pitch en anglais et en français, les langues que TASTE parle aujourd'hui.",
+    "Confirm your email":
+        "Confirmez votre e-mail",
+    "You are listed once your address is confirmed. A switch takes you off the list, and back on, without losing anything.":
+        "Vous êtes référencé dès que votre adresse est confirmée. Un interrupteur vous retire de la liste, et vous y remet, sans rien perdre.",
+    "Get found":
+        "Soyez trouvé",
+    "Speakers see the nearest people first, among those who work in the show’s language.":
+        "Les conférenciers voient d'abord les personnes les plus proches, parmi celles qui travaillent dans la langue du show.",
+    "The speaker is preparing":
+        "Le conférencier prépare",
+    "TASTE suggests":
+        "TASTE suggère",
+    "A talk or a speech":
+        "Une intervention ou un discours",
+    "Coaches and speaker bureaux":
+        "Des coachs et des agences de conférenciers",
+    "A panel":
+        "Une table ronde",
+    "Moderators and speaker bureaux":
+        "Des modérateurs et des agences de conférenciers",
+    "Let’s talk.":
+        "Parlons-en.",
+    "Terms for coaches, moderators and speaker bureaux are being set with our first partners. Tell us who you are and what you need.":
+        "Les conditions pour les coachs, les modérateurs et les agences de conférenciers se fixent avec nos premiers partenaires. Dites-nous qui vous êtes et ce dont vous avez besoin.",
     "Humans on stage.": "L'humain sur scène.",
     "Machines backstage.": "La machine en coulisses.",
     "For thirty years, speakers have served their slides. They click, they turn their back to the room, they read.":
@@ -833,7 +1001,7 @@ RAW = [
     ('"Listening"', '"À l\'écoute"'),
     ('"Cue heard: "', '"Réplique entendue : "'),
     ('<div class="price">€0</div>', '<div class="price">0 €</div>'),
-    ('<div class="price">€99</div>', '<div class="price">99 €</div>'),
+    ('<div class="price">€149</div>', '<div class="price">149 €</div>'),
     # hardware plan captions
     ('"With AirPods Pro 3, your voice travels over Bluetooth, so your Mac stays within roughly 10 metres: at the lectern or the edge of the stage."',
      '"Avec les AirPods Pro 3, votre voix passe en Bluetooth : votre Mac reste dans un rayon d\'environ 10 mètres, au pupitre ou en bord de scène."'),
