@@ -86,6 +86,24 @@
     image-rendering: pixelated;
   }
 
+  /* Classic */
+  .dark + .dark { box-shadow: 0 -1px 0 rgba(201,164,92,.35); }
+  .keys { display: grid; gap: .7rem; padding: 1.6rem 1.8rem; border: 1px solid var(--rule); border-radius: 20px; background: rgba(7,3,4,.55); }
+  .keys div { display: flex; align-items: center; gap: 1rem; color: var(--fg-2); }
+  .keys b { flex: 0 0 9.5rem; display: flex; gap: .35rem; flex-wrap: wrap; }
+  .keys kbd { font: 600 .85rem/1 var(--text); color: var(--paper); padding: .42rem .6rem; border: 1px solid rgba(244,237,230,.28); border-bottom-width: 3px; border-radius: 8px; background: rgba(244,237,230,.06); }
+  .cl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .cl-card { padding: 2rem 2.2rem; border: 1px solid var(--rule); border-radius: 22px; background: rgba(7,3,4,.55); }
+  .cl-card.pro { border-color: rgba(201,164,92,.4); background: linear-gradient(160deg, rgba(201,164,92,.13), rgba(201,164,92,.03)), rgba(7,3,4,.55); }
+  .cl-card h3 { font: 700 1.35rem/1.2 var(--display); font-stretch: 108%; margin: 0; }
+  .cl-card.pro h3 { color: var(--gilt); }
+  .cl-card .sub { color: var(--fg-2); font-size: .95rem; margin: .3rem 0 0; }
+  .cl-card ul { margin: 1.3rem 0 0; padding: 0 0 0 1.1rem; color: var(--fg-2); }
+  .cl-card li { margin: .5rem 0; }
+  .cl-card li::marker { color: var(--gilt); }
+  .cl-card .note { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--fg-2); font-size: .92rem; }
+  .keys kbd { white-space: nowrap; }
+  @media (max-width: 860px) { .cl-grid { grid-template-columns: 1fr; } .keys { gap: 1rem; } .keys div { flex-direction: column; align-items: flex-start; gap: .4rem; } .keys b { flex-basis: auto; } }
   /* Bands */
   .band { position: relative; padding: 7rem 0; }
   .dark { --fg: var(--paper); --fg-2: var(--ash); --accent: var(--gilt); --rule: rgba(244,237,230,.13);
@@ -311,6 +329,7 @@
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#broadcast">Broadcast</a>
+      <a href="#classic">Classic</a>
       <a href="#pricing">Pricing</a>
       <a href="hardware.html">Hardware</a>
       <a href="faq.html">FAQ</a>
@@ -491,6 +510,52 @@
     </div>
   </section>
 
+  <section class="band dark" id="classic">
+    <div class="wrap">
+      <div class="bc-head">
+        <div>
+          <p class="eyebrow">Classic · In every plan</p>
+          <h2>Your slides, as they are</h2>
+          <p class="intro">Already have a deck? Drop its PDF on TASTE and present it the classic way, with a clicker or a click: every page in order, exactly as you made it. Nothing listens for cues, and nothing is added on screen, not even the TASTE mark. Start with the deck you have, and switch to voice when you are ready.</p>
+        </div>
+        <div class="keys" aria-label="Classic controls">
+          <div><b><kbd>→</kbd><kbd>Page Down</kbd></b><span>Next slide</span></div>
+          <div><b><kbd>←</kbd><kbd>Page Up</kbd></b><span>Previous slide</span></div>
+          <div><b><kbd>B</kbd></b><span>Black screen</span></div>
+          <div><b><kbd>Click</kbd></b><span>On the audience’s screen: next slide</span></div>
+        </div>
+      </div>
+      <div class="cl-grid">
+        <div class="cl-card">
+          <h3>Classic</h3>
+          <p class="sub">Free, for as many shows as you like</p>
+          <ul>
+            <li>Any PDF, page by page, with a plain cut</li>
+            <li>Sharp on a 4K screen: each slide is drawn from the PDF at the screen’s own size</li>
+            <li>A presenter view: this slide, the next one, your notes at the size you like, and the clock</li>
+            <li>Your speaker notes, from the PowerPoint file if you add it beside the PDF</li>
+            <li>Rehearse with the time per slide, and a verdict on your timing</li>
+            <li>A shorter Setup, and no microphone needed: nothing listens</li>
+            <li>Voice when you are ready: one switch in Setup, and your voice brings on each slide, without importing the deck again</li>
+          </ul>
+        </div>
+        <div class="cl-card pro">
+          <h3>Classic with Pro</h3>
+          <p class="sub">Every Broadcast feature, for a simple PDF</p>
+          <ul>
+            <li>Your show’s own page on tasteful.live, with your live sound for up to 5,000 listeners</li>
+            <li>Live captions, translated into up to 3 of 12 languages</li>
+            <li>A replay with each slide as a chapter, and the full transcript</li>
+            <li>An archive with the recording and SRT subtitles in every language</li>
+            <li>Your show’s QR code in a corner, if you choose to put it there</li>
+            <li>Your slides on listeners’ screens, in sync with the stage, if you choose to share them <span class="soon">Coming soon</span></li>
+          </ul>
+          <p class="note">Until then, your slides stay in the room: listeners follow your voice, the captions and each slide’s title. <a href="#broadcast">Broadcast in detail</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band dark" id="pricing">
     <div class="wrap">
       <h2>Free to perform. Pro to make it yours.</h2>
@@ -504,6 +569,7 @@
             <li>Voice cues for every visual</li>
             <li>Rehearsal mode, so you trust it before you walk on</li>
             <li>A small “Told with TASTE” mark and QR code in a corner of the screen during the show</li>
+            <li><a href="#classic">Classic</a>: any PDF as it is, with a clicker, and no TASTE mark</li>
             <li>Nothing published online: your show stays on your Mac</li>
             <li>AI for Setup: your own Mistral, OpenAI or Anthropic key, or the AI built into macOS</li>
           </ul>
@@ -515,7 +581,7 @@
           <ul>
             <li>No TASTE branding: with Broadcast on, the QR code on stage opens your show’s page</li>
             <li>Premium cinematic styles and your own backgrounds</li>
-            <li><a href="#broadcast">Live broadcast</a>: high-quality sound, live captions and translation, and replays</li>
+            <li><a href="#broadcast">Live broadcast</a>: high-quality sound, live captions and translation, and replays, for voice shows and Classic alike</li>
             <li>Panels: several speakers, each voice recognised and its visuals played on cue</li>
             <li>Speech mode and the prompter: your script on your own screen, to read word for word or glance at</li>
             <li>If Pro lapses, your shows still play. The branding comes back.</li>

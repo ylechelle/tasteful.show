@@ -74,6 +74,24 @@
     image-rendering: pixelated;
   }
 
+  /* Classic */
+  .dark + .dark { box-shadow: 0 -1px 0 rgba(201,164,92,.35); }
+  .keys { display: grid; gap: .7rem; padding: 1.6rem 1.8rem; border: 1px solid var(--rule); border-radius: 20px; background: rgba(7,3,4,.55); }
+  .keys div { display: flex; align-items: center; gap: 1rem; color: var(--fg-2); }
+  .keys b { flex: 0 0 9.5rem; display: flex; gap: .35rem; flex-wrap: wrap; }
+  .keys kbd { font: 600 .85rem/1 var(--text); color: var(--paper); padding: .42rem .6rem; border: 1px solid rgba(244,237,230,.28); border-bottom-width: 3px; border-radius: 8px; background: rgba(244,237,230,.06); }
+  .cl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .cl-card { padding: 2rem 2.2rem; border: 1px solid var(--rule); border-radius: 22px; background: rgba(7,3,4,.55); }
+  .cl-card.pro { border-color: rgba(201,164,92,.4); background: linear-gradient(160deg, rgba(201,164,92,.13), rgba(201,164,92,.03)), rgba(7,3,4,.55); }
+  .cl-card h3 { font: 700 1.35rem/1.2 var(--display); font-stretch: 108%; margin: 0; }
+  .cl-card.pro h3 { color: var(--gilt); }
+  .cl-card .sub { color: var(--fg-2); font-size: .95rem; margin: .3rem 0 0; }
+  .cl-card ul { margin: 1.3rem 0 0; padding: 0 0 0 1.1rem; color: var(--fg-2); }
+  .cl-card li { margin: .5rem 0; }
+  .cl-card li::marker { color: var(--gilt); }
+  .cl-card .note { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--fg-2); font-size: .92rem; }
+  .keys kbd { white-space: nowrap; }
+  @media (max-width: 860px) { .cl-grid { grid-template-columns: 1fr; } .keys { gap: 1rem; } .keys div { flex-direction: column; align-items: flex-start; gap: .4rem; } .keys b { flex-basis: auto; } }
   /* Bands */
   .band { position: relative; padding: 7rem 0; }
   .dark { --fg: var(--paper); --fg-2: var(--ash); --accent: var(--gilt); --rule: rgba(244,237,230,.13);
@@ -299,6 +317,7 @@
     <nav aria-label="Principal">
       <a href="#how">Comment ça marche</a>
       <a href="#broadcast">Diffusion</a>
+      <a href="#classic">Classique</a>
       <a href="#pricing">Tarifs</a>
       <a href="hardware.html">Matériel</a>
       <a href="faq.html">FAQ</a>
@@ -479,6 +498,52 @@
     </div>
   </section>
 
+  <section class="band dark" id="classic">
+    <div class="wrap">
+      <div class="bc-head">
+        <div>
+          <p class="eyebrow">Classique · Dans toutes les offres</p>
+          <h2>Vos diapos, telles quelles</h2>
+          <p class="intro">Vous avez déjà vos diapos ? Déposez leur PDF sur TASTE et présentez-les à l’ancienne, avec un clicker ou un clic : chaque page dans l’ordre, telle que vous l’avez faite. Rien n’écoute vos répliques, et rien n’est ajouté à l’écran, pas même la marque TASTE. Commencez avec les diapos que vous avez, passez à la voix quand vous êtes prêt.</p>
+        </div>
+        <div class="keys" aria-label="Commandes du mode Classique">
+          <div><b><kbd>→</kbd><kbd>Pg Suiv</kbd></b><span>Diapo suivante</span></div>
+          <div><b><kbd>←</kbd><kbd>Pg Préc</kbd></b><span>Diapo précédente</span></div>
+          <div><b><kbd>B</kbd></b><span>Écran noir</span></div>
+          <div><b><kbd>Clic</kbd></b><span>Sur l’écran du public : diapo suivante</span></div>
+        </div>
+      </div>
+      <div class="cl-grid">
+        <div class="cl-card">
+          <h3>Classique</h3>
+          <p class="sub">Gratuit, pour autant de shows que vous voulez</p>
+          <ul>
+            <li>N’importe quel PDF, page après page, en coupe franche</li>
+            <li>Net sur un écran 4K : chaque diapo est dessinée depuis le PDF, à la taille de l’écran</li>
+            <li>Une vue présentateur : la diapo en cours, la suivante, vos notes à la taille que vous voulez, et l’horloge</li>
+            <li>Vos notes d’orateur, tirées du fichier PowerPoint si vous l’ajoutez à côté du PDF</li>
+            <li>Des répétitions avec le temps par diapo, et un verdict sur votre timing</li>
+            <li>Une préparation plus courte, et pas besoin de micro : rien n’écoute</li>
+            <li>La voix quand vous êtes prêt : un interrupteur dans la préparation, et votre voix fait venir chaque diapo, sans réimporter le fichier</li>
+          </ul>
+        </div>
+        <div class="cl-card pro">
+          <h3>Classique avec Pro</h3>
+          <p class="sub">Toute la diffusion, pour un simple PDF</p>
+          <ul>
+            <li>La page de votre show sur tasteful.live, avec votre son en direct pour jusqu’à 5 000 auditeurs</li>
+            <li>Des sous-titres en direct, traduits dans jusqu’à 3 langues parmi 12</li>
+            <li>Un replay où chaque diapo est un chapitre, avec la transcription complète</li>
+            <li>Une archive avec l’enregistrement et les sous-titres SRT dans chaque langue</li>
+            <li>Le QR code de votre show dans un coin, si vous choisissez de l’y mettre</li>
+            <li>Vos diapos sur l’écran des auditeurs, en phase avec la scène, si vous choisissez de les partager <span class="soon">Bientôt</span></li>
+          </ul>
+          <p class="note">D’ici là, vos diapos restent dans la salle : les auditeurs suivent votre voix, les sous-titres et le titre de chaque diapo. <a href="#broadcast">La diffusion en détail</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band dark" id="pricing">
     <div class="wrap">
       <h2>Gratuit pour jouer. Pro pour le faire vôtre.</h2>
@@ -492,6 +557,7 @@
             <li>Répliques vocales pour chaque visuel</li>
             <li>Mode répétition, pour avoir confiance avant d’entrer en scène</li>
             <li>Une discrète mention « Told with TASTE » et un QR code dans un coin de l’écran pendant le show</li>
+            <li><a href="#classic">Classique</a> : n’importe quel PDF tel quel, avec un clicker, et sans marque TASTE</li>
             <li>Rien n’est publié en ligne : votre show reste sur votre Mac</li>
             <li>L’IA pour la préparation : votre propre clé Mistral, OpenAI ou Anthropic, ou l’IA intégrée à macOS</li>
           </ul>
@@ -503,7 +569,7 @@
           <ul>
             <li>Sans la marque TASTE : avec la diffusion activée, le QR code à l’écran ouvre la page de votre show</li>
             <li>Styles cinématographiques premium et vos propres arrière-plans</li>
-            <li><a href="#broadcast">Diffusion en direct</a> : un son de haute qualité, sous-titres et traduction en direct, et replays</li>
+            <li><a href="#broadcast">Diffusion en direct</a> : son de haute qualité, sous-titres et traduction en direct, et replays, pour les shows à la voix comme en Classique</li>
             <li>Tables rondes : plusieurs intervenants, chaque voix reconnue et ses visuels joués sur réplique</li>
             <li>Mode discours et prompteur : votre texte sur votre propre écran, à lire mot pour mot ou d’un coup d’œil</li>
             <li>Si Pro expire, vos shows se jouent toujours. La marque TASTE revient.</li>

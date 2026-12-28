@@ -601,6 +601,100 @@ TEXT = {
         "Parlons-en.",
     "Terms for coaches, moderators and speaker bureaux are being set with our first partners. Tell us who you are and what you need.":
         "Les conditions pour les coachs, les modérateurs et les agences de conférenciers se fixent avec nos premiers partenaires. Dites-nous qui vous êtes et ce dont vous avez besoin.",
+    "Classic":
+        "Classique",
+    "Classic controls":
+        "Commandes du mode Classique",
+    "Classic · In every plan":
+        "Classique · Dans toutes les offres",
+    "Your slides, as they are":
+        "Vos diapos, telles quelles",
+    "Already have a deck? Drop its PDF on TASTE and present it the classic way, with a clicker or a click: every page in order, exactly as you made it. Nothing listens for cues, and nothing is added on screen, not even the TASTE mark. Start with the deck you have, and switch to voice when you are ready.":
+        "Vous avez déjà vos diapos ? Déposez leur PDF sur TASTE et présentez-les à l'ancienne, avec un clicker ou un clic : chaque page dans l'ordre, telle que vous l'avez faite. Rien n'écoute vos répliques, et rien n'est ajouté à l'écran, pas même la marque TASTE. Commencez avec les diapos que vous avez, passez à la voix quand vous êtes prêt.",
+    "Page Down":
+        "Pg Suiv",
+    "Page Up":
+        "Pg Préc",
+    "Next slide":
+        "Diapo suivante",
+    "Previous slide":
+        "Diapo précédente",
+    "Black screen":
+        "Écran noir",
+    "Click":
+        "Clic",
+    "On the audience’s screen: next slide":
+        "Sur l'écran du public : diapo suivante",
+    "Free, for as many shows as you like":
+        "Gratuit, pour autant de shows que vous voulez",
+    "Any PDF, page by page, with a plain cut":
+        "N'importe quel PDF, page après page, en coupe franche",
+    "Sharp on a 4K screen: each slide is drawn from the PDF at the screen’s own size":
+        "Net sur un écran 4K : chaque diapo est dessinée depuis le PDF, à la taille de l'écran",
+    "A presenter view: this slide, the next one, your notes at the size you like, and the clock":
+        "Une vue présentateur : la diapo en cours, la suivante, vos notes à la taille que vous voulez, et l'horloge",
+    "Your speaker notes, from the PowerPoint file if you add it beside the PDF":
+        "Vos notes d'orateur, tirées du fichier PowerPoint si vous l'ajoutez à côté du PDF",
+    "Rehearse with the time per slide, and a verdict on your timing":
+        "Des répétitions avec le temps par diapo, et un verdict sur votre timing",
+    "A shorter Setup, and no microphone needed: nothing listens":
+        "Une préparation plus courte, et pas besoin de micro : rien n'écoute",
+    "Voice when you are ready: one switch in Setup, and your voice brings on each slide, without importing the deck again":
+        "La voix quand vous êtes prêt : un interrupteur dans la préparation, et votre voix fait venir chaque diapo, sans réimporter le fichier",
+    "Classic with Pro":
+        "Classique avec Pro",
+    "Every Broadcast feature, for a simple PDF":
+        "Toute la diffusion, pour un simple PDF",
+    "Your show’s own page on tasteful.live, with your live sound for up to 5,000 listeners":
+        "La page de votre show sur tasteful.live, avec votre son en direct pour jusqu'à 5 000 auditeurs",
+    "Live captions, translated into up to 3 of 12 languages":
+        "Des sous-titres en direct, traduits dans jusqu'à 3 langues parmi 12",
+    "A replay with each slide as a chapter, and the full transcript":
+        "Un replay où chaque diapo est un chapitre, avec la transcription complète",
+    "An archive with the recording and SRT subtitles in every language":
+        "Une archive avec l'enregistrement et les sous-titres SRT dans chaque langue",
+    "Your show’s QR code in a corner, if you choose to put it there":
+        "Le QR code de votre show dans un coin, si vous choisissez de l'y mettre",
+    "Your slides stay in the room: listeners follow your voice, the captions and each slide’s title.":
+        "Vos diapos restent dans la salle : les auditeurs suivent votre voix, les sous-titres et le titre de chaque diapo.",
+    "Broadcast in detail":
+        "La diffusion en détail",
+    ": any PDF as it is, with a clicker, and no TASTE mark":
+        " : n'importe quel PDF tel quel, avec un clicker, et sans marque TASTE",
+    ": high-quality sound, live captions and translation, and replays, for voice shows and Classic alike":
+        " : son de haute qualité, sous-titres et traduction en direct, et replays, pour les shows à la voix comme en Classique",
+    ", then import the exported file into TASTE. To present it in Classic, export to PDF.":
+        ", puis importez le fichier exporté dans TASTE. Pour le présenter en Classique, exportez en PDF.",
+    "Can I present my slides as they are, with a clicker?":
+        "Puis-je présenter mes diapos telles quelles, avec un clicker ?",
+    "Yes, with Classic, in every plan. Drop a PDF on TASTE, or choose":
+        "Oui, avec le mode Classique, dans toutes les offres. Déposez un PDF sur TASTE, ou choisissez",
+    "Open":
+        "Ouvrir",
+    ", then present it page by page with a clicker, the arrow keys or a click on the audience’s screen. TASTE doesn’t listen for cues and adds nothing on screen, not even its own mark. You get a presenter view with the next slide, your notes and the clock, and rehearsals timed slide by slide.":
+        ", puis présentez-le page après page avec un clicker, les flèches du clavier ou un clic sur l'écran du public. TASTE n'écoute pas vos répliques et n'ajoute rien à l'écran, pas même sa propre marque. Vous avez une vue présentateur avec la diapo suivante, vos notes et l'horloge, et des répétitions chronométrées diapo par diapo.",
+    "Classic is a switch in":
+        "Le mode Classique est un interrupteur dans",
+    "Sources":
+        "Sources",
+    ". Turn it off later and your voice brings on each slide, without importing the deck again.":
+        ". Désactivez-le plus tard et votre voix fait venir chaque diapo, sans réimporter le fichier.",
+    "Can I broadcast a simple PDF presentation?":
+        "Puis-je diffuser une simple présentation PDF ?",
+    "Yes, with TASTE Pro. A Classic show gets everything Broadcast offers: a live page with your sound, captions translated into up to 3 languages, and a replay with each slide as a chapter. Your slides stay in the room: listeners follow your voice, the captions and each slide’s title.":
+        "Oui, avec TASTE Pro. Un show en Classique profite de toute la diffusion : une page en direct avec votre son, des sous-titres traduits dans jusqu'à 3 langues, et un replay où chaque diapo est un chapitre. Vos diapos restent dans la salle : les auditeurs suivent votre voix, les sous-titres et le titre de chaque diapo.",
+    "No. A Mac and its built-in microphone are enough to write and rehearse. On stage, a wearable mic keeps your voice clean and close, wherever you walk. In Classic, any presentation clicker that sends the arrow or Page keys will do.":
+        "Non. Un Mac et son micro intégré suffisent pour écrire et répéter. Sur scène, un micro porté garde votre voix nette et proche, où que vous alliez. En mode Classique, n'importe quel clicker de présentation qui envoie les flèches ou les touches Page fait l'affaire.",
+    "Your slides on listeners’ screens, in sync with the stage, if you choose to share them":
+        "Vos diapos sur l'écran des auditeurs, en phase avec la scène, si vous choisissez de les partager",
+    "Coming soon":
+        "Bientôt",
+    "Until then, your slides stay in the room: listeners follow your voice, the captions and each slide’s title.":
+        "D'ici là, vos diapos restent dans la salle : les auditeurs suivent votre voix, les sous-titres et le titre de chaque diapo.",
+    "Yes, with TASTE Pro. A Classic show gets everything Broadcast offers: a live page with your sound, captions translated into up to 3 languages, and a replay with each slide as a chapter.":
+        "Oui, avec TASTE Pro. Un show en Classique profite de toute la diffusion : une page en direct avec votre son, des sous-titres traduits dans jusqu'à 3 langues, et un replay où chaque diapo est un chapitre.",
+    "Coming soon: your slides on listeners’ screens, in sync with the stage, if you choose to share them. Until then, your slides stay in the room: listeners follow your voice, the captions and each slide’s title.":
+        "Bientôt : vos diapos sur l'écran des auditeurs, en phase avec la scène, si vous choisissez de les partager. D'ici là, vos diapos restent dans la salle : les auditeurs suivent votre voix, les sous-titres et le titre de chaque diapo.",
     "Humans on stage.": "L'humain sur scène.",
     "Machines backstage.": "La machine en coulisses.",
     "For thirty years, speakers have served their slides. They click, they turn their back to the room, they read.":
