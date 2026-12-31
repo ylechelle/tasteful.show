@@ -1,0 +1,57 @@
+/* The stage shows through: scrim on every band, open stage for the closing one.
+   Loaded by all pages; the extra "html" raises these rules above each page's own styles. */
+html .band.dark:not(.finale):not(header) { background: rgba(14,5,7,.62); --fg-2: #C6B6B4; --ash: #C6B6B4; }
+html section.band.dark.hero { background: linear-gradient(rgba(14,5,7,.72), rgba(14,5,7,.5)); }
+
+/* Light bands: the same stage, printed in red and gold ink on the cream */
+html .band.light { clip-path: inset(0); --ink-2: #574641; }
+html .band.light::before, html .band.finale::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url("stage-cream.png") center 62% / cover no-repeat; image-rendering: pixelated; opacity: .5; }
+
+/* Closing band: the curtain call, house lights on the stage */
+html .band.finale { clip-path: inset(0); background: #070304; }
+html .band.finale::before { background: linear-gradient(rgba(14,5,7,.55), rgba(14,5,7,.1) 50%, rgba(14,5,7,.6)), radial-gradient(ellipse 34rem 17rem at 50% 50%, rgba(7,3,4,.72), rgba(7,3,4,0)), url("stage-lit.png") center 62% / cover no-repeat; opacity: 1; }
+html .band.finale h2, html .band.finale p { text-shadow: 0 0 26px #070304, 0 0 8px #070304; }
+
+/* Cards on dark bands: smoked glass */
+html .dark .keys, html .dark .cl-card:not(.pro), html .dark .plans, html .dark .gets > div {
+  background-color: rgba(12,4,6,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+html .dark .cl-card.pro { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+html .dark .keys, html .dark .cl-card:not(.pro), html .dark .plans, html .dark .gets { border-color: rgba(255,233,199,.2); }
+
+/* Follow spot */
+.spotlight { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: url("stage-lit.png") center 62% / cover no-repeat; image-rendering: pixelated;
+  -webkit-mask-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 40%), #000 25%, transparent);
+  mask-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 40%), #000 25%, transparent); }
+.spotlight.on { opacity: var(--glow, .9); }
+
+/* Opening photo that breaks into pixels */
+header.hero { position: relative; isolation: isolate; }
+header.hero .pixels { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 22% center; image-rendering: pixelated; pointer-events: none; }
+header.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--p, 0); pointer-events: none;
+  background: linear-gradient(90deg, rgba(7,3,4,0) 34%, rgba(7,3,4,.6) 54%, rgba(7,3,4,.82) 100%); }
+@media (max-width: 640px) {
+  header.hero .pixels { height: auto; bottom: auto; -webkit-mask-image: linear-gradient(#000 50%, transparent 94%); mask-image: linear-gradient(#000 50%, transparent 94%); }
+  header.hero::before { background: linear-gradient(rgba(7,3,4,0) 58vw, #0E0507 118vw); }
+}
+
+/* Speaking buttons */
+.btn { position: relative; isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.btn canvas { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); z-index: -1; pointer-events: none; }
+.btn .say i { font-style: normal; transition: opacity .12s; }
+.btn.speaking .say i { opacity: .42; }
+.btn.speaking .say i.on { opacity: 1; }
+
+/* Sound switch */
+.sound { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20;
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 1.1rem 0 .9rem; border-radius: 999px; cursor: pointer;
+  font: 600 .9rem/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; color: #F4EDE6; background: rgba(14,5,7,.9);
+  border: 1px solid rgba(201,164,92,.5); box-shadow: 0 8px 28px rgba(0,0,0,.4); }
+.sound:hover { border-color: #C9A45C; }
+.sound canvas { width: 28px; height: 20px; image-rendering: pixelated; }
+@media (max-width: 640px) { .sound { padding: 0 .75rem; } .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+html footer { padding-bottom: 5.5rem; }
+@media print { .sound, .spotlight { display: none; } }
+@media (prefers-reduced-motion: reduce) { .spotlight, .btn .say i { transition: none; } }

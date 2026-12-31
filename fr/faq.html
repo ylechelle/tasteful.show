@@ -169,6 +169,7 @@
   @media (max-width: 720px) { .top nav { gap: 1.1rem; } }
   @media (max-width: 400px) { .top { gap: .9rem; } .top nav { gap: .9rem; } .top .brand span { font-size: 1.05rem; } .top .btn { padding: .5rem .85rem; font-size: .85rem; } }
 </style>
+<link rel="stylesheet" href="../assets/stage.css">
 </head>
 <body>
 <div class="stagebg" aria-hidden="true"></div>
@@ -188,7 +189,7 @@
   </nav>
 </div></header>
 
-<main>
+<main data-score="backstage">
   <section class="band dark hero"><div class="wrap">
     <div class="eyebrow">Questions fréquentes</div>
     <h1>Avant d’entrer en scène.</h1>
@@ -396,7 +397,7 @@
     </div>
   </div></section>
 
-  <section class="band dark finale"><div class="wrap">
+  <section class="band dark finale" data-score="overture"><div class="wrap">
     <h2>Une autre question ?</h2>
     <p>Écrivez-nous à <a href="mailto:hello@tasteful.show">hello@tasteful.show</a>. Le guide du matériel répond aussi à la plupart des questions d’installation.</p>
     <div class="ctas">
@@ -451,5 +452,6 @@
   footer { background: var(--velvet-deep); border-top: 1px solid rgba(201,164,92,.3); }
   @media (max-width: 720px) { .band { padding: 4rem 0; } .band.hero { padding: 1.5rem 0 4rem; } .band.finale { padding: 7rem 0 6rem; } }
 </style>
+<script src="../assets/stage.js"></script>
 </body>
 </html>

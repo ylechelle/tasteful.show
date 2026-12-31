@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 PAGES = ["index.html", "faq.html", "hardware.html", "partners.html"]
-ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png", "assets/stage-dither.png", "assets/hero.jpg", "assets/hero-portrait.jpg", "assets/yann.jpg"]
+ASSETS = ["taste-mark.svg", "apple-touch-icon.png", "taste-icon-1024.png", "assets/stage-dither.png", "assets/hero.jpg", "assets/hero-portrait.jpg", "assets/yann.jpg", "assets/stage.css", "assets/stage.js"]
 
 # Vocabulary: Show > Acts > Beats > Cues  ->  Show > Actes > Temps forts > Répliques
 # Brand lines kept in English on purpose: "The Art of Story Telling, Enhanced" (spells TASTE)
